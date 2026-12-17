@@ -14,17 +14,17 @@ footer .block-subscription .content-wrap {
   background-color: #33055a;
 }
 
-.subsciption-content.two-col {
+.subscription-content.two-col {
   flex-wrap: wrap;
   flex-direction: row;
   gap: 3rem;
 }
 
-.subsciption-content.two-col>div {
+.subscription-content.two-col>div {
   flex-basis: calc((50% - 3rem) + 3rem/2);
 }
 
-.subsciption-content.two-col .subscribe-form {
+.subscription-content.two-col .subscribe-form {
   max-width: 100%;
 }
 
@@ -42,8 +42,8 @@ footer .block-subscription .content-wrap {
 }
 
 /* .section-title,
-.subsciption-content p, 
-.subsciption-content a {
+.subscription-content p, 
+.subscription-content a {
     opacity: 1;
 } */
 
@@ -92,7 +92,6 @@ form.subscribe-form  {
     height: 100%;
     aspect-ratio: 1;
     padding: 0;
-    background: url('/wp-content/uploads/2025/10/magnifying-glass.svg');
     background-repeat: no-repeat;
     background-position: center;
     background-size: 14px;

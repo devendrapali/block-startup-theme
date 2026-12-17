@@ -1,16 +1,17 @@
 <?php
-/*
-Block Name: Hero Image Color
-Block Keywords: hero, site
-*/
+/**
+ * Block Name: Hero Banner – Image & Colour
+ * Description: Hero banner with heading and description over an image or colour background.
+ * Block Keywords: hero, banner, image, colour
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
+ */
 
 $site_block_opts = site_render_block_options($block, 'site_hero_image_color');
 
 // Apply block custom styles if any
-if (!empty($site_block_opts['style'])) {
-    site_add_block_style($site_block_opts['style']);
-}
-
 if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }

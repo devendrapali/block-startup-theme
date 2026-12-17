@@ -1,11 +1,13 @@
 <?php
-
 /**
- * Inner Banner Large
- * Block Keywords: inner, banner, large, site
+ * Block Name: Hero Banner – Inner Large
+ * Description: Large inner page banner with title, heading, description and background image.
+ * Block Keywords: hero, banner, inner, large
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
  */
-
-
 // Get block options (includes id, class, style, opts, parallax info)
 $site_block_opts = site_render_block_options($block, 'site_inner_banner_large');
 
@@ -33,8 +35,16 @@ if ($site_parallax_on) {
 
 // Background image inline style (if not parallax)
 $site_bg_style = '';
-if (!empty($site_bg_image) && !$site_parallax_on) {
-    $site_bg_style = 'style="background-image:url(' . esc_url($site_bg_image['url']) . ')"';
+$site_bg_url = '';
+if (is_array($site_bg_image)) {
+    $site_bg_url = $site_bg_image['url'] ?? '';
+} elseif (is_numeric($site_bg_image)) {
+    $site_bg_url = wp_get_attachment_image_url((int) $site_bg_image, 'full') ?: '';
+} elseif (is_string($site_bg_image)) {
+    $site_bg_url = $site_bg_image;
+}
+if ($site_bg_url && !$site_parallax_on) {
+    $site_bg_style = 'style="background-image:url(' . esc_url($site_bg_url) . ')"';
 }
 ?>
 

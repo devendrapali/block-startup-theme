@@ -106,6 +106,13 @@ if (!empty($wrap_height_parallax['parallax_image'])) {
 if (!function_exists('site_render_block_options')) {
     function site_render_block_options($block, $prefix = 'site_block') {
         $opts = site_get_block_options() ?: [];
+
+        // Spacing / height values are numbers only (px / %), never raw CSS.
+        foreach ($opts as $key => $value) {
+            if (preg_match('/^(desktop|mobile)_(margin|padding)_/', $key) || $key === 'section_height') {
+                $opts[$key] = is_numeric($value) ? $value + 0 : '';
+            }
+        }
         $block_id = $prefix . '_' . uniqid();
 
         // ===========================
@@ -129,19 +136,25 @@ if (!function_exists('site_render_block_options')) {
             $desktop_styles[] = "padding-bottom:{$opts['desktop_padding_bottom']}px;";
 
         // Background Handling
-        if ($opts['background'] === 'color' && !empty($opts['background_color'])) {
-            $desktop_styles[] = "background-color:{$opts['background_color']};";
+        $bg_color = sanitize_hex_color($opts['background_color'] ?? '');
+        if ($opts['background'] === 'color' && $bg_color) {
+            $desktop_styles[] = "background-color:{$bg_color};";
         } elseif ($opts['background'] === 'image' && !empty($opts['background_image'])) {
-            $bg_url = is_array($opts['background_image'])
-                ? $opts['background_image']['url']
-                : $opts['background_image'];
-            $desktop_styles[] = "background-image:url({$bg_url});";
+            if (is_array($opts['background_image'])) {
+                $bg_url = $opts['background_image']['url'] ?? '';
+            } elseif (is_numeric($opts['background_image'])) {
+                $bg_url = wp_get_attachment_url((int) $opts['background_image']);
+            } else {
+                $bg_url = $opts['background_image'];
+            }
+            if ($bg_url) {
+                $desktop_styles[] = "background-image:url('" . esc_url($bg_url) . "');";
+            }
         }
 
         // ===========================
         // Build Mobile Styles
         // ===========================
-        ob_start();
         $style_output = '';
 
         $style_output .= '#'.esc_attr($block_id).' { ' . implode(' ', $desktop_styles) . ' } ';
@@ -244,7 +257,7 @@ function site_add_block_parallax($parallax_image, $parallax_position = 'center')
     // Fallback: if alt is empty, use title
     $site_final_alt = !empty($site_img_alt) ? $site_img_alt : $site_img_title;
     ?>
-    <div class=" site-parallax-wrapper <?= esc_attr($position_class) ?> <?= esc_attr($parallax_block_id) ?>" id="<?= esc_attr($parallax_block_id) ?> ">
+    <div class="site-parallax-wrapper <?= esc_attr($position_class) ?> <?= esc_attr($parallax_block_id) ?>" id="<?= esc_attr($parallax_block_id) ?>">
         <figure>
             <img src="<?= esc_url($site_img_url); ?>" alt="<?= esc_attr($site_final_alt); ?>">
         </figure>
@@ -268,37 +281,50 @@ add_action( 'wp_head', function() {
 
 
 
-/*  Render Product Search Form */
+/**
+ * Render a search form.
+ *
+ * Searches WooCommerce products (with a category dropdown) when the `product` post type
+ * exists, otherwise searches the whole site.
+ *
+ * @param string $placeholder Input placeholder.
+ * @param array  $categories  Optional [slug => label] list for the category dropdown. Defaults to
+ *                            the top-level product categories when WooCommerce is active.
+ * @return string Form HTML.
+ */
+function site_render_product_search_form( $placeholder = '', $categories = [] ) {
+    $is_products = post_type_exists( 'product' ) && taxonomy_exists( 'product_cat' );
 
-function site_render_product_search_form( $placeholder = 'Search Product...', $categories = [] ) {
-    // Default categories if none provided
-    if ( empty($categories) ) {
-        $categories = [
-            ''                     => 'All',
-            'naturals'             => 'Naturals',
-            'aromatic-chemicals'   => 'Aromatic Chemicals',
-        ];
+    if ( $placeholder === '' ) {
+        $placeholder = $is_products ? __( 'Search products…', 'block-startup-theme' ) : __( 'Search…', 'block-startup-theme' );
     }
 
-    // Start form HTML
-    $form_html = '<form class="banner-search-form d-flex d-gap-20 align-center" action="' . esc_url( home_url('/') ) . '" method="get">';
-    
-    // Search input
-    $form_html .= '<input type="text" name="s" placeholder="' . esc_attr($placeholder) . '" />';
-    
-    // Hidden post type for WooCommerce products
-    $form_html .= '<input type="hidden" name="post_type" value="product" />';
-    
-    // Category select dropdown
-    $form_html .= '<select name="product_cat">';
-    foreach ($categories as $value => $label) {
-        $form_html .= '<option value="' . esc_attr($value) . '">' . esc_html($label) . '</option>';
+    if ( empty( $categories ) && $is_products ) {
+        $terms = get_terms( [ 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true ] );
+        if ( ! is_wp_error( $terms ) && $terms ) {
+            $categories = [ '' => __( 'All', 'block-startup-theme' ) ];
+            foreach ( $terms as $term ) {
+                $categories[ $term->slug ] = $term->name;
+            }
+        }
     }
-    $form_html .= '</select>';
-    
-    // Submit button
-    $form_html .= '<button type="submit"></button>';
-    
+
+    $form_html  = '<form class="banner-search-form d-flex d-gap-20 align-center" role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get">';
+    $form_html .= '<label class="screen-reader-text" for="banner-search-input">' . esc_html__( 'Search for:', 'block-startup-theme' ) . '</label>';
+    $form_html .= '<input type="search" id="banner-search-input" name="s" value="' . esc_attr( get_search_query() ) . '" placeholder="' . esc_attr( $placeholder ) . '" />';
+
+    if ( $is_products ) {
+        $form_html .= '<input type="hidden" name="post_type" value="product" />';
+        if ( ! empty( $categories ) ) {
+            $form_html .= '<select name="product_cat" aria-label="' . esc_attr__( 'Category', 'block-startup-theme' ) . '">';
+            foreach ( $categories as $value => $label ) {
+                $form_html .= '<option value="' . esc_attr( $value ) . '">' . esc_html( $label ) . '</option>';
+            }
+            $form_html .= '</select>';
+        }
+    }
+
+    $form_html .= '<button type="submit" aria-label="' . esc_attr__( 'Search', 'block-startup-theme' ) . '"></button>';
     $form_html .= '</form>';
 
     return $form_html;
@@ -310,7 +336,7 @@ function site_render_social_share_links(array $include_platforms = [], array $so
 {
     $post_url = urlencode(get_permalink());
     $post_title = urlencode(get_the_title());
-    $clean_url = esc_js(get_permalink());
+    $clean_url = esc_attr(esc_js(get_permalink()));
 
     $platforms = [
         'copy' => [
@@ -387,4 +413,36 @@ function site_render_social_share_links(array $include_platforms = [], array $so
     $output .= '</ul>';
 
     return $output;
+}
+
+
+/**
+ * Post date with an ordinal day, e.g. "17th December 2026".
+ *
+ * @param int|WP_Post|null $post Post (defaults to the current post in the loop).
+ * @return string Escaped date string.
+ */
+if (!function_exists('site_get_ordinal_date')) {
+    function site_get_ordinal_date($post = null) {
+        $timestamp = get_post_timestamp($post);
+        if (!$timestamp) {
+            return '';
+        }
+        return esc_html(wp_date('jS F Y', $timestamp));
+    }
+}
+
+/**
+ * Estimated reading time in minutes (minimum 1).
+ *
+ * @param int|WP_Post|null $post            Post (defaults to the current post in the loop).
+ * @param int              $words_per_minute Reading speed.
+ * @return int
+ */
+if (!function_exists('get_reading_time')) {
+    function get_reading_time($post = null, $words_per_minute = 200) {
+        $content = get_post_field('post_content', $post);
+        $words   = str_word_count(wp_strip_all_tags(strip_shortcodes((string) $content)));
+        return max(1, (int) ceil($words / max(1, (int) $words_per_minute)));
+    }
 }

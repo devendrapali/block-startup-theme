@@ -1,10 +1,13 @@
 <?php
 /**
- * Single Post Banner
- * Block Keywords: single post, banner, site
+ * Block Name: Hero Banner – Single Post
+ * Description: Single post banner showing title, author, date, categories, featured image and share links.
+ * Block Keywords: hero, banner, post, single
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
  */
-
-
 $site_block_opts = site_render_block_options($block, 'site_hero_banner_post');
 
 // Apply block custom styles if any
@@ -29,22 +32,26 @@ $current_post_id = get_the_ID();
 $author_id = get_post_field('post_author', $current_post_id);
 $author_name = get_the_author_meta('display_name', $author_id);
 $publish_date = get_the_date('j F Y', $current_post_id);
-$read_time = function_exists('site_estimated_read_time') ? site_estimated_read_time($current_post_id) : '3 Min Read'; // optional read time function
+$read_time = function_exists('get_reading_time') ? sprintf('%d Min Read', get_reading_time($current_post_id)) : '';
 $featured_image = get_the_post_thumbnail_url($current_post_id, 'full');
 $category_list = get_the_category($current_post_id);
-$category_name = !empty($category_list) ? esc_html($category_list[0]->name) : 'Product update';
+$category_name = !empty($category_list) ? $category_list[0]->name : '';
 ?>
 
 <div class="banner-post-title">
   <ul>
+    <?php if ($category_name): ?>
     <li>
-      <p><?= $category_name; ?></p>
+      <p><?= esc_html($category_name); ?></p>
     </li>
+    <?php endif; ?>
+    <?php if ($read_time): ?>
     <li>
-      <span><?= $read_time; ?></span>
+      <span><?= esc_html($read_time); ?></span>
     </li>
+    <?php endif; ?>
   </ul>
-  <h2><?= get_the_title($current_post_id); ?></h2>
+  <h2><?= esc_html(get_the_title($current_post_id)); ?></h2>
 </div>
 
 <?php if ($featured_image): ?>
@@ -58,7 +65,7 @@ $category_name = !empty($category_list) ? esc_html($category_list[0]->name) : 'P
     <div class="post-author">
       <p>Published in</p>
       <p>    <?php 
-      $categories = get_the_category();
+      $categories = get_the_category($current_post_id);
       if ( ! empty( $categories ) ) {
           $cat_names = wp_list_pluck($categories, 'name');
           echo esc_html( implode(', ', $cat_names) );
@@ -71,11 +78,7 @@ $category_name = !empty($category_list) ? esc_html($category_list[0]->name) : 'P
     </div>
   </div>
   <div class="post-right link-share">
-  <?php 
-$post_url   = urlencode(get_permalink());
-$post_title = urlencode(get_the_title());
-?>
- <?php 
+  <?php
  $site_preferred_order = ['copy','twitter', 'facebook', 'linkedin'];
  echo site_render_social_share_links($site_preferred_order, $site_preferred_order);
  ?>

@@ -1,19 +1,30 @@
-gsap.registerPlugin(ScrollTrigger);
-window.addEventListener("load", () => {
-  document.querySelectorAll(".site-parallax-wrapper").forEach((wrapper) => {
-    //console.log("Wrapper classes:", wrapper.classList.value);
-    const dynamicClass = Array.from(wrapper.classList).find((c) =>
-      c.startsWith("site_parallax_uid_")
-    );
-    gsap.to(".verticle-image", {
-      yPercent: -10,
-      ease: "none",
-      scrollTrigger: {
-        trigger: wrapper,
-        start: "top 30%",
-        end: "bottom top",
-        scrub: true,
-      },
+(function () {
+  function init() {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.querySelectorAll(".block-call-out-text").forEach(function (block) {
+      if (block.dataset.calloutInit) return;
+      var image = block.querySelector(".verticle-image");
+      if (!image) return;
+      block.dataset.calloutInit = "1";
+
+      gsap.to(image, {
+        yPercent: -10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: block,
+          start: "top 30%",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
     });
-  });
-});
+  }
+
+  if (document.readyState === "complete") {
+    init();
+  } else {
+    window.addEventListener("load", init);
+  }
+})();

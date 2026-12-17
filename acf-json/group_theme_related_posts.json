@@ -1,0 +1,115 @@
+{
+    "key": "group_theme_related_posts",
+    "title": "Block: Related Posts",
+    "fields": [
+        {
+            "key": "field_related_posts__blog_page_link",
+            "label": "Blog Page Link",
+            "name": "blog_page_link",
+            "type": "url",
+            "instructions": "URL for the 'Back to all posts' button.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_related_posts__related_posts_count",
+            "label": "Related Posts Count",
+            "name": "related_posts_count",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 3,
+            "placeholder": "",
+            "min": "",
+            "max": "",
+            "step": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_related_posts__related_posts_orderby",
+            "label": "Related Posts Orderby",
+            "name": "related_posts_orderby",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "date": "Date",
+                "title": "Title",
+                "modified": "Modified",
+                "rand": "Random",
+                "comment_count": "Comment Count"
+            },
+            "default_value": "date",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_related_posts__related_posts_order",
+            "label": "Related Posts Order",
+            "name": "related_posts_order",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "DESC": "Descending",
+                "ASC": "Ascending"
+            },
+            "default_value": "DESC",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/theme-related-posts"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Fields for the Related Posts block (auto-generated from the template).",
+    "show_in_rest": 0,
+    "modified": 1797465600
+}

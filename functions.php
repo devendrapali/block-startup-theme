@@ -1,10 +1,8 @@
 <?php
 /**
- * North East Photograp functions
+ * Block Startup theme functions
  *
- * @package North_east_photograp
- * @version 1.0
- * @textdomain north-east-photograp
+ * @package block-startup-theme
  */
 
 // Exit if accessed directly.
@@ -13,97 +11,48 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Enqueue theme styles and scripts
+ * Theme setup.
  */
-function north_east_photograp_enqueue_assets() {
+function block_startup_theme_setup() {
+    // Load theme CSS inside the block editor so SCF block previews match the front end.
+    add_theme_support( 'editor-styles' );
+    add_editor_style( array( 'style.css', 'assets/css/main-style.css' ) );
 
-    $theme_version = wp_get_theme()->get( 'Version' );
-
-    // Main Theme Styles
-    wp_enqueue_style(
-        'north-east-photograp-style',
-        get_stylesheet_directory_uri() . '/style.css',
-        array(),
-        $theme_version,
-        'all'
-    );
-
-    // Additional Customizable CSS
-    wp_enqueue_style(
-        'north-east-photograp-slick',
-        get_stylesheet_directory_uri() . '/assets/css/slick.css',
-        array(),
-        $theme_version,
-        'all'
-    );
-    wp_enqueue_style(
-        'north-east-photograp-main',
-        get_stylesheet_directory_uri() . '/assets/css/main-style.css',
-        array(),
-        $theme_version,
-        'all'
-    );
-
-    wp_enqueue_style(
-        'north-east-photograp-responsive',
-        get_stylesheet_directory_uri() . '/assets/css/responsive.css',
-        array(),
-        $theme_version,
-        'all'
-    );
-
-    // JS
-    wp_enqueue_script(
-        'north-east-photograp-scripts',
-        get_stylesheet_directory_uri() . '/assets/js/scripts.js',
-        array( 'jquery' ),
-        $theme_version,
-        true
-    );
-    wp_enqueue_script(
-        'north-east-photograp-lenis-scripts',
-        get_stylesheet_directory_uri() . '/assets/js/lenis.min.js',
-        array( 'jquery' ),
-        $theme_version,
-        true
-    );
-    wp_enqueue_script(
-        'north-east-photograp-slick-scripts',
-        get_stylesheet_directory_uri() . '/assets/js/slick.min.js',
-        array( 'jquery' ),
-        $theme_version,
-        true
-    );
+    add_theme_support( 'responsive-embeds' );
 }
-add_action( 'wp_enqueue_scripts', 'north_east_photograp_enqueue_assets' );
-
+add_action( 'after_setup_theme', 'block_startup_theme_setup' );
 
 /**
- * Enqueue admin styles
+ * Allow SVG uploads for administrators only.
+ *
+ * SVG files can contain scripts and are not sanitised by WordPress, so they are
+ * restricted to users who can already add unfiltered HTML. For wider use, install
+ * an SVG sanitising plugin instead.
  */
-function north_east_photograp_admin_assets() {
-    wp_enqueue_style(
-        'north-east-photograp-admin',
-        get_stylesheet_directory_uri() . '/assets/css/admin-styles.css',
-        array(),
-        wp_get_theme()->get( 'Version' ),
-        'all'
-    );
-}
-add_action( 'admin_enqueue_scripts', 'north_east_photograp_admin_assets' );
-
-
-function cpm_svg_mime_type($mimes)
-{
-    $mimes['svg'] = 'image/svg+xml';
-    $mimes['svgz'] = 'image/svg+xml';
+function block_startup_theme_svg_mime_type( $mimes ) {
+    if ( current_user_can( 'unfiltered_html' ) ) {
+        $mimes['svg'] = 'image/svg+xml';
+    }
     return $mimes;
 }
-add_filter('upload_mimes', 'cpm_svg_mime_type');
+add_filter( 'upload_mimes', 'block_startup_theme_svg_mime_type' );
 
+/**
+ * Tell admins when Secure Custom Fields (or ACF Pro) is missing, since the theme's blocks need it.
+ */
+function block_startup_theme_require_scf_notice() {
+    if ( function_exists( 'acf_register_block_type' ) || ! current_user_can( 'activate_plugins' ) ) {
+        return;
+    }
+    printf(
+        '<div class="notice notice-warning"><p>%s</p></div>',
+        esc_html__( 'The Block Startup theme needs the Secure Custom Fields plugin (or ACF Pro) for its custom blocks. Please install and activate it.', 'block-startup-theme' )
+    );
+}
+add_action( 'admin_notices', 'block_startup_theme_require_scf_notice' );
 
 require_once get_template_directory() . '/acf-config.php';
 require_once get_template_directory() . '/inc/acf-functions.php';
-require_once get_theme_file_path('/inc/block-assets.php');
-
-
+require_once get_template_directory() . '/inc/block-assets.php';
+require_once get_template_directory() . '/inc/block-icons.php';
+require_once get_template_directory() . '/inc/ajax-load-more.php';

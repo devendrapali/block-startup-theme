@@ -1,18 +1,14 @@
 <?php
 /**
- * Block Name: Custom Timeline
- * Description: Displays a chronological list of history or market updates based on a Repeater field.
- * Block Keywords: timeline, history, site
+ * Block Name: Timeline
+ * Description: Vertical chronological list of events.
+ * Block Keywords: timeline, history, events
  *
- * @package ThemeName
- * @subpackage ACFBlocks
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
  */
-
 // --- 1. INITIALIZATION & SETUP ---
-
-// Get the current block ID (used for unique anchors/scripts)
-$block_id = 'block_' . $block['id'];
-$site_currentID = get_the_ID(); // Get current post ID if ACF fields are not on the block itself
 
 // Get block options (id, class, style, parallax, opts)
 $site_block_opts = site_render_block_options($block, 'site_timeline');
@@ -39,8 +35,8 @@ if (empty($site_heading) && !have_rows('timeline_content')) {
 ?>
 
 <section 
-    id="<?= esc_attr($site_block_opts['id']) ?>" 
-    class="custom-block block-timeline d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?> d-mt-0"
+    id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" 
+    class="custom-block block-timeline d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?= esc_attr($site_parallax_class) ?> d-mt-0"
 >
     
     <?php 
@@ -48,7 +44,7 @@ if (empty($site_heading) && !have_rows('timeline_content')) {
     if (!empty($site_block_opts['parallax_enabled'])) {
         // Ensure to escape position just in case
         $site_parallax_position = $site_block_opts['parallax_position'] ?? 'center';
-        site_add_block_parallax($site_block_opts['parallax_image'], esc_attr($site_parallax_position));
+        site_add_block_parallax($site_block_opts['parallax_image'], $site_parallax_position);
     }
     ?>
 
@@ -74,14 +70,18 @@ if (empty($site_heading) && !have_rows('timeline_content')) {
                         $is_first_item = ($site_item_count === 1);
                     ?>
                         <li>
+                            <?php if ($site_title) : ?>
                             <h6><?= esc_html($site_title); ?></h6>
+                            <?php endif; ?>
                             
+                            <?php if ($site_description) : ?>
                             <?php if ($is_first_item) : ?>
                                 <div class="history-content">
-                                    <p><?= wp_kses_post($site_description); ?></p>
+                                    <p><?= wp_kses_post(nl2br($site_description)); ?></p>
                                 </div>
                             <?php else : ?>
-                                <p><?= wp_kses_post($site_description); ?></p>
+                                <p><?= wp_kses_post(nl2br($site_description)); ?></p>
+                            <?php endif; ?>
                             <?php endif; ?>
                             
                         </li>

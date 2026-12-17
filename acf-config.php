@@ -60,15 +60,8 @@ add_action('acf/init', function () {
         return $slug ?: 'theme-blocks';
     };
 
-    // Generic Icon (Purple Square)
-    // Generic Icon (Purple Square)
-    $icon_path = get_theme_file_path('/assets/images/block-feature-img.svg');
-    if (file_exists($icon_path)) {
-        $custom_logo_svg = file_get_contents($icon_path);
-    } else {
-        // Fallback if file not found
-        $custom_logo_svg = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="20" fill="#41006E"/></svg>';
-    }
+    // Default block icon (see theme_default_block_icon() in inc/block-icons.php).
+    $custom_logo_svg = theme_default_block_icon();
 
     // Look for blocks in 'inc/blocks/'
     $root_items = glob(rtrim(THEME_BLOCKS_DIR, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . '*', GLOB_ONLYDIR);
@@ -173,23 +166,22 @@ add_action('acf/init', function () {
             }
         }
 
-        $content = file_get_contents($block_file, false, null, 0, 4096);
+        // Read the block's settings from the header comment of its PHP template.
+        // Supported keys: Block Name, Description, Block Icon, Block Keywords,
+        // Block Mode (preview|edit|auto), Script Dependencies, Style Dependencies, Block Requires.
+        $header = theme_get_block_header($block_file);
 
-        // defaults
-        $title = ucwords(str_replace('-', ' ', $block_name));
-        $icon = $custom_logo_svg;
-        $keywords = [THEME_ACF_PREFIX];
+        // Skip blocks whose required plugin isn't active (header "Block Requires: woocommerce").
+        if (!theme_block_requirements_met($header['requires'])) {
+            continue;
+        }
 
-        // parse header keys
-        if (preg_match('/Block Name:\s*(.+)/i', $content, $m)) {
-            $title = trim($m[1]);
-        }
-        if (preg_match('/Block Icon:\s*(.+)/i', $content, $m)) {
-            $icon = trim($m[1]);
-        }
-        if (preg_match('/Block Keywords:\s*(.+)/i', $content, $m)) {
-            $keywords = array_map('trim', explode(',', $m[1]));
-        }
+        $title       = $header['name'] !== '' ? $header['name'] : ucwords(str_replace('-', ' ', $block_name));
+        $description = $header['description'];
+        // Icon: Appearance > Block Icons choice, then header "Block Icon:", then default.
+        $icon        = theme_resolve_block_icon('acf/' . THEME_ACF_PREFIX . '-' . $block_name, $header['icon'], $custom_logo_svg);
+        $keywords    = $header['keywords'] ? $header['keywords'] : [THEME_ACF_PREFIX];
+        $mode        = in_array($header['mode'], ['preview', 'edit', 'auto'], true) ? $header['mode'] : 'preview';
 
         $acf_category = THEME_ACF_PREFIX;
         if ($block_cat && isset($categories_found[$block_cat])) {
@@ -208,16 +200,19 @@ add_action('acf/init', function () {
 
         $block_args = [
             'name' => THEME_ACF_PREFIX . '-' . $block_name,
-            'title' => __($title, THEME_TEXT_DOMAIN),
+            'title' => $title,
+            'description' => $description,
             'render_template' => $block_file,
+            'theme_header_icon' => $header['icon'], // used by the Block Icons admin screen
             'category' => $acf_category,
             'icon' => $icon,
             'keywords' => $keywords,
-            'mode' => 'edit',
+            'mode' => $mode,
             'supports' => [
-                'mode' => false,
+                'mode' => true,   // lets editors switch between preview and the field form
                 'align' => true,
                 'anchor' => true,
+                'jsx' => false,
             ],
         ];
 
@@ -233,16 +228,11 @@ add_action('acf/init', function () {
             ];
         }
 
-        // Auto-enqueue Assets
-        $css_file = $block_dir . DIRECTORY_SEPARATOR . $block_name . '.css';
-        if (file_exists($css_file)) {
-            $block_args['enqueue_style'] = str_replace(get_template_directory(), get_template_directory_uri(), $css_file);
-        }
-
-        $js_file = $block_dir . DIRECTORY_SEPARATOR . $block_name . '.js';
-        if (file_exists($js_file)) {
-            $block_args['enqueue_script'] = str_replace(get_template_directory(), get_template_directory_uri(), $js_file);
-        }
+        // Block CSS/JS: loaded only on pages (and in the editor) where the block is used,
+        // with the libraries listed in the header's Script/Style Dependencies.
+        $block_args['enqueue_assets'] = function () use ($block_dir, $block_name, $header) {
+            theme_enqueue_block_files($block_dir, $block_name, $header['script_deps'], $header['style_deps']);
+        };
 
         acf_register_block_type($block_args);
     }

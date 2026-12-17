@@ -2,7 +2,6 @@
 
 
 .block-hero-banner {
-    /* background-image: url('/wp-content/uploads/2025/10/banner-scaled.jpg'); */
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -61,7 +60,7 @@
     height: 100%;
     aspect-ratio: 1;
     padding: 0;
-    background: url('/wp-content/uploads/2025/10/magnifying-glass.svg');
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='M16 16l6 6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
     background-size: 14px;
@@ -88,6 +87,20 @@
     margin-bottom: 2px;
 }
 
+/* Heading-styled text that sits outside the <h1> (label beside the search form, trailing lines). */
+.block-hero-banner .form-label,
+.block-hero-banner .banner-text-after {
+    font-family: var(--wp--preset--font-family--heading);
+    font-size: var(--wp--preset--font-size--huge);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.block-hero-banner .banner-text-after span {
+    display: block;
+}
+
 .heading .banner-mobile-text{
     display: none;
     font-style: normal;
@@ -99,7 +112,7 @@
         margin-bottom: 30px;
     }
 
-    .heading .form-label {
+    .block-hero-banner .form-label {
         display: none;
     }
 }

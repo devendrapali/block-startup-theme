@@ -1,0 +1,156 @@
+{
+    "key": "group_theme_post_carousel",
+    "title": "Block: Post Carousel Block",
+    "fields": [
+        {
+            "key": "field_post_carousel__heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Use {logo} to insert the site logo inline. HTML allowed.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_post_carousel__sub_heading",
+            "label": "Sub Heading",
+            "name": "sub_heading",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
+            "key": "field_post_carousel__view_more",
+            "label": "View More",
+            "name": "view_more",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_post_carousel__read_time",
+            "label": "Read Time",
+            "name": "read_time",
+            "type": "true_false",
+            "instructions": "Show read time on cards.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_post_carousel__post_date",
+            "label": "Post Date",
+            "name": "post_date",
+            "type": "true_false",
+            "instructions": "Show post date on cards.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_post_carousel__excerpt",
+            "label": "Excerpt",
+            "name": "excerpt",
+            "type": "true_false",
+            "instructions": "Show excerpt on cards.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_post_carousel__total_post",
+            "label": "Total Post",
+            "name": "total_post",
+            "type": "number",
+            "instructions": "Number of posts (default 4).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 4,
+            "placeholder": "",
+            "min": "",
+            "max": "",
+            "step": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/theme-post-carousel"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Fields for the Post Carousel Block block (auto-generated from the template).",
+    "show_in_rest": 0,
+    "modified": 1797465600
+}

@@ -1,10 +1,13 @@
 <?php
-/*
-Block Name: Subscription
-Block Keywords: subscription, form, site
-*/
-
-$site_currentID = get_the_ID();
+/**
+ * Block Name: Subscription
+ * Description: Newsletter / subscription section with a form.
+ * Block Keywords: subscribe, newsletter, form
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
+ */
 
 // ACF Fields
 $display_type    = get_field('display_type'); 
@@ -13,37 +16,38 @@ $sub_heading     = get_field('sub_heading');
 $form_shortcode  = get_field('form_shortcode');
 $footer_message  = get_field('footer_message');
 
-// Fallbacks (optional)
-$heading       = $heading ?: "Stay Informed with the Berjé Market Report";
-$sub_heading   = $sub_heading ?: "Sign up to receive the latest insights, trends, and updates from Berjé directly to your inbox.";
-$footer_message = $footer_message ?: "You can unsubscribe at any time. <a href='#'>Privacy Policy.</a>";
+if (empty($heading) && empty($sub_heading) && empty($form_shortcode) && empty($footer_message)) {
+    return;
+}
 ?>
 
-<div class="custom-block block-subscription d-no-margin display-<?= esc_attr($display_type); ?>">
+<div class="custom-block block-subscription d-no-margin display-<?= esc_attr($display_type ?: 'default'); ?>">
     <div class="content-wrap wrap radius-30">
-        <div class="subsciption-content d-flex flex-direction-column d-gap-20 <?php echo ( $display_type === 'two_col' ) ? 'two-col' : ''; ?>">
+        <div class="subscription-content d-flex flex-direction-column d-gap-20 <?= ( $display_type === 'two_col' ) ? 'two-col' : ''; ?>">
 
-    
+            <?php if (!empty($heading) || !empty($sub_heading)) : ?>
             <div class="text-info-col d-flex flex-direction-column d-gap-20">
+                <?php if (!empty($heading)) : ?>
                 <h5 class="section-title d-flex"><?= esc_html($heading); ?></h5>
-                <p class="sub-heading"> <?= esc_html($sub_heading); ?></p>
+                <?php endif; ?>
+                <?php if (!empty($sub_heading)) : ?>
+                <p class="sub-heading"><?= nl2br(esc_html($sub_heading)); ?></p>
+                <?php endif; ?>
             </div>
+            <?php endif; ?>
 
+            <?php if (!empty($form_shortcode) || !empty($footer_message)) : ?>
             <div class="form-col d-flex flex-direction-column d-gap-20">
                 <?php if (!empty($form_shortcode)) : ?>
                     <?= do_shortcode($form_shortcode); ?>
-                <?php else : ?>
-                    <!-- <form class="subscribe-form d-flex">
-                        <input type="text" name="search" placeholder="* Enter your email address...">
-                        <button type="submit"></button>
-                    </form> -->
-                    <?php echo do_shortcode('[gravityform id="1" title="false"]'); ?>
                 <?php endif; ?>
+                <?php if (!empty($footer_message)) : ?>
                 <div class="sub-message">
-    <?= wp_kses_post($footer_message); ?>
-</div>
+                    <?= wp_kses_post($footer_message); ?>
+                </div>
+                <?php endif; ?>
             </div>
+            <?php endif; ?>
         </div>
     </div>
 </div>
-

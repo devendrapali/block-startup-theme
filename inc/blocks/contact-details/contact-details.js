@@ -1,46 +1,38 @@
-jQuery(document).ready(function($) {
-  const FORM_ID = 3;
-  const DROPDOWN_ID = '#input_3_9'; 
-  const TRANSITION_DURATION = 400; 
-  
-  const $targetWrapper = $('.contact-form');
+jQuery(function ($) {
+  // Smoothly animate the form wrapper height when the Gravity Forms dropdown
+  // (form 3, field 9) shows/hides conditional fields.
+  var DROPDOWN_ID = '#input_3_9';
+  var TRANSITION_DURATION = 400;
 
-  $(DROPDOWN_ID).on('change', function() {
-      
-      let initialHeight = $targetWrapper[0].scrollHeight; 
-      
+  var $dropdown = $(DROPDOWN_ID);
+  if (!$dropdown.length) return;
+
+  $dropdown.on('change', function () {
+    var $targetWrapper = $(this).closest('.contact-form');
+    if (!$targetWrapper.length) return;
+    var wrapper = $targetWrapper[0];
+
+    var initialHeight = wrapper.scrollHeight;
+    $targetWrapper.css('max-height', initialHeight + 'px');
+
+    setTimeout(function () {
+      $targetWrapper.css('max-height', '');
+      var finalHeight = wrapper.scrollHeight;
+
+      if (initialHeight === finalHeight) {
+        return;
+      }
+
       $targetWrapper.css('max-height', initialHeight + 'px');
-      
-      setTimeout(function() {
-          
-          $targetWrapper.css('max-height', ''); 
-          let finalHeight = $targetWrapper[0].scrollHeight;
+      void wrapper.offsetHeight; // force reflow
 
-          console.log(`\n--- Dropdown Change Detected (Form ${FORM_ID}) ---`);
-          console.log(`Initial Locked Max-Height: ${initialHeight}px`);
-          console.log(`Final Calculated Max-Height (Target): ${finalHeight}px`);
-          console.log('----------------------------------------------------');
+      setTimeout(function () {
+        $targetWrapper.css('max-height', finalHeight + 'px');
+      }, 10);
 
-
-          if (initialHeight === finalHeight) {
-              $targetWrapper.css('max-height', ''); 
-              return;
-          }
- 
-          $targetWrapper.css('max-height', initialHeight + 'px');
-          $targetWrapper[0].offsetHeight; 
-
-          setTimeout(function() {
-              $targetWrapper.css('max-height', finalHeight + 'px');
-          }, 10);
-          
-          setTimeout(function() {
-               
-               $targetWrapper.css('max-height', 'none'); 
-               console.log('Animation complete. Inline max-height style removed.');
-          }, TRANSITION_DURATION + 50);
-
-      }, 100);
-
+      setTimeout(function () {
+        $targetWrapper.css('max-height', 'none');
+      }, TRANSITION_DURATION + 50);
+    }, 100);
   });
 });

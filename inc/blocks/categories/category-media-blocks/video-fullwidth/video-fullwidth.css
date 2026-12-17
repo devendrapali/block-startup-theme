@@ -143,3 +143,35 @@
     padding: 20px;
   }
 }
+
+/* Buttons (title opens the popup, control toggles play/pause, close) */
+.video-info .video-title {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.video-info .video-control {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.video-popup .close-popup {
+  background: none;
+  border: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.video-fullwidth .screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

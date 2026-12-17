@@ -1,6 +1,12 @@
 <?php
 /**
- * Testimonial Block Template.
+ * Block Name: Testimonial
+ * Description: Single testimonial quote with name and role.
+ * Block Keywords: testimonial, quote, review
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
  */
 // Get block options (id, class, style, parallax, opts)
 $site_block_opts = site_render_block_options($block, 'site_testimonial');
@@ -20,14 +26,10 @@ if ( empty($description) && empty($name) && empty($role) ) {
   return;
 }
 
-// 2. Setup Block ID and Classes
-// Use the "HTML Anchor" from block settings if set, otherwise default to 'site_testimonial'
-$block_id = !empty($block['anchor']) ? $block['anchor'] : 'site_testimonial';
-
 $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-testimonial d-flex flex-wrap flex-direction-row bg-none d-mt-0  
-            bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-testimonial d-flex flex-wrap flex-direction-row bg-none d-mt-0  
+            bg-<?= esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?= esc_attr($site_parallax_class) ?>">
 
             <?php
     if (!empty($site_block_opts['parallax_enabled'])) {
@@ -40,9 +42,10 @@ $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parall
       <div class="testimonial-content">
         
         <?php if ($description): ?>
-            <h5><?php echo esc_html($description); ?></h5>
+            <h5><?php echo nl2br(esc_html($description)); ?></h5>
         <?php endif; ?>
 
+        <?php if ($name || $role): ?>
         <ul>
           <?php if ($name): ?>
             <li>
@@ -56,6 +59,7 @@ $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parall
             </li>
           <?php endif; ?>
         </ul>
+        <?php endif; ?>
 
       </div>
     </div>

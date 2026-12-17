@@ -3,7 +3,7 @@
 /**
  * Site Theme Customizer
  *
- * @package Site
+ * @package block-startup-theme
  */
 
 /**
@@ -19,19 +19,19 @@ function site_customize_register($wp_customize)
     $wp_customize->add_section(
         'site_social_links',
         [
-        'title' => esc_html__('Social Links', 'site'),
+        'title' => esc_html__('Social Links', 'block-startup-theme'),
         'priority' => 30,
-        'description' => esc_html__('Enter your social media URLs here.', 'site'),
+        'description' => esc_html__('Enter your social media URLs here.', 'block-startup-theme'),
     ]
     );
 
     // Social Media Fields (Array for cleaner loop)
     $social_networks = [
-      'site_facebook' => esc_html__('Facebook URL', 'site'),
-      'site_instagram' => esc_html__('Instagram URL', 'site'),
-      'site_linkedin' => esc_html__('LinkedIn URL', 'site'),
-      'site_twitter' => esc_html__('X (Twitter) URL', 'site'),
-      'site_youtube' => esc_html__('YouTube URL', 'site'),
+      'site_facebook' => esc_html__('Facebook URL', 'block-startup-theme'),
+      'site_instagram' => esc_html__('Instagram URL', 'block-startup-theme'),
+      'site_linkedin' => esc_html__('LinkedIn URL', 'block-startup-theme'),
+      'site_twitter' => esc_html__('X (Twitter) URL', 'block-startup-theme'),
+      'site_youtube' => esc_html__('YouTube URL', 'block-startup-theme'),
     ];
 
     foreach ($social_networks as $setting_id => $label) {
@@ -62,9 +62,9 @@ function site_customize_register($wp_customize)
     $wp_customize->add_section(
         'site_contact_details',
         [
-        'title' => esc_html__('Contact Details', 'site'),
+        'title' => esc_html__('Contact Details', 'block-startup-theme'),
         'priority' => 31,
-        'description' => esc_html__('Enter your contact information here.', 'site'),
+        'description' => esc_html__('Enter your contact information here.', 'block-startup-theme'),
     ]
     );
 
@@ -80,7 +80,7 @@ function site_customize_register($wp_customize)
     $wp_customize->add_control(
         'site_contact_email',
         [
-        'label' => esc_html__('Email Address', 'site'),
+        'label' => esc_html__('Email Address', 'block-startup-theme'),
         'section' => 'site_contact_details',
         'type' => 'email',
     ]
@@ -98,7 +98,7 @@ function site_customize_register($wp_customize)
     $wp_customize->add_control(
         'site_contact_phone',
         [
-        'label' => esc_html__('Phone Number', 'site'),
+        'label' => esc_html__('Phone Number', 'block-startup-theme'),
         'section' => 'site_contact_details',
         'type' => 'text',
     ]
@@ -116,7 +116,7 @@ function site_customize_register($wp_customize)
     $wp_customize->add_control(
         'site_contact_address',
         [
-        'label' => esc_html__('Address', 'site'),
+        'label' => esc_html__('Address', 'block-startup-theme'),
         'section' => 'site_contact_details',
         'type' => 'textarea',
     ]

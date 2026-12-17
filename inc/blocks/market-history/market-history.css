@@ -1,7 +1,0 @@
-.block-product-market-history .card-timeline {
-  border-radius: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--d-gap-40);
-}

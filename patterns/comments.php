@@ -1,10 +1,10 @@
 <?php
 /**
  * Title: Comments
- * Slug: north-east-photograp/comments
+ * Slug: block-startup-theme/comments
  * Categories: text
  *
- * @package north-east-photograp
+ * @package block-startup-theme
  * @since 1.0.0
  */
 ?>
@@ -14,7 +14,7 @@
 		<!-- wp:comments -->
 		<div class="wp-block-comments">
 			<!-- wp:heading -->
-			<h2><?php esc_html_e( 'Comments', 'north-east-photograp' ); ?></h2>
+			<h2><?php esc_html_e( 'Comments', 'block-startup-theme' ); ?></h2>
 			<!-- /wp:heading -->
 			<!-- wp:comments-title /-->
 			<!-- wp:comment-template -->

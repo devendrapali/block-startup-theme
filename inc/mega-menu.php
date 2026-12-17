@@ -1,6 +1,6 @@
 <?php
 
-class Christie_Menu_Walker extends Walker_Nav_Menu
+class Block_Startup_Menu_Walker extends Walker_Nav_Menu
 {
     private $feature_card_data = null;
     private $feature_cta_data = null;

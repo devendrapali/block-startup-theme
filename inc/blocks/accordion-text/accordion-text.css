@@ -37,10 +37,15 @@
   margin-bottom: 0;
 }
 
-.block-accordion-text .accordion-conent-item p {
+.block-accordion-text .accordion-conent-item .accordion-panel {
   opacity: 0;
   max-height: 0;
   overflow: hidden;
+  visibility: hidden;
+}
+
+.block-accordion-text .accordion-panel > :last-child {
+  margin-bottom: 0;
 }
 
 .block-accordion-text .accordion-conent-item.active {
@@ -51,8 +56,9 @@
   color: #FFF;
 }
 
-.block-accordion-text .accordion-conent-item.active p {
+.block-accordion-text .accordion-conent-item.active .accordion-panel {
   opacity: 1;
+  visibility: visible;
   max-height: 1000px;
   transition: max-height 1s ease;
   /* large enough for all content */
@@ -63,6 +69,29 @@
   position: relative;
   padding-right: 48px;
   font-size: 2.25rem;
+}
+
+/* Title button: looks like the heading it sits in */
+.block-accordion-text .accordion-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Stretch the click target over the whole heading, including the +/- icon */
+.block-accordion-text .accordion-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .block-accordion-text .accordion-conent-item.active h3 {

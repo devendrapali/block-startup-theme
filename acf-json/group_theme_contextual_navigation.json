@@ -1,0 +1,212 @@
+{
+    "key": "group_theme_contextual_navigation",
+    "title": "Block: Contextual Navigation",
+    "fields": [
+        {
+            "key": "field_contextual_navigation__title",
+            "label": "Title",
+            "name": "title",
+            "type": "text",
+            "instructions": "Sidebar label. Defaults to \"Jump to section:\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_contextual_navigation__display_update_date",
+            "label": "Display Update Date",
+            "name": "display_update_date",
+            "type": "true_false",
+            "instructions": "Show the page's last-modified date.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_contextual_navigation__contextual_content",
+            "label": "Contextual Content",
+            "name": "contextual_content",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Add Section",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "rows_per_page": 20,
+            "pagination": 0,
+            "sub_fields": [
+                {
+                    "key": "field_contextual_navigation__contextual_content__heading",
+                    "label": "Heading",
+                    "name": "heading",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_contextual_navigation__contextual_content"
+                },
+                {
+                    "key": "field_contextual_navigation__contextual_content__section_sidebar_heading",
+                    "label": "Section Sidebar Heading",
+                    "name": "section_sidebar_heading",
+                    "type": "text",
+                    "instructions": "Optional shorter label for the sidebar. Falls back to Heading.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_contextual_navigation__contextual_content"
+                },
+                {
+                    "key": "field_contextual_navigation__contextual_content__description",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 0,
+                    "delay": 0,
+                    "parent_repeater": "field_contextual_navigation__contextual_content"
+                },
+                {
+                    "key": "field_contextual_navigation__contextual_content__cta_buttons",
+                    "label": "Cta Buttons",
+                    "name": "cta_buttons",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "button_label": "Add Button",
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "rows_per_page": 20,
+                    "pagination": 0,
+                    "parent_repeater": "field_contextual_navigation__contextual_content",
+                    "sub_fields": [
+                        {
+                            "key": "field_contextual_navigation__contextual_content__cta_buttons__url",
+                            "label": "Url",
+                            "name": "url",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_repeater": "field_contextual_navigation__contextual_content__cta_buttons"
+                        },
+                        {
+                            "key": "field_contextual_navigation__contextual_content__cta_buttons__cta_btn_type",
+                            "label": "Cta Btn Type",
+                            "name": "cta_btn_type",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "primary": "Primary",
+                                "secondary": "Secondary"
+                            },
+                            "default_value": "secondary",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_repeater": "field_contextual_navigation__contextual_content__cta_buttons"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/theme-contextual-navigation"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Fields for the Contextual Navigation block (auto-generated from the template).",
+    "show_in_rest": 0,
+    "modified": 1797465600
+}

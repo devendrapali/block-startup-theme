@@ -95,9 +95,9 @@
   opacity: 0 !important;
   transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-input:focus,
-select:focus,
-textarea:focus {
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
   outline: none !important;
 }
 @media screen and (max-width: 991px) {

@@ -32,6 +32,7 @@
   opacity: 0;
   max-height: 0;
   overflow: hidden;
+  visibility: hidden;
   /* transition: opacity 0.4s ease, max-height 0.4s ease; */
 }
 
@@ -45,6 +46,7 @@
 
 .block-accordion-image  .accordion-conent-item.active p {
   opacity: 1;
+  visibility: visible;
   max-height: 1000px;
   transition: max-height 1s ease;
   /* large enough for all content */
@@ -56,6 +58,29 @@
   position: relative;
   padding-right: 48px;
   font-size: 2.25rem;
+}
+
+/* Title button: looks like the heading it sits in */
+.block-accordion-image .accordion-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Stretch the click target over the whole heading, including the +/- icon */
+.block-accordion-image .accordion-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .block-accordion-image  .accordion-conent-item.active .accordion-title {
@@ -115,7 +140,6 @@
 .image-content-item figure {
   height: 100%;
   width: 100%;
-  /* background-image: url('https://site-yb.d12ff48584982431e0436e982207b38b-11281.sites.k-hosting.co.uk/wp-content/uploads/2025/10/ladies-e1761900686117.jpg'); */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

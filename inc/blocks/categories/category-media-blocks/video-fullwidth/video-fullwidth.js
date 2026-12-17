@@ -1,111 +1,116 @@
-jQuery(document).ready(function ($) {
-  const $mainVideoWrapper = $('.video-wrapper');
-  const $mainVideo = $mainVideoWrapper.find('.site-inline-player');
-  const $popupOverlay = $('.video-popup-overlay');
-  const $popupVideo = $('.popup-video');
-  const $videoControl = $('.js-video-control');
-  const $playIcon = $videoControl.find('.play');
-  const $pauseIcon = $videoControl.find('.pause');
+jQuery(function ($) {
+  'use strict';
 
-  // --- Utility Function to Block/Restore Scroll ---
-  const toggleBodyScroll = (shouldBlock) => {
-      if (shouldBlock) {
-          // Block scrolling when the modal is open
-          $('body, html').css('overflow', 'hidden');
-      } else {
-          // Restore scrolling when the modal is closed
-          $('body, html').css('overflow', '');
-      }
-  };
-
-
-  // --- 1. Inline Video Play/Pause Control (Self-hosted only) ---
-  if ($mainVideo.is('video')) {
-      // Initial icon state
-      if ($mainVideo.get(0).paused === false) {
-           $playIcon.hide();
-           $pauseIcon.show();
-      } else {
-           $playIcon.show();
-           $pauseIcon.hide();
-      }
-
-      $videoControl.on('click', function (e) {
-          e.stopPropagation();
-
-          if ($mainVideo.get(0).paused) {
-              $mainVideo.get(0).play();
-              $playIcon.hide();
-              $pauseIcon.show();
-          } else {
-              $mainVideo.get(0).pause();
-              $playIcon.show();
-              $pauseIcon.hide();
-          }
-      });
+  // Block/restore page scroll while a popup is open.
+  function toggleBodyScroll(shouldBlock) {
+    $('body, html').css('overflow', shouldBlock ? 'hidden' : '');
   }
 
+  $('.video-fullwidth').each(function () {
+    var $block = $(this);
 
-  // --- 2. Popup Opening ---
-  $('.video-info').on('click', function () {
-      // 🚨 NEW: Block background scrolling
+    if ($block.data('videoInit')) {
+      return;
+    }
+    $block.data('videoInit', true);
+
+    var $wrapper = $block.find('.video-wrapper').first();
+    var $mainVideo = $wrapper.find('video.site-inline-player').first();
+    var mainVideo = $mainVideo.get(0);
+    var $videoControl = $wrapper.find('.js-video-control').first();
+    var $playIcon = $videoControl.find('.play');
+    var $pauseIcon = $videoControl.find('.pause');
+    var $popupOverlay = $block.find('.video-popup-overlay').first();
+    var popupVideo = $popupOverlay.find('.popup-video').get(0);
+    var $openButton = $wrapper.find('.js-video-open').first();
+
+    function syncControl() {
+      if (!mainVideo) {
+        return;
+      }
+      var playing = !mainVideo.paused;
+      $playIcon.toggle(!playing);
+      $pauseIcon.toggle(playing);
+      $videoControl.attr('aria-label', playing ? 'Pause video' : 'Play video');
+    }
+
+    function safePlay(video) {
+      if (!video || typeof video.play !== 'function') {
+        return;
+      }
+      var promise = video.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(function () {});
+      }
+    }
+
+    // 1. Inline play/pause (self-hosted only).
+    if (mainVideo) {
+      syncControl();
+      $mainVideo.on('play pause', syncControl);
+
+      $videoControl.on('click', function (e) {
+        e.stopPropagation();
+        if (mainVideo.paused) {
+          safePlay(mainVideo);
+        } else {
+          mainVideo.pause();
+        }
+      });
+    }
+
+    if (!$popupOverlay.length) {
+      return;
+    }
+
+    function openPopup() {
       toggleBodyScroll(true);
-
       $popupOverlay.fadeIn(300);
-      $popupVideo.prop('muted', false).prop('controls', true).get(0).play();
-  });
-
-  // --- 3. Popup Closing ---
-  $('.close-popup, .video-popup-overlay').on('click', function (e) {
-      // Prevent closing when clicking on the content inside the popup
-      if ($(e.target).is('.video-popup-overlay, .close-popup')) {
-          $popupOverlay.fadeOut(300, function () {
-              $popupVideo.get(0).pause();
-          });
-
-          // 🟢 NEW: Restore background scrolling
-          toggleBodyScroll(false);
-
-          // Reset the main video to muted loop (if applicable)
-          if ($mainVideo.is('video')) {
-              $mainVideo.prop('muted', true).prop('loop', true).get(0).play();
-          }
+      if (popupVideo) {
+        popupVideo.muted = false;
+        popupVideo.controls = true;
+        safePlay(popupVideo);
       }
-  });
+      $popupOverlay.find('.close-popup').trigger('focus');
+    }
 
-  // --- 4. Prevent popup close when clicking the video content ---
-  $('.video-popup').on('click', function(e) {
-      e.stopPropagation();
-  });
+    function closePopup() {
+      $popupOverlay.fadeOut(300, function () {
+        if (popupVideo) {
+          popupVideo.pause();
+        }
+      });
+      toggleBodyScroll(false);
 
-  // --- 5. Initial Scroll Assurance ---
-  // Ensure scroll is restored on page load, in case it was left hidden by a previous page or script error.
-  toggleBodyScroll(false);
+      // Resume the inline muted loop.
+      if (mainVideo) {
+        mainVideo.muted = true;
+        mainVideo.loop = true;
+        safePlay(mainVideo);
+      }
+      $openButton.trigger('focus');
+    }
+
+    // 2. Open: the title button, or anywhere on the info bar except the play/pause control.
+    $wrapper.find('.video-info').on('click', function (e) {
+      if ($(e.target).closest('.js-video-control').length) {
+        return;
+      }
+      openPopup();
+    });
+
+    // 3. Close: the close button or a click on the backdrop.
+    $popupOverlay.on('click', function (e) {
+      if ($(e.target).is('.video-popup-overlay') || $(e.target).closest('.close-popup').length) {
+        closePopup();
+      }
+    });
+
+    // Escape closes the popup.
+    $(document).on('keydown', function (e) {
+      if (e.key === 'Escape' && $popupOverlay.is(':visible')) {
+        closePopup();
+      }
+    });
+  });
 });
-
-/* jQuery(document).ready(function ($) {
-    const $mainVideo = $('.video-wrapper video');
-    const $popupOverlay = $('.video-popup-overlay');
-    const $popupVideo = $('.popup-video');
-  
-    // When clicking on the info area, open popup
-    $('.video-info').on('click', function () {
-      $popupOverlay.fadeIn(300);
-      $popupVideo.prop('muted', false).prop('controls', true).get(0).play();
-    });
-  
-    // When closing the popup
-    $('.close-popup, .video-popup-overlay').on('click', function (e) {
-      if ($(e.target).is('.video-popup-overlay, .close-popup')) {
-        $popupOverlay.fadeOut(300, function () {
-          $popupVideo.get(0).pause();
-        });
-  
-        // Reset the main video to muted loop
-        $mainVideo.prop('muted', true).prop('loop', true).get(0).play();
-      }
-    });
-  });
-  
- */
-  

@@ -1,0 +1,41 @@
+{
+    "key": "group_theme_custom_embed",
+    "title": "Block: Custom Embed",
+    "fields": [
+        {
+            "key": "field_custom_embed__embed_url",
+            "label": "Embed Url",
+            "name": "embed_url",
+            "type": "url",
+            "instructions": "Embed URL used as the iframe src (e.g. Spotify embed link).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/theme-custom-embed"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Fields for the Custom Embed block (auto-generated from the template).",
+    "show_in_rest": 0,
+    "modified": 1797465600
+}

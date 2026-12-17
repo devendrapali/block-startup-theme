@@ -1,8 +1,13 @@
 <?php
-/*
-Block Name: CTA - Two Column
-Block Keywords: two column, cta text, two column
-*/
+/**
+ * Block Name: CTA – Two Column
+ * Description: Two column call to action with image, heading, content and link.
+ * Block Keywords: cta, two column, image
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
+ */
 
 // Fetch content fields
 $site_image       = get_field('image') ?? '';
@@ -13,10 +18,19 @@ $site_read_more   = get_field('read_more') ?? [];
 
 $site_read_more_url    = $site_read_more['url'] ?? '#';
 $site_read_more_title  = $site_read_more['title'] ?? '';
-$site_read_more_target = $site_read_more['target'] ?? '_self';
+$site_read_more_target = !empty($site_read_more['target']) ? $site_read_more['target'] : '_self';
+
+// Image field may return a URL, an attachment ID or an array depending on settings.
+$site_image_alt = '';
+if (is_array($site_image)) {
+    $site_image_alt = $site_image['alt'] ?? '';
+    $site_image     = $site_image['url'] ?? '';
+} elseif (is_numeric($site_image)) {
+    $site_image_alt = (string) get_post_meta((int) $site_image, '_wp_attachment_image_alt', true);
+    $site_image     = wp_get_attachment_image_url((int) $site_image, 'full') ?: '';
+}
 
 $site_block_opts = site_render_block_options($block, 'site_cta_two_column');
-//echo $site_block_opts['style']; 
 if (! empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
@@ -37,7 +51,7 @@ if (!empty($site_block_opts['parallax_enabled'])) {
         <div class="text-image-wrapper">
             <?php if ($site_image): ?>
                 <figure>
-                    <img src="<?= esc_url($site_image) ?>" alt="<?= esc_attr($site_heading) ?>">
+                    <img src="<?= esc_url($site_image) ?>" alt="<?= esc_attr($site_image_alt ?: $site_heading) ?>">
                 </figure>
             <?php endif; ?>
 
@@ -58,7 +72,7 @@ if (!empty($site_block_opts['parallax_enabled'])) {
 
             <?php if ($site_read_more_title): ?>
                 <div class="cta-buttons">
-                    <a class="btn primary" href="<?= esc_url($site_read_more_url) ?>" target="<?= esc_attr($site_read_more_target) ?>">
+                    <a class="btn primary" href="<?= esc_url($site_read_more_url) ?>" target="<?= esc_attr($site_read_more_target) ?>"<?= $site_read_more_target === '_blank' ? ' rel="noopener noreferrer"' : ''; ?>>
                         <span><?= esc_html($site_read_more_title) ?></span>
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M11.8595 6.28963L6.29113 11.8594C6.13051 12.0469 5.8628 12.0469 5.70218 11.8594C5.62186 11.7791 5.56832 11.672 5.56832 11.5649C5.56832 11.4577 5.62186 11.3506 5.70218 11.2703L10.5209 6.42352H0.428332C0.187395 6.42352 0 6.23608 0 5.99508C0 5.75408 0.187395 5.56663 0.428332 5.56663H10.5209L5.70218 0.719846C5.51478 0.559179 5.51478 0.291401 5.70218 0.130734C5.88957 -0.0299325 6.13051 -0.0567103 6.29113 0.130734L11.8595 5.70052C12.0468 5.86119 12.0468 6.12896 11.8595 6.28963Z" fill="white" />

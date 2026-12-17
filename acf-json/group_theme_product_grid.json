@@ -1,0 +1,807 @@
+{
+    "key": "group_theme_product_grid",
+    "title": "Block: Product Grid",
+    "fields": [
+        {
+            "key": "field_product_grid__heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_product_grid__product_source",
+            "label": "Products",
+            "name": "product_source",
+            "type": "select",
+            "instructions": "Hand-pick products row by row, or fill the grid automatically.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "manual": "Hand-picked rows",
+                "auto": "Automatic"
+            },
+            "default_value": "manual",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_product_grid__auto_source",
+            "label": "Show",
+            "name": "auto_source",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_product_grid__product_source",
+                        "operator": "==",
+                        "value": "auto"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "latest": "Latest products",
+                "on_sale": "On sale",
+                "featured": "Featured",
+                "best_selling": "Best selling",
+                "category": "From a category"
+            },
+            "default_value": "latest",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_product_grid__auto_count",
+            "label": "Number of Products",
+            "name": "auto_count",
+            "type": "number",
+            "instructions": "Maximum 24.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_product_grid__product_source",
+                        "operator": "==",
+                        "value": "auto"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 6,
+            "placeholder": "",
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_product_grid__auto_category",
+            "label": "Category",
+            "name": "auto_category",
+            "type": "taxonomy",
+            "instructions": "Includes sub-categories.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_product_grid__product_source",
+                        "operator": "==",
+                        "value": "auto"
+                    },
+                    {
+                        "field": "field_product_grid__auto_source",
+                        "operator": "==",
+                        "value": "category"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "product_cat",
+            "field_type": "select",
+            "allow_null": 1,
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "multiple": 0
+        },
+        {
+            "key": "field_product_grid__auto_card_type",
+            "label": "Card Type",
+            "name": "auto_card_type",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_product_grid__product_source",
+                        "operator": "==",
+                        "value": "auto"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "primary": "Primary",
+                "secondary": "Secondary",
+                "image": "Image"
+            },
+            "default_value": "secondary",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_product_grid__auto_card_size",
+            "label": "Card Size",
+            "name": "auto_card_size",
+            "type": "select",
+            "instructions": "Three cards per row.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_product_grid__product_source",
+                        "operator": "==",
+                        "value": "auto"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "small": "Small",
+                "medium": "Medium",
+                "large": "Large"
+            },
+            "default_value": "medium",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_product_grid__auto_card_meta",
+            "label": "Card Shows",
+            "name": "auto_card_meta",
+            "type": "checkbox",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_product_grid__product_source",
+                        "operator": "==",
+                        "value": "auto"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "category": "Categories",
+                "excerpt": "Short description",
+                "read_more": "View product link"
+            },
+            "default_value": [
+                "excerpt",
+                "read_more"
+            ],
+            "return_format": "value",
+            "allow_custom": 0,
+            "layout": "horizontal",
+            "toggle": 0,
+            "save_custom": 0,
+            "custom_choice_button_text": "Add new choice"
+        },
+        {
+            "key": "field_product_grid__wrap_product_grid",
+            "label": "Product Rows",
+            "name": "wrap_product_grid",
+            "type": "repeater",
+            "instructions": "Each row holds up to three product cards.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_product_grid__product_source",
+                        "operator": "==",
+                        "value": "manual"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Add Row",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_type_card_one",
+                    "label": "Card One Type",
+                    "name": "select_type_card_one",
+                    "type": "select",
+                    "instructions": "Primary/Secondary: text card. Image: large product image only.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "primary": "Primary",
+                        "secondary": "Secondary",
+                        "image": "Image"
+                    },
+                    "default_value": "primary",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__size_card_one",
+                    "label": "Card One Size",
+                    "name": "size_card_one",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "small": "Small",
+                        "medium": "Medium",
+                        "large": "Large"
+                    },
+                    "default_value": "medium",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_product_card_one",
+                    "label": "Card One Product",
+                    "name": "select_product_card_one",
+                    "type": "post_object",
+                    "instructions": "Leave empty to skip this card.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "post_type": [
+                        "product"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "return_format": "id",
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "bidirectional": 0,
+                    "ui": 1,
+                    "bidirectional_target": []
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_image_card_one",
+                    "label": "Card One Image Override",
+                    "name": "select_image_card_one",
+                    "type": "image",
+                    "instructions": "Optional; replaces the product image on this card.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_meta_card_one",
+                    "label": "Card One Show",
+                    "name": "select_meta_card_one",
+                    "type": "checkbox",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "category": "Categories",
+                        "excerpt": "Short description",
+                        "read_more": "View product link"
+                    },
+                    "default_value": [
+                        "excerpt",
+                        "read_more"
+                    ],
+                    "return_format": "value",
+                    "allow_custom": 0,
+                    "save_custom": 0,
+                    "layout": "vertical",
+                    "toggle": 0
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_type_card_two",
+                    "label": "Card Two Type",
+                    "name": "select_type_card_two",
+                    "type": "select",
+                    "instructions": "Primary/Secondary: text card. Image: large product image only.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "primary": "Primary",
+                        "secondary": "Secondary",
+                        "image": "Image"
+                    },
+                    "default_value": "primary",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__size_card_two",
+                    "label": "Card Two Size",
+                    "name": "size_card_two",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "small": "Small",
+                        "medium": "Medium",
+                        "large": "Large"
+                    },
+                    "default_value": "medium",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_product_card_two",
+                    "label": "Card Two Product",
+                    "name": "select_product_card_two",
+                    "type": "post_object",
+                    "instructions": "Leave empty to skip this card.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "post_type": [
+                        "product"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "return_format": "id",
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "bidirectional": 0,
+                    "ui": 1,
+                    "bidirectional_target": []
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_image_card_two",
+                    "label": "Card Two Image Override",
+                    "name": "select_image_card_two",
+                    "type": "image",
+                    "instructions": "Optional; replaces the product image on this card.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_meta_card_two",
+                    "label": "Card Two Show",
+                    "name": "select_meta_card_two",
+                    "type": "checkbox",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "category": "Categories",
+                        "excerpt": "Short description",
+                        "read_more": "View product link"
+                    },
+                    "default_value": [
+                        "excerpt",
+                        "read_more"
+                    ],
+                    "return_format": "value",
+                    "allow_custom": 0,
+                    "save_custom": 0,
+                    "layout": "vertical",
+                    "toggle": 0
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_type_card_three",
+                    "label": "Card Three Type",
+                    "name": "select_type_card_three",
+                    "type": "select",
+                    "instructions": "Primary/Secondary: text card. Image: large product image only.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "primary": "Primary",
+                        "secondary": "Secondary",
+                        "image": "Image"
+                    },
+                    "default_value": "primary",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__size_card_three",
+                    "label": "Card Three Size",
+                    "name": "size_card_three",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "small": "Small",
+                        "medium": "Medium",
+                        "large": "Large"
+                    },
+                    "default_value": "medium",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_product_card_three",
+                    "label": "Card Three Product",
+                    "name": "select_product_card_three",
+                    "type": "post_object",
+                    "instructions": "Leave empty to skip this card.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "post_type": [
+                        "product"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "return_format": "id",
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "bidirectional": 0,
+                    "ui": 1,
+                    "bidirectional_target": []
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_image_card_three",
+                    "label": "Card Three Image Override",
+                    "name": "select_image_card_three",
+                    "type": "image",
+                    "instructions": "Optional; replaces the product image on this card.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
+                },
+                {
+                    "key": "field_product_grid__wrap_product_grid__select_meta_card_three",
+                    "label": "Card Three Show",
+                    "name": "select_meta_card_three",
+                    "type": "checkbox",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_product_grid__wrap_product_grid",
+                    "choices": {
+                        "category": "Categories",
+                        "excerpt": "Short description",
+                        "read_more": "View product link"
+                    },
+                    "default_value": [
+                        "excerpt",
+                        "read_more"
+                    ],
+                    "return_format": "value",
+                    "allow_custom": 0,
+                    "save_custom": 0,
+                    "layout": "vertical",
+                    "toggle": 0
+                }
+            ]
+        },
+        {
+            "key": "field_product_grid__show_image",
+            "label": "Product Image",
+            "name": "show_image",
+            "type": "true_false",
+            "instructions": "On Primary/Secondary cards.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_product_grid__show_price",
+            "label": "Price",
+            "name": "show_price",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_product_grid__show_rating",
+            "label": "Rating",
+            "name": "show_rating",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_product_grid__show_sale_badge",
+            "label": "Sale Badge",
+            "name": "show_sale_badge",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_product_grid__show_add_to_cart",
+            "label": "Add to Cart Button",
+            "name": "show_add_to_cart",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/theme-product-grid"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Fields for the Product Grid block (WooCommerce).",
+    "show_in_rest": 0,
+    "modified": 1797509164
+}

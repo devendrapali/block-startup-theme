@@ -1,50 +1,61 @@
-jQuery(document).ready(function ($) {
-  var $sliderCarousel = $(".carousel-center");
+/**
+ * Center Slider block: centred slick slider with a "current/total" counter.
+ * Scoped per block instance; also runs in ACF/SCF editor previews.
+ */
+jQuery(function ($) {
+  function init($scope) {
+    if (!$.fn.slick) return;
 
-  $sliderCarousel.slick({
-    slidesToShow: 1,
-    dots: false,
-    centerMode: true,
-    centerPadding: "20%", // Desktop: 20% of adjacent slides visible
-    arrows: true,
-    prevArrow: $(".prev-btn-cs"),
-    nextArrow: $(".next-btn-cs"),
-    responsive: [
-      {
-        breakpoint: 991, // Tablets and below
-        settings: {
-          centerPadding: "10%", // 5% for tablets/mobile
-        },
-      },
-      {
-        breakpoint: 576, // Small phones
-        settings: {
-          centerPadding: "10%", // 2% for very small screens
-        },
-      },
-    ],
-  });
+    $scope.each(function () {
+      var $block = $(this);
+      var $sliderCarousel = $block.find('.carousel-center').first();
+      if (!$sliderCarousel.length || $sliderCarousel.hasClass('slick-initialized')) return;
 
-  // Update counter function
-  function updateCounter(slick, currentSlide) {
-    var totalSlides = slick.slideCount;
-    var currentSlideNumber = currentSlide + 1; // Convert to 1-indexed
-    $(".slider-counter-cs").text(currentSlideNumber + "/" + totalSlides);
+      var $counter = $block.find('.slider-counter-cs');
+
+      function updateCounter(slick, currentSlide) {
+        $counter.text(currentSlide + 1 + '/' + slick.slideCount);
+      }
+
+      // Bind before init so the "init" event is caught.
+      $sliderCarousel.on('init', function (event, slick) {
+        updateCounter(slick, 0);
+      });
+      $sliderCarousel.on('afterChange', function (event, slick, currentSlide) {
+        updateCounter(slick, currentSlide);
+      });
+
+      $sliderCarousel.slick({
+        slidesToShow: 1,
+        dots: false,
+        centerMode: true,
+        centerPadding: '20%', // Desktop: 20% of adjacent slides visible
+        arrows: true,
+        prevArrow: $block.find('.prev-btn-cs'),
+        nextArrow: $block.find('.next-btn-cs'),
+        responsive: [
+          {
+            breakpoint: 991, // Tablets and below
+            settings: {
+              centerPadding: '10%',
+            },
+          },
+          {
+            breakpoint: 576, // Small phones
+            settings: {
+              centerPadding: '10%',
+            },
+          },
+        ],
+      });
+    });
   }
 
-  // Update counter on slide change
-  $sliderCarousel.on("afterChange", function (event, slick, currentSlide) {
-    updateCounter(slick, currentSlide);
-  });
+  init($('.block-carousel-center'));
 
-  // Initialize counter on page load
-  $sliderCarousel.on("init", function (event, slick) {
-    updateCounter(slick, 0);
-  });
-
-  // If slider is already initialized, update immediately
-  if ($sliderCarousel.hasClass("slick-initialized")) {
-    var slick = $sliderCarousel.slick("getSlick");
-    updateCounter(slick, slick.currentSlide);
+  if (window.acf) {
+    window.acf.addAction('render_block_preview/type=theme-center-slider', function ($el) {
+      init($el.find('.block-carousel-center').addBack('.block-carousel-center'));
+    });
   }
 });

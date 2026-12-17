@@ -1,8 +1,13 @@
 <?php
-/*
-Block Name: Product Category Banner
-Block Keywords: hero, site
-*/
+/**
+ * Block Name: Hero Banner – Category
+ * Description: Category archive banner using the term name and description, or custom text.
+ * Block Keywords: hero, banner, category, archive
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
+ */
 
 $site_block_opts = site_render_block_options($block, 'site_hero_image_color');
 
@@ -54,13 +59,9 @@ if (empty($site_heading) && empty($site_description) && is_tax('product-category
       <?php endif; ?>
       
       <?php if (!empty($site_description)): ?>
-        <?php 
-        if (is_tax('product-category') && empty(get_field('description'))): 
-            echo '<p>' . esc_html($site_description) . '</p>';
-        else: 
-  
-            echo '<p>' . esc_html($site_description) . '</p>';
-        endif;
+        <?php
+        // term_description() returns HTML (already wrapped in <p>); plain textarea text gets wrapped here.
+        echo wp_kses_post( false !== strpos( $site_description, '<p' ) ? $site_description : wpautop( $site_description ) );
         ?>
       <?php endif; ?>
     </div>

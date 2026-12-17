@@ -1,10 +1,10 @@
 <?php
 /**
  * Title: Hidden post meta
- * Slug: north-east-photograp/hidden-post-meta
+ * Slug: block-startup-theme/hidden-post-meta
  * Inserter: no
  *
- * @package north-east-photograp
+ * @package block-startup-theme
  * @since 1.0.0
  */
 ?>
@@ -18,7 +18,7 @@
 	<!-- /wp:group -->
 	<!-- wp:group {"layout":{"type":"constrained"}} -->
 	<div class="wp-block-group">
-		<!-- wp:post-terms {"term":"category","prefix":"<?php echo esc_html__( 'Categories: ', 'north-east-photograp' )?>"} /-->
+		<!-- wp:post-terms {"term":"category","prefix":"<?php echo esc_html__( 'Categories: ', 'block-startup-theme' )?>"} /-->
 	</div>
 	<!-- /wp:group -->
 </div>

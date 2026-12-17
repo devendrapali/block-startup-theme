@@ -1,4 +1,4 @@
-# New Theme
+# Block Startup
 
 A modern WordPress theme boilerplate designed for startups, featuring responsive design, optimized performance, and developer-friendly tooling.
 
@@ -108,11 +108,53 @@ find . -type f \( -name "*.php" -o -name "*.js" -o -name "*.css" -o -name "*.jso
 - `patterns/` - Block patterns
 - `templates/` - Page templates
 
+- `inc/blocks/` - SCF blocks (one folder per block, auto-registered)
+- `acf-json/` - SCF field groups (Local JSON, loaded and saved automatically)
+- `theme.json` - Fonts, font sizes, colours and spacing (edit in Appearance > Editor > Styles)
+
+#### Styles (fonts, sizes, colours)
+
+Typography and colours for body text, headings, links and buttons live in `theme.json`, so they can be changed in **Appearance > Editor > Styles** without code. Don't hard-code font families, font sizes or colours in CSS; use the preset variables instead, e.g. `var(--wp--preset--color--primary)` or `var(--wp--preset--font-size--large)`. The older `--c-*`, `--fs-*` and `--color-*` variables in `style.css` are aliases of those presets.
+
+#### SCF Blocks
+
+Requires the **Secure Custom Fields** plugin (ACF Pro works too).
+
+Every folder in `inc/blocks/` (or in `inc/blocks/categories/category-<name>/`, which also creates an inserter category) is registered as a block named `acf/theme-<folder-name>`. A block folder contains:
+
+```
+inc/blocks/my-block/
+├── my-block.php     # render template (required)
+├── my-block.css     # optional, loaded only where the block is used
+├── my-block.js      # optional, loaded only where the block is used
+└── preview.png      # optional inserter preview image
+```
+
+The block's settings come from the header comment of its PHP file:
+
+```php
+<?php
+/**
+ * Block Name: My Block
+ * Description: What the block does (shown in the inserter).
+ * Block Keywords: hero, banner
+ * Block Icon: star-filled                (optional Dashicon slug or SVG; default theme icon)
+ * Block Mode: preview                     (optional: preview | edit | auto; default preview)
+ * Script Dependencies: slick, jquery      (optional: jquery, slick, gsap, scrolltrigger, flip, lenis or any script handle)
+ * Style Dependencies: slick               (optional)
+ * Block Requires: woocommerce             (optional: only register when the plugin is active; woocommerce, gravityforms, or a function/class name)
+ */
+```
+
+Note: the block's *name* (`acf/theme-<folder>`) comes from the folder and is saved in page content, so don't rename a block folder once the block is in use. The *title* shown in the editor comes from `Block Name:`.
+
+**Fields:** create a field group in **SCF > Field Groups** with the location rule *Block is equal to <your block>*. It is saved to `acf-json/` automatically, so it travels with the theme. Read fields in the template with `get_field('field_name')`. Every block also gets the shared **Block Options** group (width, background, height/parallax, spacing); call `site_render_block_options($block, 'prefix')` in the template to use them (see existing blocks).
+
 #### WordPress Integration
 
 - Activate the theme in WordPress admin
-- Customize theme settings through the WordPress Customizer
-- Use block editor for content creation
+- Install and activate Secure Custom Fields
+- Use the block editor for content creation
 
 ### Building for Production
 

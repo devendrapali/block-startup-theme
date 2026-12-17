@@ -1,8 +1,13 @@
 <?php
-/*
-Block Name: Image Grid
-Block Keywords: logo, image, grid, site
-*/
+/**
+ * Block Name: Image Grid
+ * Description: Grid of images (e.g. logos) with optional captions.
+ * Block Keywords: image, grid, logos, gallery
+ *
+ * Field names used in this template must match the SCF field group in acf-json/.
+ *
+ * @package block-startup-theme
+ */
 
 // Fetch ACF fields
 $site_heading_image = get_field('heading_image') ?? '';
@@ -15,6 +20,26 @@ if (!empty($site_block_opts['style'])) {
 }
 $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 
+/**
+ * Normalise an image field value (URL, attachment ID or array) to [url, alt].
+ * Alt falls back to the given text (e.g. the caption), else empty.
+ */
+$site_image_data = static function ($image, $fallback_alt = '') {
+    $url = '';
+    $alt = '';
+    if (is_array($image)) {
+        $url = $image['url'] ?? '';
+        $alt = $image['alt'] ?? '';
+    } elseif (is_numeric($image)) {
+        $url = wp_get_attachment_image_url((int) $image, 'full') ?: '';
+        $alt = (string) get_post_meta((int) $image, '_wp_attachment_image_alt', true);
+    } elseif (is_string($image)) {
+        $url = $image;
+    }
+    return [$url, $alt !== '' ? $alt : (string) $fallback_alt];
+};
+
+[$site_heading_image_url, $site_heading_image_alt] = $site_image_data($site_heading_image);
 ?>
 
 <section id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block bg-<?= esc_attr($site_block_opts['opts']['background']) ?> block-image-grid <?= esc_attr($site_parallax_class) ?>">
@@ -27,15 +52,10 @@ if (!empty($site_block_opts['parallax_enabled'])) {
 
 
     <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?>">
-    <?php if (!empty($site_heading_image)): ?>
+    <?php if (!empty($site_heading_image_url)): ?>
         <div class="image-wrapper d-flex align-center justify-center">
             <figure>
-        
-                    <img src="<?= esc_url($site_heading_image); ?>" alt="Logo Grid Placeholder">
-               
-               <?php // else: ?>
-                    <!-- <img src="/wp-content/uploads/2025/10/site_1949_colored.svg" alt="Logo Grid Placeholder"> -->
-             
+                <img src="<?= esc_url($site_heading_image_url); ?>" alt="<?= esc_attr($site_heading_image_alt); ?>">
             </figure>
         </div>
 
@@ -43,13 +63,14 @@ if (!empty($site_block_opts['parallax_enabled'])) {
          if (!empty($site_content_rows)): ?>
         <div class="image-grid d-flex flex-direction-row flex-wrap">
    
-                <?php foreach ($site_content_rows as $site_index => $site_row): ?>
-                    <?php $site_image = $site_row['image'] ?? '';
+                <?php foreach ((array) $site_content_rows as $site_row): ?>
+                    <?php
                     $site_image_caption = $site_row['caption'] ?? '';
+                    [$site_image, $site_image_alt] = $site_image_data($site_row['image'] ?? '', $site_image_caption);
                     ?>
                     <?php if ($site_image): ?>
                         <figure class="grid-item">
-                            <img src="<?= esc_url($site_image); ?>" alt="Logo <?= $site_index + 1; ?>">
+                            <img src="<?= esc_url($site_image); ?>" alt="<?= esc_attr($site_image_alt); ?>">
                             <?php 
      
             if (!empty($site_image_caption)) : 

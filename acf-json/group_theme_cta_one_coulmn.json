@@ -1,0 +1,106 @@
+{
+    "key": "group_theme_cta_one_coulmn",
+    "title": "Block: CTA - One Column",
+    "fields": [
+        {
+            "key": "field_cta_one_coulmn__content_size",
+            "label": "Content Size",
+            "name": "content_size",
+            "type": "select",
+            "instructions": "Width of the text column.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "default": "Default",
+                "full_width": "Full Width",
+                "narrow": "Narrow",
+                "narrow_wide": "Narrow Wide",
+                "extra_narrow": "Extra Narrow"
+            },
+            "default_value": "default",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_cta_one_coulmn__heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Output as raw HTML. Use {logo} to insert the logo image inline.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_cta_one_coulmn__description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_cta_one_coulmn__read_more",
+            "label": "Read More",
+            "name": "read_more",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/theme-cta-one-coulmn"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Fields for the CTA - One Column block (auto-generated from the template).",
+    "show_in_rest": 0,
+    "modified": 1797465600
+}

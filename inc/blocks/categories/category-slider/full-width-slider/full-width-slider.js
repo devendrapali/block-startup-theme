@@ -1,105 +1,100 @@
-jQuery(document).ready(function ($) {
-  var $slider = $(".carousel-full-width");
-  var $track = $(".slider-scrollbar-track");
-  var $thumb = $(".slider-scrollbar-thumb");
+/**
+ * Full Width Slider block: slick slider with a draggable scrollbar thumb.
+ * Scoped per block instance; also runs in ACF/SCF editor previews.
+ */
+jQuery(function ($) {
+  var uid = 0;
 
-  // Initialize Slick with infinite: false for 1:1 mapping
-  $slider.slick({
-    slidesToShow: 1,
-    dots: false,
-    arrows: true,
-    prevArrow: $(".prev-btn-fw"),
-    nextArrow: $(".next-btn-fw"),
-    infinite: false,
-  });
+  function init($scope) {
+    if (!$.fn.slick) return;
 
-  // --- Synchronization Logic ---
+    $scope.each(function () {
+      var $block = $(this);
+      var $slider = $block.find('.carousel-full-width').first();
+      if (!$slider.length || $slider.hasClass('slick-initialized')) return;
+      if (!$slider.children().length) return;
 
-  var slideCount = $slider.slick("getSlick").slideCount;
-  var thumbWidthPercent = 100 / slideCount;
+      var $track = $block.find('.slider-scrollbar-track');
+      var $thumb = $block.find('.slider-scrollbar-thumb');
 
-  // Set initial thumb width
-  $thumb.css("width", thumbWidthPercent + "%");
+      // infinite: false for a 1:1 mapping between slides and thumb positions.
+      $slider.slick({
+        slidesToShow: 1,
+        dots: false,
+        arrows: true,
+        prevArrow: $block.find('.prev-btn-fw'),
+        nextArrow: $block.find('.next-btn-fw'),
+        infinite: false,
+      });
 
-  // Update thumb position when slider changes
-  $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
-    var newLeft = nextSlide * thumbWidthPercent;
-    $thumb.css("left", newLeft + "%");
-  });
+      var slideCount = $slider.slick('getSlick').slideCount || 1;
+      var thumbWidthPercent = 100 / slideCount;
 
-  // Track Click: Jump to slide
-  $track.on("click", function (e) {
-    // Ignore if clicking on the thumb itself (handled by drag)
-    if ($(e.target).is($thumb)) return;
+      $thumb.css('width', thumbWidthPercent + '%');
 
-    var trackWidth = $(this).width();
-    var clickX = e.offsetX;
-    var percent = clickX / trackWidth;
+      // Move the thumb when the slide changes.
+      $slider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+        $thumb.css('left', nextSlide * thumbWidthPercent + '%');
+      });
 
-    var targetSlide = Math.floor(percent * slideCount);
-    // Ensure bounds
-    targetSlide = Math.min(Math.max(targetSlide, 0), slideCount - 1);
+      // Track click: jump to slide.
+      $track.on('click', function (e) {
+        if ($(e.target).is($thumb)) return; // thumb is handled by drag
 
-    $slider.slick("slickGoTo", targetSlide);
-  });
+        var percent = e.offsetX / $(this).width();
+        var targetSlide = Math.floor(percent * slideCount);
+        targetSlide = Math.min(Math.max(targetSlide, 0), slideCount - 1);
 
-  // Thumb Drag: Logic
-  var isDragging = false;
-  var startX, startLeftPercent;
+        $slider.slick('slickGoTo', targetSlide);
+      });
 
-  $thumb.on("mousedown", function (e) {
-    isDragging = true;
-    startX = e.pageX;
-    // Get current left percentage
-    var currentLeft = parseFloat($(this).css("left")) || 0;
-    var trackWidth = $track.width();
-    startLeftPercent = (currentLeft / trackWidth) * 100; // Convert px to % if needed, usually css left is px if set by jquery css but we set % above.
-    // Wait, jQuery .css('left') returns pixels.
-    // Let's rely on the visual position.
+      // Thumb drag.
+      var isDragging = false;
+      var startX = 0;
+      var startLeftPercent = 0;
+      var ns = '.siteFullWidthSlider' + ++uid;
 
-    // Better: use the index based calculation
-    var currentIndex = $slider.slick("slickCurrentSlide");
-    startLeftPercent = currentIndex * thumbWidthPercent;
+      $thumb.on('mousedown', function (e) {
+        isDragging = true;
+        startX = e.pageX;
+        startLeftPercent = $slider.slick('slickCurrentSlide') * thumbWidthPercent;
+        $(this).addClass('dragging');
+        e.preventDefault(); // prevent text selection
+      });
 
-    $(this).addClass("dragging");
-    e.preventDefault(); // Prevent text selection
-  });
+      $(document).on('mousemove' + ns, function (e) {
+        if (!isDragging) return;
 
-  $(document).on("mousemove", function (e) {
-    if (!isDragging) return;
+        var deltaPercent = ((e.pageX - startX) / $track.width()) * 100;
+        var newLeftPercent = Math.max(0, Math.min(startLeftPercent + deltaPercent, 100 - thumbWidthPercent));
 
-    var trackWidth = $track.width();
-    var deltaX = e.pageX - startX;
-    var deltaPercent = (deltaX / trackWidth) * 100;
-    var newLeftPercent = startLeftPercent + deltaPercent;
+        $thumb.css('left', newLeftPercent + '%');
+      });
 
-    // Constrain
-    newLeftPercent = Math.max(
-      0,
-      Math.min(newLeftPercent, 100 - thumbWidthPercent)
-    );
+      $(document).on('mouseup' + ns, function () {
+        if (!document.body.contains($block[0])) {
+          $(document).off(ns); // block removed (editor re-render)
+          return;
+        }
+        if (!isDragging) return;
+        isDragging = false;
+        $thumb.removeClass('dragging');
 
-    $thumb.css("left", newLeftPercent + "%");
+        // Snap to the nearest slide (jQuery returns "left" in px).
+        var currentPercent = (parseFloat($thumb.css('left')) || 0) / $track.width();
+        var nearestSlide = Math.round(currentPercent * slideCount);
+        nearestSlide = Math.min(Math.max(nearestSlide, 0), slideCount - 1);
 
-    // Optional: Real-time update (throttled) or wait for mouseup.
-    // Real-time might be jittery. Let's do it on mouseup for "slick" behavior,
-    // OR just update the slide if the index changes significantly.
-  });
+        $slider.slick('slickGoTo', nearestSlide);
+      });
+    });
+  }
 
-  $(document).on("mouseup", function (e) {
-    if (!isDragging) return;
-    isDragging = false;
-    $thumb.removeClass("dragging");
+  init($('.block-full-width-slider'));
 
-    // Calculate nearest slide based on final position
-    var trackWidth = $track.width();
-    var currentLeftPx = parseFloat($thumb.css("left"));
-    var currentPercent = currentLeftPx / trackWidth;
-
-    // Nearest index
-    var nearestSlide = Math.round(currentPercent * slideCount);
-    nearestSlide = Math.min(Math.max(nearestSlide, 0), slideCount - 1);
-
-    $slider.slick("slickGoTo", nearestSlide);
-  });
+  if (window.acf) {
+    window.acf.addAction('render_block_preview/type=theme-full-width-slider', function ($el) {
+      init($el.find('.block-full-width-slider').addBack('.block-full-width-slider'));
+    });
+  }
 });

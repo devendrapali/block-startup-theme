@@ -1,116 +1,116 @@
-gsap.registerPlugin(Flip);
+/**
+ * Curved Slider block: cards placed on a circle ("wheel") rotated with prev/next buttons.
+ * Scoped per block instance; also runs in ACF/SCF editor previews.
+ */
+(function () {
+  'use strict';
 
-let wheel = document.querySelector(".wheel"),
-  images = gsap.utils.toArray(".wheel__card"),
-  cards = gsap.utils.toArray(".wheel__card"),
-  header = document.querySelector(".curved-header"),
-  currentCard;
+  var GAP = 110;
+  var DEG2RAD = Math.PI / 180;
 
-// gsap.to(".arrow", { y: 5, ease: "power1.inOut", repeat: -1, yoyo: true });
+  function initBlock(block) {
+    if (!block || block.dataset.siteCurvedInit) return;
 
-function setup() {
-  const gap = 110;
-  const cardWidth = images[0].offsetWidth;
-  const totalCards = images.length;
-  const circumference = totalCards * (cardWidth + gap);
-  const radius = circumference / (2 * Math.PI);
-  gsap.set(wheel, { width: radius * 2, height: radius * 2 });
+    var wheel = block.querySelector('.wheel');
+    if (!wheel) return;
 
-  const center = radius;
-  const slice = 360 / totalCards;
-  const DEG2RAD = Math.PI / 180;
+    var cards = Array.prototype.slice.call(wheel.querySelectorAll('.wheel__card'));
+    if (!cards.length) return;
 
-  gsap.set(images, {
-    x: (i) => center + radius * Math.sin(i * slice * DEG2RAD),
-    y: (i) => center - radius * Math.cos(i * slice * DEG2RAD),
-    rotation: (i) => i * slice,
-    xPercent: -50,
-    yPercent: -50,
-  });
-}
-setup();
-window.addEventListener("resize", setup);
+    block.dataset.siteCurvedInit = '1';
 
-// cards.forEach(card => card.addEventListener("click", onClickCard));
-header.addEventListener("click", closeCurrentCard);
+    var total = cards.length;
+    var slice = 360 / total;
+    var currentRotation = 0;
+    var activeIndex = 0;
 
-function closeCurrentCard() {
-  if (currentCard) {
-    let img = header.querySelector("img"),
-      state = Flip.getState(img);
-    currentCard.appendChild(img);
-    Flip.from(state, { ease: "power1.inOut", scale: true });
-    currentCard = null;
-  }
-}
+    // Place the cards evenly around the wheel.
+    function setup() {
+      var cardWidth = cards[0].offsetWidth;
+      var circumference = total * (cardWidth + GAP);
+      var radius = circumference / (2 * Math.PI);
+      var center = radius;
 
-function onClickCard(e) {
-  let card = e.currentTarget,
-    image = card.querySelector("img");
-  if (card !== currentCard) {
-    closeCurrentCard();
-    currentCard = card;
-    let state = Flip.getState(image);
-    header.appendChild(image);
-    Flip.from(state, {
-      duration: 0.6,
-      scale: true,
-      ease: "power1.inOut",
-    });
-  } else {
-    closeCurrentCard();
-  }
-}
-
-// --- Manual rotation and active card tracking ---
-let currentRotation = 0;
-const rotationStep = 360 / images.length;
-let activeIndex = 0;
-
-const prevBtn = document.querySelector(".wheel-btn.prev");
-const nextBtn = document.querySelector(".wheel-btn.next");
-
-prevBtn.addEventListener("click", () => rotateWheel(-1));
-nextBtn.addEventListener("click", () => rotateWheel(1));
-
-updateActiveCard();
-
-function rotateWheel(direction) {
-  activeIndex += direction;
-
-  if (activeIndex >= images.length) activeIndex = 0;
-  if (activeIndex < 0) activeIndex = images.length - 1;
-
-  currentRotation = -rotationStep * activeIndex;
-
-  gsap.to(wheel, {
-    rotation: currentRotation,
-    duration: 1,
-    ease: "power2.inOut",
-    onUpdate: updateActiveCard,
-    onComplete: updateActiveCard,
-  });
-}
-
-// --- Update active card visually ---
-function updateActiveCard() {
-  const slice = 360 / images.length;
-  let normalizedRotation = ((currentRotation % 360) + 360) % 360;
-
-  let closestIndex = 0;
-  let closestDiff = 9999;
-
-  images.forEach((card, i) => {
-    let cardAngle = (i * slice + normalizedRotation) % 360;
-    if (cardAngle < 0) cardAngle += 360;
-
-    let diff = Math.min(cardAngle, 360 - cardAngle);
-    if (diff < closestDiff) {
-      closestDiff = diff;
-      closestIndex = i;
+      gsap.set(wheel, { width: radius * 2, height: radius * 2 });
+      gsap.set(cards, {
+        x: function (i) { return center + radius * Math.sin(i * slice * DEG2RAD); },
+        y: function (i) { return center - radius * Math.cos(i * slice * DEG2RAD); },
+        rotation: function (i) { return i * slice; },
+        xPercent: -50,
+        yPercent: -50,
+      });
     }
-  });
-  images.forEach((card, i) => {
-    card.classList.toggle("site-curved-active", i === closestIndex);
-  });
-}
+
+    // Highlight the card closest to the top of the wheel.
+    function updateActiveCard() {
+      var normalizedRotation = ((currentRotation % 360) + 360) % 360;
+      var closestIndex = 0;
+      var closestDiff = Infinity;
+
+      cards.forEach(function (card, i) {
+        var cardAngle = (i * slice + normalizedRotation) % 360;
+        if (cardAngle < 0) cardAngle += 360;
+        var diff = Math.min(cardAngle, 360 - cardAngle);
+        if (diff < closestDiff) {
+          closestDiff = diff;
+          closestIndex = i;
+        }
+      });
+
+      cards.forEach(function (card, i) {
+        card.classList.toggle('site-curved-active', i === closestIndex);
+      });
+    }
+
+    function rotateWheel(direction) {
+      activeIndex = (activeIndex + direction + total) % total;
+      currentRotation = -slice * activeIndex;
+
+      gsap.to(wheel, {
+        rotation: currentRotation,
+        duration: 1,
+        ease: 'power2.inOut',
+        onUpdate: updateActiveCard,
+        onComplete: updateActiveCard,
+      });
+    }
+
+    var prevBtn = block.querySelector('.wheel-btn.prev');
+    var nextBtn = block.querySelector('.wheel-btn.next');
+    if (prevBtn) prevBtn.addEventListener('click', function () { rotateWheel(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { rotateWheel(1); });
+
+    function onResize() {
+      if (!document.body.contains(block)) {
+        window.removeEventListener('resize', onResize); // block removed (editor re-render)
+        return;
+      }
+      setup();
+    }
+
+    setup();
+    updateActiveCard();
+    window.addEventListener('resize', onResize);
+  }
+
+  function init(scope) {
+    if (typeof gsap === 'undefined') return;
+    Array.prototype.forEach.call(scope, initBlock);
+  }
+
+  function run() {
+    init(document.querySelectorAll('.block-curved-slider'));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+
+  if (window.acf) {
+    window.acf.addAction('render_block_preview/type=theme-curved-slider', function ($el) {
+      init($el.find('.block-curved-slider').addBack('.block-curved-slider').get());
+    });
+  }
+})();
