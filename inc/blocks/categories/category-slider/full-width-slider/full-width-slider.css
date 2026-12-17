@@ -1,0 +1,123 @@
+.single-post .wp-block-post-content .custom-block.block-full-width-slider {
+  margin-bottom: 60px !important;
+}
+.custom-block.block-full-width-slider {
+  overflow: visible;
+  position: relative;
+}
+
+.carousel-full-width {
+  width: 100%;
+  margin: 0px auto;
+  /* margin-bottom: 60px; */
+}
+.carousel-full-width .slick-list {
+  overflow: hidden;
+  padding-bottom: 0; /* Adjusted as scrollbar is now absolute */
+}
+
+.slider-scrollbar-track {
+  width: 70%;
+  height: 4px;
+  background: #eee;
+  border-radius: 10px;
+  cursor: pointer;
+  position: absolute;
+  bottom: -13%;
+  left: 0;
+  z-index: 10;
+}
+
+.slider-scrollbar-thumb {
+  height: 100%;
+  background: var(--c-light-green);
+  border-radius: 10px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  transition: background 0.2s;
+}
+
+.slider-scrollbar-thumb:active {
+  cursor: grabbing;
+}
+.carousel-full-width img {
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-30);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.carousel-full-width .slick-slide {
+  border-radius: var(--radius-30);
+  max-height: 420px;
+  overflow: hidden;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+.block-full-width-slider:has(.slick-initialized) .btn-wrap-fw {
+  display: flex;
+}
+
+.btn-wrap-fw {
+  display: none;
+  width: 100%;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 20px;
+  top: 100%;
+  position: absolute;
+  right: 0;
+  width: auto;
+  left: 100%;
+  /* transform: translateY(-40px); */
+}
+
+.btn-wrap-fw button {
+  background-color: var(--c-light-grey);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 34px;
+  gap: 8px;
+  width: 80px;
+  height: 62px;
+  box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.03);
+  border-radius: 200px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  border: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.carousel-full-width .slick-dots {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  margin-top: 60px;
+}
+.carousel-full-width .slick-dots li button {
+  width: 12px;
+  height: 12px;
+  font-size: 0;
+  border: none;
+  background: var(--c-light-green);
+  border-radius: 30px;
+}
+@media screen and (max-width: 991px) {
+  .single-post .wp-block-post-content .custom-block.block-full-width-slider {
+    margin-bottom: 0 !important;
+  }
+  .slider-scrollbar-track {
+    width: 100%;
+    bottom: 0;
+    /* margin: 0 1.5rem; */
+  }
+  .btn-wrap-fw {
+    display: none !important;
+  }
+}

@@ -1,0 +1,225 @@
+.block-banner-post {
+  background-image: url(../../../../../assets/images/post-banner-bg.svg);
+  background-repeat: no-repeat;
+  background-position: top right 15px;
+  border-bottom: 1px solid rgba(31, 13, 60, 0.15);
+  max-width: 100%;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.block-banner-post > .content-wrap {
+  gap: calc(var(--d-gap-50) + 30px);
+}
+
+.banner-post-title {
+  width: 80%;
+  margin-top: 5px;
+}
+
+.banner-post-title h2 {
+  margin-top: 24px;
+}
+
+.banner-post-title ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.banner-post-title ul li:first-child {
+  background: var(--c-light-green);
+  padding: 5px 16px;
+  border-radius: var(--radius-20);
+}
+
+.banner-post-title ul li:last-child {
+  background-image: url(../../../../../assets/images/clock.svg);
+  background-repeat: no-repeat;
+  color: var(--c-dark-purple);
+  font-size: 15px;
+  padding-left: 20px;
+  background-position: center left;
+}
+
+.post-banner-image {
+  height: 580px;
+}
+
+.banner-post-details {
+  display: flex;
+  justify-content: space-between;
+}
+
+.post-left {
+  width: 50%;
+  display: flex;
+  gap: 60px;
+}
+
+.post-left p {
+  margin-bottom: 0.75rem;
+}
+
+.post-left p:last-child {
+  margin-bottom: 0;
+}
+
+.post-left > div > p:first-child {
+  font-size: 14px;
+  color: var(--c-grey);
+}
+
+.post-left > div > p:last-child {
+  color: var(--c-dark-purple);
+}
+
+.post-right {
+  width: 50%;
+  text-align: right;
+}
+
+.link-share ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.link-share ul li:first-child a {
+  border: none;
+  color: var(--c-dark-purple);
+  font-size: 17px;
+  text-decoration: none;
+  width: auto;
+  margin-right: 20px;
+}
+
+.link-share ul li:first-child a:hover {
+  /* color: var(--c-light-green); */
+}
+
+.link-share ul li:first-child a span {
+  background-color: transparent;
+  padding: 5px;
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  border-radius: 50%;
+  line-height: 25px;
+  transition: all 0.3s ease;
+}
+
+.link-share ul li:first-child a:hover span {
+  background-color: var(--c-text-light);
+}
+
+.link-share ul li:first-child a:hover svg path {
+  fill: var(--c-light-green);
+}
+
+.link-share ul li a {
+  border: 1px solid rgba(31, 13, 60, 0.25);
+  /* display: inline-block; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 52px;
+  height: 52px;
+  text-align: center;
+  line-height: 52px;
+  border-radius: 14px;
+}
+
+@media screen and (max-width: 991px) {
+  .block-banner-post {
+    padding-top: 150px;
+    margin-block-start: 0 !important;
+  }
+
+  .banner-post-details {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .post-left,
+  .post-right {
+    width: 100%;
+  }
+
+  .link-share ul {
+    justify-content: flex-start;
+  }
+  .link-share ul li:first-child a {
+    margin-left: 0;
+    display: flex;
+    align-items: flex-end;
+    line-height: 1.5;
+  }
+  .link-share ul li:first-child a span {
+    background-color: transparent;
+    padding: 5px 5px 0 5px;
+    width: 32px;
+    height: auto;
+    display: inline-block;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .block-banner-post {
+    padding-top: calc(var(--d-space-100) + 20px);
+    padding-bottom: calc(var(--d-space-50) - 5px);
+    margin-bottom: calc(var(--d-space-50) - 1rem) !important;
+    background-position: right 0%;
+    background-size: 80%;
+    margin-top: -25px !important;
+  }
+
+  .post-banner-image {
+    height: 480px;
+  }
+
+  .block-banner-post > .content-wrap {
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .banner-post-details {
+    margin-top: var(--d-space-50);
+  }
+
+  .social-share-list .share-item-copy {
+    order: 4;
+  }
+
+  .single-post-content {
+    margin: 0 0 100px !important;
+  }
+
+  /* .single-post-content>.wp-block-group {
+    padding: 0 !important;
+    background-color: transparent !important;
+  } */
+
+  .single-post-content .entry-content > .wp-block-group {
+    padding: 0 !important;
+  }
+
+  .single-post-content .link-share-right {
+    margin-top: 40px;
+  }
+
+  .single-related-post {
+    display: none;
+  }
+}

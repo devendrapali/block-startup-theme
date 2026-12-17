@@ -1,0 +1,131 @@
+.block-accordion-text {
+  /* padding-top: calc(var(--d-space-100) * 1.5);
+  padding-bottom: calc(var(--d-space-100) * 1.5); */
+}
+
+.block-accordion-text .content-wrap {
+  max-width: 1000px;
+}
+
+/* Layout */
+.accordion-text-wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* .half-width {
+  max-width: 50%;
+  width: 100%;
+} */
+
+
+.block-accordion-text .text-wrapper {
+  margin-bottom: var(--d-space-60);
+}
+
+/* Accordion Content */
+.block-accordion-text .accordion-conent-item {
+  border-radius: 20px;
+  padding: 32px 45px;
+  background: var(--c-text-light);
+  margin-bottom: calc(var(--d-space-30) - 10px);
+  /* transition: background-color 0.4s ease; */
+}
+
+.block-accordion-text .accordion-conent-item:last-child {
+  margin-bottom: 0;
+}
+
+.block-accordion-text .accordion-conent-item p {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.block-accordion-text .accordion-conent-item.active {
+  background-color: var(--c-primary);
+}
+
+.block-accordion-text .accordion-conent-item.active * {
+  color: #FFF;
+}
+
+.block-accordion-text .accordion-conent-item.active p {
+  opacity: 1;
+  max-height: 1000px;
+  transition: max-height 1s ease;
+  /* large enough for all content */
+}
+
+.accordion-title {
+  cursor: pointer;
+  position: relative;
+  padding-right: 48px;
+  font-size: 2.25rem;
+}
+
+.block-accordion-text .accordion-conent-item.active h3 {
+  margin-bottom: 30px;
+}
+
+.accordion-title::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 24px;
+  /* transition: transform 0.3s ease, background-color 0.3s ease; */
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--c-primary);
+  border-radius: var(--radius-200);
+  color: var(--c-text-light);
+}
+
+.block-accordion-text .accordion-conent-item.active .accordion-title::after {
+  content: "-";
+  background-color: var(--c-text-light);
+  color: var(--c-primary);
+}
+
+
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+  .accordion-text-wrapper {
+    /* flex-direction: column; 
+    flex-direction: column-reverse;*/
+  }
+
+  .half-width {
+    max-width: 100%;
+  }
+
+  .image-content {
+    margin-top: 20px;
+    height: 50vh;
+  }
+
+  .accordion-title {
+    font-size: 1.75rem;
+  }
+
+  .block-accordion-text .accordion-conent-item {
+    padding: 24px 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .block-accordion-text {
+    padding-top: var(--d-space-100);
+    padding-bottom: var(--d-space-100);
+  }
+
+  .block-accordion-text .text-wrapper {
+    margin-bottom: 0;
+  }
+}

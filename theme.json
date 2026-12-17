@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "primary", "name": "Primary", "color": "#0B2B36" },
+        { "slug": "accent", "name": "Accent", "color": "#0080d0" },
+        { "slug": "white", "name": "White", "color": "#ffffff" },
+        { "slug": "light-grey", "name": "Light Grey", "color": "#f3f3f3" },
+        { "slug": "grey", "name": "Grey", "color": "#666666" }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "slug": "urbanist",
+          "name": "Urbanist",
+          "fontFamily": "Urbanist, sans-serif"
+        },
+        {
+          "slug": "helvetica",
+          "name": "Helvetica",
+          "fontFamily": "Helvetica, Arial, sans-serif"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "sm", "size": "14px", "name": "Small" },
+        { "slug": "md", "size": "16px", "name": "Medium" },
+        { "slug": "lg", "size": "20px", "name": "Large" },
+        { "slug": "xl", "size": "28px", "name": "XL" },
+        { "slug": "xxl", "size": "36px", "name": "2XL" },
+        { "slug": "xxxl", "size": "48px", "name": "3XL" },
+        { "slug": "hero", "size": "64px", "name": "Hero" }
+      ]
+    },
+    "spacing": {
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        { "slug": "xs", "size": "8px", "name": "XS" },
+        { "slug": "sm", "size": "16px", "name": "SM" },
+        { "slug": "md", "size": "24px", "name": "MD" },
+        { "slug": "lg", "size": "40px", "name": "LG" },
+        { "slug": "xl", "size": "80px", "name": "XL" }
+      ]
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1440px"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--white)",
+      "text": "var(--wp--preset--color--primary)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--helvetica)",
+      "fontSize": "var(--wp--preset--font-size--md)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--accent)"
+        }
+      },
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--urbanist)",
+          "fontWeight": "700"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--primary)",
+          "text": "var(--wp--preset--color--white)"
+        }
+      }
+    }
+  }
+}

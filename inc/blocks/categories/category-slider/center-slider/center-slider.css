@@ -1,0 +1,140 @@
+.custom-block.block-carousel-center {
+  overflow: visible;
+}
+.carousel-center-wrapper {
+  width: 100%;
+  margin: 0px auto;
+}
+.carousel-center {
+  width: 100%;
+  margin: 0px auto;
+}
+.carousel-center img {
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-30);
+  display: block;
+  height: 560px;
+  overflow: hidden;
+  object-fit: cover;
+  object-position: center;
+}
+.carousel-center p {
+  margin-top: 50px;
+  display: none;
+}
+.carousel-center .slick-active p {
+  display: block;
+  width: 70%;
+}
+.carousel-center .slick-slide {
+  border-radius: var(--radius-30);
+  padding: 30px;
+}
+.carousel-center .slick-slide {
+  border-radius: var(--radius-30);
+  padding: 0 15px; /* Add horizontal spacing between slides */
+  transition: all 0.3s ease;
+}
+
+.carousel-center .slick-center {
+  transform: scale(1); /* Center slide at normal size */
+}
+
+.carousel-center .slick-slide:not(.slick-center) {
+  opacity: 0.7; /* Optional: make side slides slightly transparent */
+}
+.block-full-width-slider:has(.slick-initialized) .btn-wrap-cs {
+  display: flex;
+}
+
+.btn-wrap-cs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center;
+  bottom: -35px;
+  position: absolute;
+  width: auto;
+  right: 20%;
+  transform: translate(-15px , 100%);
+}
+
+.slider-counter-cs {
+  margin-right: 15px;
+  color: var(--c-text-dark);
+  margin-top: 5px;
+}
+
+.btn-wrap-cs button {
+  background-color: var(--c-text-light);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 34px;
+  gap: 8px;
+  width: 80px;
+  height: 62px;
+  box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.03);
+  border-radius: 200px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  border: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.carousel-center .slick-dots {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  margin-top: 60px;
+}
+.carousel-center .slick-dots li button {
+  width: 12px;
+  height: 12px;
+  font-size: 0;
+  border: none;
+  background: var(--c-light-green);
+  border-radius: 30px;
+}
+@media screen and (max-width: 991px) {
+  .carousel-center p {
+    margin-top: 25px;
+    font-size: 14px;
+    width: 100% !important;
+  }
+  .btn-wrap-cs button {
+    display: none !important;
+  }
+  .slider-counter-cs {
+    margin-right: -25px;
+  }
+  .btn-wrap-cs {
+    transform: translateY(0);
+  }
+  .carousel-center .slick-list {
+    overflow-x: scroll;
+    padding-bottom: 40px !important;
+  }
+  .carousel-center .slick-list::-webkit-scrollbar-thumb {
+    background: var(--c-primary);
+    border-radius: 10px;
+  }
+
+  /* Define width of scrollbar */
+  .carousel-center .slick-list::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .carousel-center .slick-list::-webkit-scrollbar-track {
+    /* box-shadow: inset 0 0 5px grey;  */
+    border-radius: 10px;
+    background: var(--c-text-light);
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    background-clip: content-box;
+  }
+}

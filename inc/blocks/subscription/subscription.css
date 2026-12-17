@@ -1,0 +1,266 @@
+.block-subscription {
+    /* padding: 45px 40px;
+    background-color: var(--c-primary); */
+}
+
+
+.block-subscription .content-wrap {
+  background-color: var(--c-primary);
+  padding: 45px 40px;
+  padding: calc(var(--d-space-50) - 12px) calc(var(--d-space-50) - 10px);
+}
+
+footer .block-subscription .content-wrap {
+  background-color: #33055a;
+}
+
+.subsciption-content.two-col {
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 3rem;
+}
+
+.subsciption-content.two-col>div {
+  flex-basis: calc((50% - 3rem) + 3rem/2);
+}
+
+.subsciption-content.two-col .subscribe-form {
+  max-width: 100%;
+}
+
+.block-subscription * {
+  color: var(--c-text-light)
+}
+.block-subscription .sub-heading {
+  opacity: 0.7;
+  font-size: 1rem;
+}
+
+.editor-blog-wrapper .block-subscription {
+  position: sticky;
+  top: 120px;
+}
+
+/* .section-title,
+.subsciption-content p, 
+.subsciption-content a {
+    opacity: 1;
+} */
+
+.gform-theme--foundation .gform_footer, .gform-theme--foundation .gform_page_footer {
+  margin-block-start: 0;
+}
+
+form.subscribe-form  {
+    /* max-width: 520px; */
+    width: 100%;
+    /* height: 64px; */
+    /* border-radius: var(--radius-200); */
+    backdrop-filter: blur(20px);
+    /* border: 1px solid #FFFFFF40; */
+    /* background: #ffffff33; */
+    justify-content: space-between;
+    /* padding: 6px; */
+    /* display: flex; */
+  }
+  
+  form.subscribe-form  * {
+    background: unset;
+    border: 0;
+    outline: none;
+    color: var(--c-text-light);
+    font-size: var(--d-fs-20);
+    font-family: var(--ff-urbanist);
+  }
+  
+  .subscribe-form .gform-body {
+    width: 100%;
+}
+
+  form.subscribe-form  input[type="text"] {
+    max-width: 43%;
+    padding-left: 36px;
+  }
+  form.subscribe-form  input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  form.subscribe-form  select {
+    text-align: right;
+  }
+  
+  form.subscribe-form  button {
+    height: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    background: url('/wp-content/uploads/2025/10/magnifying-glass.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px;
+    background-color: var(--c-light-green);
+    border-radius: 100%;
+  }
+  
+  form.subscribe-form input[type="text"] {
+    max-width: 100%;
+    padding-left: 1.5rem;
+    flex: auto;
+}
+  form.subscribe-form button {
+    background: var(--c-light-green);
+  }
+  
+  form.subscribe-form button::after {
+    content: url("data:image/svg+xml,%3Csvg%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M11.8595%206.28963L6.29113%2011.8594C6.13051%2012.0469%205.8628%2012.0469%205.70218%2011.8594C5.62186%2011.7791%205.56832%2011.672%205.56832%2011.5649C5.56832%2011.4577%205.62186%2011.3506%205.70218%2011.2703L10.5209%206.42352H0.428332C0.187395%206.42352%200%206.23608%200%205.99508C0%205.75408%200.187395%205.56663%200.428332%205.56663H10.5209L5.70218%200.719846C5.51478%200.559179%205.51478%200.291401%205.70218%200.130734C5.88957%20-0.0299325%206.13051%20-0.0567103%206.29113%200.130734L11.8595%205.70052C12.0468%205.86119%2012.0468%206.12896%2011.8595%206.28963Z%22%20fill%3D%22white%22%3E%3C%2Fpath%3E%0A%3C%2Fsvg%3E");
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 0px;
+    transition: margin-left 0.5s linear;
+  }
+  
+  form.subscribe-form input,
+  form.subscribe-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+    line-height: 150%;
+  }
+  
+  form.subscribe-form input {
+    color: var(--c-text-light);
+    border-radius: var(--radius-200);
+    backdrop-filter: blur(20px);
+    border: 1px solid #FFFFFF40;
+  }
+
+  .sub-message p {
+    font-size: 0.8rem;
+    color: #C2B4CD !important;
+}
+
+  .form-col .subscribe-form {
+    align-items: center;
+  }
+
+  .form-col .subscribe-form input[type="email"] {
+    /* color: var(--c-text-light);
+    background: none !important;
+    border: none !important;
+    box-shadow: none; */
+}
+
+.block-subscription .subscribe-form fieldset {
+  padding: 0 6px !important;
+}
+
+.block-subscription .subscribe-form .gform_fields {
+  gap: 1rem;
+}
+
+.block-subscription .subscribe-form .ginput_container {
+  gap: 10px;
+}
+
+.block-subscription .subscribe-form .gform-grid-col {
+  padding: 0 !important;
+}
+
+.block-subscription .subscribe-form input {
+  border: 1px solid #FFFFFF40;
+  color: var(--c-text-light);
+  background: none !important;
+  /* border: none !important; */
+  box-shadow: none;
+  border-radius: var(--radius-200);
+  padding: 1.25rem;
+  height: auto;
+  line-height: 1;
+}
+
+.block-subscription .subscribe-form .gfield--type-email {
+  grid-column: span 12;
+}
+
+.block-subscription .subscribe-form input[type="email"] {
+  /* padding-left: 25px; */
+}
+  .form-col .subscribe-form input:focus {
+    outline: none !important;
+  }
+
+  .block-subscription .subscribe-form #field_submit {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    height: 50px;
+}
+
+  .block-subscription .subscribe-form input[type="submit"] {
+    height: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    background: url("data:image/svg+xml,%3Csvg%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M11.8595%206.28963L6.29113%2011.8594C6.13051%2012.0469%205.8628%2012.0469%205.70218%2011.8594C5.62186%2011.7791%205.56832%2011.672%205.56832%2011.5649C5.56832%2011.4577%205.62186%2011.3506%205.70218%2011.2703L10.5209%206.42352H0.428332C0.187395%206.42352%200%206.23608%200%205.99508C0%205.75408%200.187395%205.56663%200.428332%205.56663H10.5209L5.70218%200.719846C5.51478%200.559179%205.51478%200.291401%205.70218%200.130734C5.88957%20-0.0299325%206.13051%20-0.0567103%206.29113%200.130734L11.8595%205.70052C12.0468%205.86119%2012.0468%206.12896%2011.8595%206.28963Z%22%20fill%3D%22white%22%3E%3C%2Fpath%3E%0A%3C%2Fsvg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 14px !important;
+    background-color: var(--c-light-green) !important;
+    border-radius: 100% !important;
+    font-size: 0 !important;
+    width: auto;
+    height: 100% !important;
+}
+
+  .footer-subscribe .sub-message a {
+    /* text-decoration: underline; */
+}
+
+.block-subscription a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-col .gform-theme--framework .gform_validation_errors {
+  display: none !important;
+}
+.subscribe-form .validation_message {
+  position: absolute;
+  background: var(--c-dark-purple);
+  bottom: -100%;
+  padding: 10px;
+  /* border-radius: var(--radius-20); */
+  color: var(--gf-color-danger) !important;
+}
+
+.subscribe-form  .gform_confirmation_message {
+  line-height: 1.5;
+  opacity: 0.7;
+  margin-top: -1rem;
+  border: 1px solid var(--c-text-light);
+  border-radius: var(--radius-8);
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.subscribe-form  .gform_ajax_spinner {
+  position: absolute;
+  top: 50%; /* Adjust as needed */
+  left: 50%;
+  transform: translate(-50%, -50%); /* Center the spinner */
+}
+
+span#gform_ajax_spinner_1 {
+  position: absolute;
+  right: 20%;
+}
+@media screen and (min-width: 991px) and (max-width: 1200px) {
+  .block-subscription .subscribe-form .gform-grid-col {
+    flex: 1 1 100%;
+}
+}
+
+  @media screen and (max-width: 1280px) {
+    .block-subscription .content-wrap {
+      /* padding: 0; */
+      margin: 0 1.5rem;
+      width: auto;
+  }
+  }

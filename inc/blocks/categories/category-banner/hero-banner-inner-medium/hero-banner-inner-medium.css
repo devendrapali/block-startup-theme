@@ -1,0 +1,9 @@
+.block-inner-banner-medium  .heading {
+    margin-bottom: 50px;
+}
+
+@media screen and (max-width: 991px) {  
+    .block-inner-banner-medium  .heading {
+        margin-bottom: 0px;
+    }
+}

@@ -1,0 +1,11 @@
+
+
+.block-text-cta .button-wrapper {
+    margin-bottom: 12px;
+}
+@media screen and (max-width: 767px) {
+    .block-text-cta .content-wrap {
+        align-items: flex-start;
+    }
+
+}

@@ -1,0 +1,10 @@
+text {
+  transform-origin: 1.25% 6.5%;
+  transform: rotate(270deg);
+}
+.uv-axes-label {
+  transform: translateY(50px) !important;
+}
+g.uv-legend {
+  display: none;
+}

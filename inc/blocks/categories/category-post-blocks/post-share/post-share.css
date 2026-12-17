@@ -1,0 +1,57 @@
+.link-share-right ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.link-share-right ul li:last-child a {
+  border: none;
+  color: var(--c-dark-purple);
+  font-size: 17px;
+  text-decoration: none;
+  width: auto;
+  margin-left: 20px;
+}
+.link-share-right ul li a {
+  border: 1px solid rgba(31, 13, 60, 0.25);
+  display: flex;
+  width: 52px;
+  height: 52px;
+  text-align: center;
+  line-height: 52px;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+}
+.link-share-right ul li:last-child a {
+  margin-left: 0;
+}
+.link-share-right ul li:last-child a span {
+  background-color: transparent;
+  padding: 5px;
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  border-radius: 50%;
+  line-height: 25px;
+  transition: all 0.3s ease;
+}
+@media screen and (max-width: 991px) {
+  .link-share-right ul li:last-child a {
+    margin-left: 0;
+    display: flex;
+    align-items: flex-end;
+    line-height: 1.5;
+  }
+  .link-share-right ul li:last-child a span {
+    background-color: transparent;
+    padding: 5px 5px 0 5px;
+    width: 32px;
+    height: auto;
+    display: inline-block;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+}

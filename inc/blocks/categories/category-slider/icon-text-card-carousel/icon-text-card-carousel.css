@@ -1,0 +1,126 @@
+.block-icon-text-card-carousel .text-wrapper{
+    margin-bottom: var(--d-space-60) ;
+}
+
+.block-icon-text-card-carousel .content-wrap {
+    position: relative;
+}
+
+.block-icon-text-card-carousel .icon-text-carousel * {
+    margin: 0;
+}
+
+.icon-text-carousel .card-row.slick-initialized .slick-slide {
+    display: flex;
+}
+
+.block-icon-text-card-carousel .icon-text-carousel .card-item {
+    gap: calc(var(--d-gap-40) - 20px);
+    background: var(--c-text-light);
+    flex: 1 1 calc((33.33% - 30px));
+}
+
+.block-icon-text-card-carousel .icon-text-carousel .card-item:nth-child(even) {
+    background: var(--c-primary);
+}
+.block-icon-text-card-carousel .icon-text-carousel .card-item:nth-child(even) * {
+    color: #FFF;
+}
+
+.block-icon-text-card-carousel .card-item.image-card {
+    padding: 0;
+}
+
+.block-icon-text-card-grid .card-item figure {
+    margin: 0;
+    height: 100%;
+    max-width: 1.5rem;
+    width: 100%;
+}
+
+.block-icon-text-card-grid .card-item img{
+    width: 100%;
+}
+
+
+.icon-text-carousel .slick-list {
+    margin: 0 -15px;
+    overflow: visible;
+    height: 100%;
+}
+
+.icon-text-carousel .slick-track {
+    height: 100%;
+}
+
+.icon-text-carousel .slick-slide {
+    margin: 0 15px;
+}
+
+
+.icon-text-carousel:has(.slick-initialized) .btn-wrap {
+    display: flex;
+    top: 40px;
+    transform: translateY(-50%);
+}
+
+
+@media screen and (max-width: 767px) {
+
+    .block-icon-text-card-carousel .card-item figure {
+        margin: 0;
+        height: 100%;
+        width: 100%;
+    }
+
+    .block-icon-text-card-carousel .content-wrap{
+        gap: 0;
+    }
+
+    .icon-text-carousel {
+        position: relative;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        /* scrollbar-color: var(--c-primary) transparent; */
+        padding-bottom: calc(var(--d-space-60) / 3);
+    }
+
+    .icon-text-carousel::-webkit-scrollbar-thumb {
+        background: var(--c-primary);
+        border-radius: 10px;
+    }
+
+    /* Define width of scrollbar */
+    .icon-text-carousel::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+
+    /* How the track for scroll bar will look */
+    .icon-text-carousel::-webkit-scrollbar-track {
+        /* box-shadow: inset 0 0 5px grey;  */
+        border-radius: 10px;
+        background: var(--c-text-light);
+    }
+
+    /* Hanlde of the scrollbar styles */
+
+
+    .icon-text-carousel .card-row {
+        flex-wrap: nowrap;
+        /* overflow-x: scroll; */
+        width: auto;
+    }
+
+    .block-icon-text-card-carousel .icon-text-carousel .card-item{
+        padding: 2.125rem 1.5rem;
+        height: auto;
+        max-height: 350px;
+        overflow: visible;
+        flex-basis: 300px;
+        flex-grow: 1;
+        flex-shrink: 0;
+    }
+
+
+}

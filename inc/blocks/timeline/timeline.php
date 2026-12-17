@@ -1,0 +1,94 @@
+<?php
+/**
+ * Block Name: Custom Timeline
+ * Description: Displays a chronological list of history or market updates based on a Repeater field.
+ * Block Keywords: timeline, history, site
+ *
+ * @package ThemeName
+ * @subpackage ACFBlocks
+ */
+
+// --- 1. INITIALIZATION & SETUP ---
+
+// Get the current block ID (used for unique anchors/scripts)
+$block_id = 'block_' . $block['id'];
+$site_currentID = get_the_ID(); // Get current post ID if ACF fields are not on the block itself
+
+// Get block options (id, class, style, parallax, opts)
+$site_block_opts = site_render_block_options($block, 'site_timeline');
+
+// Initialize classes and styles
+$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
+
+// Apply block custom styles if any
+if (!empty($site_block_opts['style'])) {
+    site_add_block_style($site_block_opts['style']);
+}
+
+// Get the ACF field values
+$site_heading = get_field('heading');
+// Note: We'll use the native `have_rows()` and `get_sub_field()` inside the loop for performance.
+
+// --- 2. EARLY EXIT ---
+
+// Check if we have enough data to render the block section
+if (empty($site_heading) && !have_rows('timeline_content')) {
+    return;
+}
+
+?>
+
+<section 
+    id="<?= esc_attr($site_block_opts['id']) ?>" 
+    class="custom-block block-timeline d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?> d-mt-0"
+>
+    
+    <?php 
+    // Add parallax element if enabled
+    if (!empty($site_block_opts['parallax_enabled'])) {
+        // Ensure to escape position just in case
+        $site_parallax_position = $site_block_opts['parallax_position'] ?? 'center';
+        site_add_block_parallax($site_block_opts['parallax_image'], esc_attr($site_parallax_position));
+    }
+    ?>
+
+    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
+        
+        <div class="card-block card-timeline light-bg-grey">
+        
+            <?php if (!empty($site_heading)) : ?>
+                <h4><?= esc_html($site_heading); ?></h4>
+            <?php endif; ?>
+        
+            <?php if (have_rows('timeline_content')) : ?>
+                <ul>
+                    <?php 
+                    $site_item_count = 0;
+                    while (have_rows('timeline_content')) : the_row(); 
+                        
+                        $site_title = get_sub_field('title');
+                        $site_description = get_sub_field('description');
+                        $site_item_count++;
+                        
+                        // Check if this is the first item
+                        $is_first_item = ($site_item_count === 1);
+                    ?>
+                        <li>
+                            <h6><?= esc_html($site_title); ?></h6>
+                            
+                            <?php if ($is_first_item) : ?>
+                                <div class="history-content">
+                                    <p><?= wp_kses_post($site_description); ?></p>
+                                </div>
+                            <?php else : ?>
+                                <p><?= wp_kses_post($site_description); ?></p>
+                            <?php endif; ?>
+                            
+                        </li>
+                    <?php endwhile; ?>
+                </ul>
+            <?php endif; ?>
+
+        </div>
+    </div>
+</section>

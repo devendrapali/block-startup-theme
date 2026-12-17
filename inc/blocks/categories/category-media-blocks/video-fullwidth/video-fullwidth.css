@@ -1,0 +1,145 @@
+.video-fullwidth {
+  z-index: 9;
+}
+
+.video-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-wrapper[data-video-platform="youtube"] {
+  aspect-ratio: 16/9;
+}
+
+.video-info {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  background: var(--c-text-light);
+  border-radius: var(--radius-200);
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  visibility: hidden;
+}
+
+.video-wrapper:has(video) .video-info {
+  visibility: visible;
+}
+
+.video-info:hover {
+  transform: scale(1.05);
+}
+
+.video-title {
+  margin: 0 35px 0 10px;
+  gap: 10px;
+}
+
+.video-title p {
+  color: var(--c-dark-purple);
+}
+
+.video-title figure {
+  padding: 8px;
+  background-color: var(--c-primary);
+  border-radius: var(--radius-200);
+}
+
+.video-title figure img {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.video-control {
+  background-color: var(--c-light-green);
+  width: 64px;
+  aspect-ratio: 1/1;
+  border-radius: var(--radius-200);
+  /* cursor: pointer; */
+}
+
+.pause {
+  display: none;
+}
+
+.video-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.video-popup {
+  position: relative;
+  max-width: 60%;
+  max-height: 70%;
+  /* background: #000; */
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.video-popup video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.close-popup {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.video-control svg {
+  margin-left: 4px;
+}
+
+@media screen and (max-width: 767px) {
+  .video-wrapper {
+    max-height: 422px;
+    border-radius: 5px;
+  }
+
+  .video-wrapper video {
+    border-radius: 24px;
+  }
+
+  .video-wrapper iframe {
+    border-radius: 5px;
+  }
+
+  .video-wrapper video,
+  .video-wrapper iframe {
+    object-fit: cover;
+    height: 422px;
+  }
+
+  .video-info {
+    /* width: calc(100% - 48px); */
+    /* right: 24px; */
+    /* bottom: 34px; */
+    width: calc(100% - 3rem);
+    left: 1.5rem;
+    justify-content: space-between;
+  }
+
+  .video-title {
+    margin: 0;
+  }
+
+  .video-title figure {
+    padding: 20px;
+  }
+}

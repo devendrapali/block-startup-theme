@@ -1,0 +1,71 @@
+<?php
+/*
+Block Name: CTA - Two Column
+Block Keywords: two column, cta text, two column
+*/
+
+// Fetch content fields
+$site_image       = get_field('image') ?? '';
+$site_heading     = get_field('heading') ?? '';
+$site_sub_heading = get_field('sub_heading') ?? '';
+$site_content     = get_field('content') ?? '';
+$site_read_more   = get_field('read_more') ?? [];
+
+$site_read_more_url    = $site_read_more['url'] ?? '#';
+$site_read_more_title  = $site_read_more['title'] ?? '';
+$site_read_more_target = $site_read_more['target'] ?? '_self';
+
+$site_block_opts = site_render_block_options($block, 'site_cta_two_column');
+//echo $site_block_opts['style']; 
+if (! empty($site_block_opts['style'])) {
+    site_add_block_style($site_block_opts['style']);
+}
+
+$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
+
+?>
+<section id="<?= esc_attr($site_block_opts['id']) ?>"
+    class="custom-block block-cta-two-column d-flex flex-wrap flex-direction-row  
+            bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>">
+            <?php 
+if (!empty($site_block_opts['parallax_enabled'])) {
+    site_add_block_parallax($site_block_opts['parallax_image']);
+}
+?>
+    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class']) ?> d-flex flex-wrap flex-direction-row two-col">
+
+        <div class="text-image-wrapper">
+            <?php if ($site_image): ?>
+                <figure>
+                    <img src="<?= esc_url($site_image) ?>" alt="<?= esc_attr($site_heading) ?>">
+                </figure>
+            <?php endif; ?>
+
+          
+            <?php if ($site_heading): ?>
+                <h3><?= esc_html($site_heading) ?></h3>
+            <?php endif; ?>
+
+            <?php if ($site_sub_heading): ?>
+                <h4><?= esc_html($site_sub_heading) ?></h4>
+            <?php endif; ?>
+        </div>
+        
+        <div class="text-wrapper d-flex flex-wrap flex-direction-row align-center">
+            <?php if ($site_content): ?>
+                <div class="wysiwyg-content"><?= wp_kses_post($site_content) ?></div>
+            <?php endif; ?>
+
+            <?php if ($site_read_more_title): ?>
+                <div class="cta-buttons">
+                    <a class="btn primary" href="<?= esc_url($site_read_more_url) ?>" target="<?= esc_attr($site_read_more_target) ?>">
+                        <span><?= esc_html($site_read_more_title) ?></span>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.8595 6.28963L6.29113 11.8594C6.13051 12.0469 5.8628 12.0469 5.70218 11.8594C5.62186 11.7791 5.56832 11.672 5.56832 11.5649C5.56832 11.4577 5.62186 11.3506 5.70218 11.2703L10.5209 6.42352H0.428332C0.187395 6.42352 0 6.23608 0 5.99508C0 5.75408 0.187395 5.56663 0.428332 5.56663H10.5209L5.70218 0.719846C5.51478 0.559179 5.51478 0.291401 5.70218 0.130734C5.88957 -0.0299325 6.13051 -0.0567103 6.29113 0.130734L11.8595 5.70052C12.0468 5.86119 12.0468 6.12896 11.8595 6.28963Z" fill="white" />
+                        </svg>
+                    </a>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>

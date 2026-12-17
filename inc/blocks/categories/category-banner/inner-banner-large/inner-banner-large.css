@@ -1,0 +1,20 @@
+.block-inner-banner-large {
+    height: 1250px;
+
+}
+
+.block-inner-banner-large h1 {
+    font-size: var(--d-fs-20);
+}
+
+@media (max-width: 767px) {
+
+    .block-inner-banner-large {
+        height: 900px;
+    }
+
+    .block-inner-banner-large  .text-wrapper {
+        padding-top: 150px;
+        gap: 30px;
+    }
+}
