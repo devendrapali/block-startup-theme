@@ -23,21 +23,6 @@ function block_startup_theme_setup() {
 add_action( 'after_setup_theme', 'block_startup_theme_setup' );
 
 /**
- * Allow SVG uploads for administrators only.
- *
- * SVG files can contain scripts and are not sanitised by WordPress, so they are
- * restricted to users who can already add unfiltered HTML. For wider use, install
- * an SVG sanitising plugin instead.
- */
-function block_startup_theme_svg_mime_type( $mimes ) {
-    if ( current_user_can( 'unfiltered_html' ) ) {
-        $mimes['svg'] = 'image/svg+xml';
-    }
-    return $mimes;
-}
-add_filter( 'upload_mimes', 'block_startup_theme_svg_mime_type' );
-
-/**
  * Tell admins when Secure Custom Fields (or ACF Pro) is missing, since the theme's blocks need it.
  */
 function block_startup_theme_require_scf_notice() {
@@ -56,3 +41,5 @@ require_once get_template_directory() . '/inc/acf-functions.php';
 require_once get_template_directory() . '/inc/block-assets.php';
 require_once get_template_directory() . '/inc/block-icons.php';
 require_once get_template_directory() . '/inc/ajax-load-more.php';
+require_once get_template_directory() . '/inc/woocommerce-blocks.php';
+require_once get_template_directory() . '/inc/woocommerce-ajax.php';

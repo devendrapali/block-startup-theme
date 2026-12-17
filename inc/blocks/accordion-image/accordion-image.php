@@ -39,7 +39,7 @@ $site_section_classes = 'custom-block block-accordion-image m-block-0 mobile-blo
 ?>
 
 <?php if (!empty($site_heading) || !empty($site_rows)): ?>
-<section id="<?= esc_attr($site_block_opts['id'] ?? ''); ?>" class="<?= esc_attr($site_section_classes); ?> bg-<?= esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? ''); ?>" class="<?php echo esc_attr($site_section_classes); ?> bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?>">
 <?php 
 if (!empty($site_block_opts['parallax_enabled'])) {
     site_add_block_parallax($site_block_opts['parallax_image']);
@@ -49,7 +49,7 @@ if (!empty($site_block_opts['parallax_enabled'])) {
 
         <?php if (!empty($site_heading)): ?>
             <div class="text-wrapper d-flex align-center d-mb-50">
-                <h2 class="section-title"><?= esc_html($site_heading); ?></h2>
+                <h2 class="section-title"><?php echo esc_html($site_heading); ?></h2>
             </div>
         <?php endif; ?>
 
@@ -64,15 +64,15 @@ if (!empty($site_block_opts['parallax_enabled'])) {
                         $site_panel_id    = $site_uid . '-panel-' . $site_index;
                         $site_button_id   = $site_uid . '-button-' . $site_index;
                     ?>
-                        <div class="accordion-conent-item light-bg" data-accordion-index="<?= esc_attr($site_index); ?>">
+                        <div class="accordion-conent-item light-bg" data-accordion-index="<?php echo esc_attr($site_index); ?>">
                             <?php if (!empty($site_title)): ?>
                                 <h3 class="accordion-title">
-                                    <button type="button" class="accordion-toggle" id="<?= esc_attr($site_button_id); ?>" aria-expanded="false"<?php if (!empty($site_description)): ?> aria-controls="<?= esc_attr($site_panel_id); ?>"<?php endif; ?>><?= esc_html($site_title); ?></button>
+                                    <button type="button" class="accordion-toggle" id="<?php echo esc_attr($site_button_id); ?>" aria-expanded="false"<?php if (!empty($site_description)): ?> aria-controls="<?php echo esc_attr($site_panel_id); ?>"<?php endif; ?>><?php echo esc_html($site_title); ?></button>
                                 </h3>
                             <?php endif; ?>
 
                             <?php if (!empty($site_description)): ?>
-                                <p class="accordion-panel" id="<?= esc_attr($site_panel_id); ?>"<?php if (!empty($site_title)): ?> role="region" aria-labelledby="<?= esc_attr($site_button_id); ?>"<?php endif; ?>><?= wp_kses_post(nl2br($site_description)); ?></p>
+                                <p class="accordion-panel" id="<?php echo esc_attr($site_panel_id); ?>"<?php if (!empty($site_title)): ?> role="region" aria-labelledby="<?php echo esc_attr($site_button_id); ?>"<?php endif; ?>><?php echo wp_kses_post(nl2br($site_description)); ?></p>
                             <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
@@ -89,8 +89,8 @@ if (!empty($site_block_opts['parallax_enabled'])) {
                         }
                     ?>
                         <?php if (!empty($site_image)): ?>
-                            <div class="image-content-item" data-accordion-index="<?= esc_attr($site_index); ?>">
-                                <figure style="background-image: url('<?= esc_url($site_image); ?>');"></figure>
+                            <div class="image-content-item" data-accordion-index="<?php echo esc_attr($site_index); ?>">
+                                <figure style="background-image: url('<?php echo esc_url($site_image); ?>');"></figure>
                             </div>
                         <?php endif; ?>
                     <?php endforeach; ?>

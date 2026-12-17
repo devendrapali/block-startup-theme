@@ -22,11 +22,11 @@ $site_description = get_field('description');
 
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-hero-image-color bottom-curve curve-up curve-bg-light d-flex d-pb-90 bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-hero-image-color bottom-curve curve-up curve-bg-light d-flex d-pb-90 bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
 <?php if (!empty($site_block_opts['parallax_enabled'])): 
           site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
    endif; ?>
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class']) ?>">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?>">
        
     <div class="col-5 color-white">
     <?php if (!empty($site_heading)): ?>

@@ -117,18 +117,18 @@ if ($site_parallax_on) {
 }
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? ''); ?>"
-         class="<?= esc_attr($site_section_classes); ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? ''); ?>"
+         class="<?php echo esc_attr($site_section_classes); ?>">
 
     <?php if ($site_parallax_on && !empty($site_parallax_image)): ?>
         <?php site_add_block_parallax($site_parallax_image); ?>
     <?php endif; ?>
 
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-column">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-column">
 
         <?php if (!empty($site_heading)): ?>
             <div class="text-wrapper d-flex align-left">
-                <h2 class="section-title"><?= esc_html($site_heading); ?></h2>
+                <h2 class="section-title"><?php echo esc_html($site_heading); ?></h2>
             </div>
         <?php endif; ?>
 
@@ -145,7 +145,7 @@ if ($site_parallax_on) {
                 <?php endforeach; ?>
             </div>
         <?php elseif (!empty($is_preview)): ?>
-            <p class="wc-block-notice"><?= esc_html__('Add a row and choose product categories to fill the grid.', 'block-startup-theme'); ?></p>
+            <p class="wc-block-notice"><?php echo esc_html__('Add a row and choose product categories to fill the grid.', 'block-startup-theme'); ?></p>
         <?php endif; ?>
     </div>
 </section>

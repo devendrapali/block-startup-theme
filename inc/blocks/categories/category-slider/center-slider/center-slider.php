@@ -26,8 +26,8 @@ $slides = is_array($slides) ? $slides : [];
 $slide_count = count($slides);
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>"
-  class="custom-block block-carousel-center d-flex flex-wrap flex-direction-row bg-none d-mt-0 <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>"
+  class="custom-block block-carousel-center d-flex flex-wrap flex-direction-row bg-none d-mt-0 <?php echo esc_attr($site_parallax_class) ?>">
 
   <?php if (!empty($site_block_opts['parallax_enabled'])): 
           site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
@@ -59,9 +59,9 @@ $slide_count = count($slides);
         }
       ?>
           <div>
-            <img src="<?= esc_url($image); ?>" alt="<?= esc_attr($alt); ?>">
+            <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($alt); ?>">
             <?php if (!empty($caption)) : ?>
-              <p><?= esc_html($caption); ?></p>
+              <p><?php echo esc_html($caption); ?></p>
             <?php endif; ?>
           </div>
       <?php endforeach; ?>
@@ -70,7 +70,7 @@ $slide_count = count($slides);
   </div>
   
   <div class="btn-wrap-cs">
-    <span class="slider-counter-cs" aria-live="polite">1/<?= (int) $slide_count; ?></span>
+    <span class="slider-counter-cs" aria-live="polite">1/<?php echo (int) $slide_count; ?></span>
     
     <button type="button" class="prev-btn-cs" aria-label="Previous">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">

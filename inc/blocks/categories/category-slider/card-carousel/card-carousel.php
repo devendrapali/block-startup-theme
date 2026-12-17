@@ -30,24 +30,24 @@ $site_logo_html = $site_logo_id
     : esc_html(get_bloginfo('name'));
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-card-carousel bg-<?= esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-card-carousel bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?>">
     <?php
     if (!empty($site_block_opts['parallax_enabled'])) {
         site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
     }
     ?>
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?>">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
 
         <!--  Text Section -->
         <div class="text-wrapper narrow d-flex flex-direction-column m-mb-50">
             <?php if ($site_heading): ?>
             <h2 class="section-title d-flex flex-wrap">
-                <?= wp_kses_post(str_replace('{logo}', $site_logo_html, $site_heading)); ?>
+                <?php echo wp_kses_post(str_replace('{logo}', $site_logo_html, $site_heading)); ?>
             </h2>
             <?php endif; ?>
 
             <?php if ($site_sub_heading): ?>
-                <div class="site-sub-heading"><?= wp_kses_post($site_sub_heading); ?></div>
+                <div class="site-sub-heading"><?php echo wp_kses_post($site_sub_heading); ?></div>
             <?php endif; ?>
         </div>
 
@@ -79,15 +79,15 @@ $site_logo_html = $site_logo_id
                         <div class="carousel-card card-item card-medium primary-bg d-flex flex-direction-column space-inbetween">
                             <div class="carousel-stats d-flex flex-direction-column">
                                 <?php if ($primary_heading): ?>
-                                    <h3 class="carousel-number"><?= esc_html($primary_heading); ?></h3>
+                                    <h3 class="carousel-number"><?php echo esc_html($primary_heading); ?></h3>
                                 <?php endif; ?>
 
                                 <?php if ($primary_sub_heading): ?>
-                                    <h6 class="carousel-text"><?= esc_html($primary_sub_heading); ?></h6>
+                                    <h6 class="carousel-text"><?php echo esc_html($primary_sub_heading); ?></h6>
                                 <?php endif; ?>
                             </div>
                             <?php if ($primary_description): ?>
-                            <?= wp_kses_post($primary_description); ?>
+                            <?php echo wp_kses_post($primary_description); ?>
                             <?php endif; ?>
                         </div>
                     <?php endif; ?>
@@ -96,22 +96,22 @@ $site_logo_html = $site_logo_id
                         <div class="carousel-card card-item card-medium light-bg d-flex flex-direction-column space-inbetween">
                             <div class="carousel-stats d-flex flex-direction-column">
                                 <?php if ($secondary_heading): ?>
-                                    <h3 class="carousel-number"><?= esc_html($secondary_heading); ?></h3>
+                                    <h3 class="carousel-number"><?php echo esc_html($secondary_heading); ?></h3>
                                 <?php endif; ?>
 
                                 <?php if ($secondary_sub_heading): ?>
-                                    <h6 class="carousel-text"><?= esc_html($secondary_sub_heading); ?></h6>
+                                    <h6 class="carousel-text"><?php echo esc_html($secondary_sub_heading); ?></h6>
                                 <?php endif; ?>
                             </div>
                             <?php if ($secondary_description): ?>
-                            <?= wp_kses_post($secondary_description); ?>
+                            <?php echo wp_kses_post($secondary_description); ?>
                             <?php endif; ?>
                         </div>
                     <?php endif; ?>
 
                    
                     <?php if ($image): ?>
-                        <div class="carousel-card card-item image-card card-medium d-flex flex-direction-column space-inbetween" role="img" aria-label="<?= esc_attr($image_label); ?>" style="background-image: url('<?= esc_url($image); ?>');">
+                        <div class="carousel-card card-item image-card card-medium d-flex flex-direction-column space-inbetween" role="img" aria-label="<?php echo esc_attr($image_label); ?>" style="background-image: url('<?php echo esc_url($image); ?>');">
                             <figure></figure>
                         </div>
                     <?php endif; ?>

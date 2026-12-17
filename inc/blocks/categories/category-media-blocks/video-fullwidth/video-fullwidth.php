@@ -90,32 +90,32 @@ if (empty($site_video_html)) {
 $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block bg-<?= esc_attr($site_block_opts['opts']['background']) ?> video-fullwidth <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> video-fullwidth <?php echo esc_attr($site_parallax_class) ?>">
 <?php 
 if (!empty($site_block_opts['parallax_enabled'])) {
     site_add_block_parallax($site_block_opts['parallax_image']);
 }
 ?>    
-<div class="content-wrap wrap <?= esc_attr($site_block_opts['class']) ?>">
-        <div class="video-wrapper" data-video-platform="<?= esc_attr($selected_platform); ?>">
+<div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?>">
+        <div class="video-wrapper" data-video-platform="<?php echo esc_attr($selected_platform); ?>">
 
             <!-- Dynamically Loaded Video (escaped when built above) -->
-            <?= $site_video_html; ?>
+            <?php echo $site_video_html; ?>
 
             <?php if (!empty($site_video_html_popup)) : ?>
             <div class="video-info d-flex">
-                <button type="button" class="video-title d-flex align-center justify-center js-video-open" aria-haspopup="dialog" aria-controls="<?= esc_attr($site_popup_id); ?>">
+                <button type="button" class="video-title d-flex align-center justify-center js-video-open" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($site_popup_id); ?>">
                     <?php if ($site_icon) : ?>
-                        <figure><img src="<?= esc_url($site_icon); ?>" alt=""></figure>
+                        <figure><img src="<?php echo esc_url($site_icon); ?>" alt=""></figure>
                     <?php endif; ?>
                     <?php if ($site_title): ?>
-                        <p><?= esc_html($site_title) ?></p>
+                        <p><?php echo esc_html($site_title) ?></p>
                     <?php else : ?>
                         <span class="screen-reader-text"><?php esc_html_e('Play video with sound', 'block-startup-theme'); ?></span>
                     <?php endif; ?>
                 </button>
 
-                <button type="button" class="video-control d-flex align-center justify-center js-video-control" aria-controls="<?= esc_attr($site_video_id); ?>" aria-label="<?php esc_attr_e('Pause video', 'block-startup-theme'); ?>">
+                <button type="button" class="video-control d-flex align-center justify-center js-video-control" aria-controls="<?php echo esc_attr($site_video_id); ?>" aria-label="<?php esc_attr_e('Pause video', 'block-startup-theme'); ?>">
                     <svg class="play" aria-hidden="true" focusable="false" width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 7.00049C12 7.34421 11.8125 7.68794 11.5 7.84418L1.5 13.8438C1.34375 13.9375 1.1875 14 1 14C0.84375 14 0.65625 13.9688 0.5 13.875C0.1875 13.6875 0 13.375 0 13.0001V1.0009C0 0.625929 0.1875 0.31345 0.5 0.125963C0.8125 -0.0615236 1.21875 -0.0302758 1.5 0.157211L11.5 6.15679C11.8125 6.31303 12 6.65676 12 7.00049Z" fill="white" />
                     </svg>
@@ -129,10 +129,10 @@ if (!empty($site_block_opts['parallax_enabled'])) {
         </div>
 
         <?php if (!empty($site_video_html_popup)) : ?>
-        <div id="<?= esc_attr($site_popup_id); ?>" class="video-popup-overlay" style="display:none;" role="dialog" aria-modal="true" aria-label="<?= esc_attr($site_title ?: __('Video', 'block-startup-theme')); ?>" data-lenis-prevent="">
+        <div id="<?php echo esc_attr($site_popup_id); ?>" class="video-popup-overlay" style="display:none;" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr($site_title ?: __('Video', 'block-startup-theme')); ?>" data-lenis-prevent="">
             <div class="video-popup">
                 <button type="button" class="close-popup" aria-label="<?php esc_attr_e('Close video', 'block-startup-theme'); ?>">&times;</button>
-                <?= $site_video_html_popup; // Escaped when built above. ?>
+                <?php echo $site_video_html_popup; // Escaped when built above. ?>
             </div>
         </div>
         <?php endif; ?>

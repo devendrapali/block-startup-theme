@@ -257,9 +257,9 @@ function site_add_block_parallax($parallax_image, $parallax_position = 'center')
     // Fallback: if alt is empty, use title
     $site_final_alt = !empty($site_img_alt) ? $site_img_alt : $site_img_title;
     ?>
-    <div class="site-parallax-wrapper <?= esc_attr($position_class) ?> <?= esc_attr($parallax_block_id) ?>" id="<?= esc_attr($parallax_block_id) ?>">
+    <div class="site-parallax-wrapper <?php echo esc_attr($position_class) ?> <?php echo esc_attr($parallax_block_id) ?>" id="<?php echo esc_attr($parallax_block_id) ?>">
         <figure>
-            <img src="<?= esc_url($site_img_url); ?>" alt="<?= esc_attr($site_final_alt); ?>">
+            <img src="<?php echo esc_url($site_img_url); ?>" alt="<?php echo esc_attr($site_final_alt); ?>">
         </figure>
     </div>
     <?php

@@ -179,7 +179,7 @@ if ($site_parallax_on) {
                     </label>
                   <?php endif; ?>
 
-                  <ul class="filter-options-mbl hide-desktop">
+                  <ul class="filter-options-mbl">
                     <li><button type="button" class="btn primary js-pf-mobile-close"><?php esc_html_e('Show results', 'block-startup-theme'); ?></button></li>
                     <li><button type="button" class="clear-all btn btn-secondary js-pf-clear"><?php esc_html_e('Clear all filters', 'block-startup-theme'); ?></button></li>
                   </ul>

@@ -43,18 +43,18 @@ $site_logo_html = $site_logo_id
     : esc_html(get_bloginfo('name'));
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-post-carousel <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-post-carousel <?php echo esc_attr($site_parallax_class) ?>">
 <?php 
 if (!empty($site_block_opts['parallax_enabled'])) {
     site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
 }
 ?>
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?>">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
    
         <div class="text-wrapper narrow  d-flex flex-direction-column d-gap-20 m-mb-50">
             <?php if ($site_heading): ?>
                 <h2 class="section-title d-flex">
-                    <?= wp_kses_post(str_replace('{logo}', $site_logo_html, $site_heading)); ?>
+                    <?php echo wp_kses_post(str_replace('{logo}', $site_logo_html, $site_heading)); ?>
                 </h2>
             <?php endif; ?>
 
@@ -112,7 +112,7 @@ if (!empty($site_block_opts['parallax_enabled'])) {
                                             </div>
                                         <?php endif; ?>
                                         <?php if ($site_read_time && $site_post_date): ?><span class="divider">|</span><?php endif; ?>
-                                        <?php if ($site_post_date): ?><span class="post-date"><?= site_get_ordinal_date(); // already escaped ?></span><?php endif; ?>
+                                        <?php if ($site_post_date): ?><span class="post-date"><?php echo site_get_ordinal_date(); // already escaped ?></span><?php endif; ?>
                                     </div>
                                 <?php endif; ?>
                             </div>

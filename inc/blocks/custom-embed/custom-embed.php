@@ -26,16 +26,16 @@ if (empty($site_embed_src)) {
 $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-custom-embed d-flex flex-wrap flex-direction-row bg-none d-mt-0 bg-<?= esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-custom-embed d-flex flex-wrap flex-direction-row bg-none d-mt-0 bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?>">
 <?php
     if (!empty($site_block_opts['parallax_enabled'])) {
         site_add_block_parallax($site_block_opts['parallax_image']);
     }
     ?>
 
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?>">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
         <div class="embed-link">
-            <iframe data-testid="embed-iframe" title="<?= esc_attr__('Embedded content', 'block-startup-theme'); ?>" style="border-radius:12px" src="<?= $site_embed_src; ?>" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <iframe data-testid="embed-iframe" title="<?php echo esc_attr__('Embedded content', 'block-startup-theme'); ?>" style="border-radius:12px" src="<?php echo $site_embed_src; ?>" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
     </div>
 </section>

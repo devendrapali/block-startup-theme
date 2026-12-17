@@ -25,8 +25,8 @@ if (! empty($site_block_opts['style'])) {
 $site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? $block['id']) ?>"
-         class="custom-block block-icon-text-card-carousel d-flex flex-wrap bg-<?= esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? $block['id']) ?>"
+         class="custom-block block-icon-text-card-carousel d-flex flex-wrap bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?>">
 
     <?php
     // Render parallax background if enabled
@@ -35,11 +35,11 @@ $site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-paral
     }
     ?>
 
-    <div class="content-wrap wrap d-flex flex-direction-column <?= esc_attr($site_block_opts['class'] ?? '') ?>">
+    <div class="content-wrap wrap d-flex flex-direction-column <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
 
         <?php if ($site_heading): ?>
             <div class="text-wrapper narrow d-flex align-left">
-                <h2 class="section-title"><?= esc_html($site_heading) ?></h2>
+                <h2 class="section-title"><?php echo esc_html($site_heading) ?></h2>
             </div>
         <?php endif; ?>
 
@@ -61,16 +61,16 @@ $site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-paral
                         <div class="card-item d-flex flex-direction-column align-left card-medium">
                             <?php if ($icon_url): ?>
                                 <figure>
-                                    <img src="<?= esc_url($icon_url) ?>" alt="" loading="lazy" decoding="async">
+                                    <img src="<?php echo esc_url($icon_url) ?>" alt="" loading="lazy" decoding="async">
                                 </figure>
                             <?php endif; ?>
 
                             <?php if ($title): ?>
-                                <h5 class="title-text"><?= esc_html($title) ?></h5>
+                                <h5 class="title-text"><?php echo esc_html($title) ?></h5>
                             <?php endif; ?>
 
                             <?php if ($description): ?>
-                                <p class="text-content"><?= wp_kses_post(nl2br($description)) ?></p>
+                                <p class="text-content"><?php echo wp_kses_post(nl2br($description)) ?></p>
                             <?php endif; ?>
                         </div>
                     <?php endforeach; ?>

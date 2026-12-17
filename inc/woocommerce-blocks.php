@@ -366,26 +366,26 @@ if (!function_exists('site_wc_render_product_card')) {
             $sale_badge = '<span class="pill sale-badge">' . esc_html__('Sale', 'block-startup-theme') . '</span>';
         }
         ?>
-        <div class="card-item <?= esc_attr($classes); ?>">
+        <div class="card-item <?php echo esc_attr($classes); ?>">
             <?php if ($is_image): ?>
-                <a class="product-card-media" href="<?= esc_url($permalink); ?>">
+                <a class="product-card-media" href="<?php echo esc_url($permalink); ?>">
                     <figure>
-                        <?= $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core/WC image markup ?>
+                        <?php echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core/WC image markup ?>
                     </figure>
-                    <?= $sale_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?>
-                    <span class="screen-reader-text"><?= esc_html($name); ?></span>
+                    <?php echo $sale_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?>
+                    <span class="screen-reader-text"><?php echo esc_html($name); ?></span>
                 </a>
             <?php else: ?>
 
                 <?php if ($image_html): ?>
-                    <a class="product-card-media" href="<?= esc_url($permalink); ?>" tabindex="-1" aria-hidden="true">
+                    <a class="product-card-media" href="<?php echo esc_url($permalink); ?>" tabindex="-1" aria-hidden="true">
                         <figure class="product-card-image">
-                            <?= $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                            <?php echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                         </figure>
-                        <?= $sale_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        <?php echo $sale_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     </a>
                 <?php elseif ($sale_badge): ?>
-                    <?= $sale_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <?php echo $sale_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 <?php endif; ?>
 
                 <?php
@@ -398,7 +398,7 @@ if (!function_exists('site_wc_render_product_card')) {
                 ?>
 
                 <h4 class="title-text">
-                    <a href="<?= esc_url($permalink); ?>"><?= esc_html($name); ?></a>
+                    <a href="<?php echo esc_url($permalink); ?>"><?php echo esc_html($name); ?></a>
                 </h4>
 
                 <?php
@@ -411,7 +411,7 @@ if (!function_exists('site_wc_render_product_card')) {
                 ?>
 
                 <?php if ($card['show_price'] && '' !== $product->get_price_html()): ?>
-                    <p class="price product-card-price"><?= wp_kses_post($product->get_price_html()); ?></p>
+                    <p class="price product-card-price"><?php echo wp_kses_post($product->get_price_html()); ?></p>
                 <?php endif; ?>
 
                 <?php
@@ -428,13 +428,13 @@ if (!function_exists('site_wc_render_product_card')) {
                 if ($card['show_add_to_cart'] || $show_read_more): ?>
                     <div class="product-card-actions d-flex flex-wrap">
                         <?php if ($card['show_add_to_cart']): ?>
-                            <?= site_wc_add_to_cart_button($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>
+                            <?php echo site_wc_add_to_cart_button($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>
                         <?php endif; ?>
                         <?php if ($show_read_more): ?>
-                            <a href="<?= esc_url($permalink); ?>"
+                            <a href="<?php echo esc_url($permalink); ?>"
                                class="link-element d-inline-block"
-                               aria-label="<?= esc_attr(sprintf(/* translators: %s: product name */ __('View product: %s', 'block-startup-theme'), $name)); ?>">
-                                <?= site_wc_arrow_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG ?>
+                               aria-label="<?php echo esc_attr(sprintf(/* translators: %s: product name */ __('View product: %s', 'block-startup-theme'), $name)); ?>">
+                                <?php echo site_wc_arrow_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG ?>
                             </a>
                         <?php endif; ?>
                     </div>
@@ -562,17 +562,17 @@ if (!function_exists('site_wc_render_category_card')) {
 
         $classes = trim(site_wc_card_type_class($type) . ' category-card d-flex flex-direction-column align-left ' . site_wc_card_size_class($card['size']));
         ?>
-        <div class="card-item <?= esc_attr($classes); ?>">
+        <div class="card-item <?php echo esc_attr($classes); ?>">
             <?php if ($is_image):
                 $image_html = site_wc_category_image_html($term, $card['image'], 'woocommerce_single', true);
                 ?>
                 <?php if ($url): ?>
-                    <a class="category-card-media" href="<?= esc_url($url); ?>"<?= $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static ?>>
-                        <figure><?= $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
-                        <?php if ($name): ?><span class="screen-reader-text"><?= esc_html($name); ?></span><?php endif; ?>
+                    <a class="category-card-media" href="<?php echo esc_url($url); ?>"<?php echo $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static ?>>
+                        <figure><?php echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+                        <?php if ($name): ?><span class="screen-reader-text"><?php echo esc_html($name); ?></span><?php endif; ?>
                     </a>
                 <?php else: ?>
-                    <figure><?= $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+                    <figure><?php echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
                 <?php endif; ?>
 
             <?php else: ?>
@@ -595,9 +595,9 @@ if (!function_exists('site_wc_render_category_card')) {
 
                 <h4 class="title-text">
                     <?php if ($url): ?>
-                        <a href="<?= esc_url($url); ?>"<?= $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?= esc_html($term->name); ?></a>
+                        <a href="<?php echo esc_url($url); ?>"<?php echo $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html($term->name); ?></a>
                     <?php else: ?>
-                        <?= esc_html($term->name); ?>
+                        <?php echo esc_html($term->name); ?>
                     <?php endif; ?>
                 </h4>
 
@@ -605,7 +605,7 @@ if (!function_exists('site_wc_render_category_card')) {
                     $count = site_wc_category_product_count($term);
                     ?>
                     <p class="category-card-count">
-                        <?= esc_html(sprintf(/* translators: %s: number of products */ _n('%s product', '%s products', $count, 'block-startup-theme'), number_format_i18n($count))); ?>
+                        <?php echo esc_html(sprintf(/* translators: %s: number of products */ _n('%s product', '%s products', $count, 'block-startup-theme'), number_format_i18n($count))); ?>
                     </p>
                 <?php endif; ?>
 
@@ -619,10 +619,10 @@ if (!function_exists('site_wc_render_category_card')) {
                 ?>
 
                 <?php if (in_array('read_more', $meta, true) && $url): ?>
-                    <a href="<?= esc_url($url); ?>"<?= $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <a href="<?php echo esc_url($url); ?>"<?php echo $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                        class="link-element d-inline-block"
-                       aria-label="<?= esc_attr($label); ?>">
-                        <?= site_wc_arrow_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                       aria-label="<?php echo esc_attr($label); ?>">
+                        <?php echo site_wc_arrow_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     </a>
                 <?php endif; ?>
 

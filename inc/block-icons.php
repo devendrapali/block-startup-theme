@@ -289,6 +289,7 @@ function theme_render_block_icons_page()
     <div class="wrap theme-block-icons">
         <h1><?php esc_html_e('Block Icons', 'block-startup-theme'); ?></h1>
         <p><?php esc_html_e('Choose the icon each theme block shows in the block inserter. Pick a Dashicon or an SVG from the Media Library. "Reset" goes back to the icon set in the block\'s code (or the default icon).', 'block-startup-theme'); ?></p>
+        <p class="description"><?php esc_html_e('WordPress does not allow SVG uploads by default. To upload SVG icons, use a plugin that sanitises SVG files (for example "Safe SVG"). Dashicons work without any plugin.', 'block-startup-theme'); ?></p>
 
         <?php if (!empty($_GET['updated'])) : ?>
             <div class="notice notice-success is-dismissible"><p><?php esc_html_e('Block icons saved.', 'block-startup-theme'); ?></p></div>

@@ -19,11 +19,11 @@ if (!empty($site_block_opts['style'])) {
 $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-cta-one-column d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-cta-one-column d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
 <?php if (!empty($site_block_opts['parallax_enabled'])): 
           site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
    endif; ?>
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class']) ?>">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?>">
         <!--  Text Section -->
 <?php 
         // Get ACF fields

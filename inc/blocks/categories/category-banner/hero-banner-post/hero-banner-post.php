@@ -18,14 +18,14 @@ if (!empty($site_block_opts['style'])) {
 $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block  block-banner-post m-block-0 d-flex flex-wrap flex-direction-row d-mt-0 d-pb-90 d-pt-200 bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block  block-banner-post m-block-0 d-flex flex-wrap flex-direction-row d-mt-0 d-pb-90 d-pt-200 bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
 <?php
     if (!empty($site_block_opts['parallax_enabled'])) {
         site_add_block_parallax($site_block_opts['parallax_image']);
     }
     ?>
 
-  <div class="content-wrap wrap <?= esc_attr($site_block_opts['class']) ?> d-flex flex-direction-column two-col d-gap-100">
+  <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?> d-flex flex-direction-column two-col d-gap-100">
 
   <?php
 $current_post_id = get_the_ID();
@@ -42,21 +42,21 @@ $category_name = !empty($category_list) ? $category_list[0]->name : '';
   <ul>
     <?php if ($category_name): ?>
     <li>
-      <p><?= esc_html($category_name); ?></p>
+      <p><?php echo esc_html($category_name); ?></p>
     </li>
     <?php endif; ?>
     <?php if ($read_time): ?>
     <li>
-      <span><?= esc_html($read_time); ?></span>
+      <span><?php echo esc_html($read_time); ?></span>
     </li>
     <?php endif; ?>
   </ul>
-  <h2><?= esc_html(get_the_title($current_post_id)); ?></h2>
+  <h2><?php echo esc_html(get_the_title($current_post_id)); ?></h2>
 </div>
 
 <?php if ($featured_image): ?>
 <figure class="radius-30 overflow-hidden post-banner-image">
-  <img class="image-cover" src="<?= esc_url($featured_image); ?>" alt="<?= esc_attr(get_the_title($current_post_id)); ?>" />
+  <img class="image-cover" src="<?php echo esc_url($featured_image); ?>" alt="<?php echo esc_attr(get_the_title($current_post_id)); ?>" />
 </figure>
 <?php endif; ?>
 
@@ -74,7 +74,7 @@ $category_name = !empty($category_list) ? $category_list[0]->name : '';
     </div>
     <div class="post-date">
       <p>Published on</p>
-      <p><?= esc_html($publish_date); ?></p>
+      <p><?php echo esc_html($publish_date); ?></p>
     </div>
   </div>
   <div class="post-right link-share">

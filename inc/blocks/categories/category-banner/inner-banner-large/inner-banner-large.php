@@ -48,15 +48,15 @@ if ($site_bg_url && !$site_parallax_on) {
 }
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? ''); ?>" 
-         class="<?= esc_attr($site_section_classes); ?> "
-         <?= $site_bg_style; ?>>
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? ''); ?>" 
+         class="<?php echo esc_attr($site_section_classes); ?> "
+         <?php echo $site_bg_style; ?>>
 
     <?php if ($site_parallax_on && !empty($site_parallax_image)): ?>
         <?php site_add_block_parallax($site_parallax_image); ?>
     <?php endif; ?>
 
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?> narrow-medium ">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> narrow-medium ">
 <?php 
 
 
@@ -68,15 +68,15 @@ $site_has_content = !empty($site_title) || !empty($site_heading) || !empty($site
     <div class="text-wrapper d-flex text-center align-center flex-direction-column d-pt-200 d-gap-40 align-center">
         
         <?php if (!empty($site_title)): ?>
-            <h1><?= esc_html($site_title); ?></h1>
+            <h1><?php echo esc_html($site_title); ?></h1>
         <?php endif; ?>
 
         <?php if (!empty($site_heading)): ?>
-            <h3 class="heading"><span><?= esc_html($site_heading); ?></span></h3>
+            <h3 class="heading"><span><?php echo esc_html($site_heading); ?></span></h3>
         <?php endif; ?>
 
         <?php if (!empty($site_description)): ?>
-            <p><?= esc_html($site_description); ?></p>
+            <p><?php echo esc_html($site_description); ?></p>
         <?php endif; ?>
 
     </div>

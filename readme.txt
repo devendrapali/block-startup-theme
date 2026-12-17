@@ -1,4 +1,4 @@
-=== Block Startup ===
+=== Block Startup Theme ===
 Contributors: devendrapali
 Requires at least: 6.0
 Tested up to: 6.7

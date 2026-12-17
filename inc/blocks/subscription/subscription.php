@@ -21,17 +21,17 @@ if (empty($heading) && empty($sub_heading) && empty($form_shortcode) && empty($f
 }
 ?>
 
-<div class="custom-block block-subscription d-no-margin display-<?= esc_attr($display_type ?: 'default'); ?>">
+<div class="custom-block block-subscription d-no-margin display-<?php echo esc_attr($display_type ?: 'default'); ?>">
     <div class="content-wrap wrap radius-30">
-        <div class="subscription-content d-flex flex-direction-column d-gap-20 <?= ( $display_type === 'two_col' ) ? 'two-col' : ''; ?>">
+        <div class="subscription-content d-flex flex-direction-column d-gap-20 <?php echo ( $display_type === 'two_col' ) ? 'two-col' : ''; ?>">
 
             <?php if (!empty($heading) || !empty($sub_heading)) : ?>
             <div class="text-info-col d-flex flex-direction-column d-gap-20">
                 <?php if (!empty($heading)) : ?>
-                <h5 class="section-title d-flex"><?= esc_html($heading); ?></h5>
+                <h5 class="section-title d-flex"><?php echo esc_html($heading); ?></h5>
                 <?php endif; ?>
                 <?php if (!empty($sub_heading)) : ?>
-                <p class="sub-heading"><?= nl2br(esc_html($sub_heading)); ?></p>
+                <p class="sub-heading"><?php echo nl2br(esc_html($sub_heading)); ?></p>
                 <?php endif; ?>
             </div>
             <?php endif; ?>
@@ -39,11 +39,11 @@ if (empty($heading) && empty($sub_heading) && empty($form_shortcode) && empty($f
             <?php if (!empty($form_shortcode) || !empty($footer_message)) : ?>
             <div class="form-col d-flex flex-direction-column d-gap-20">
                 <?php if (!empty($form_shortcode)) : ?>
-                    <?= do_shortcode($form_shortcode); ?>
+                    <?php echo do_shortcode($form_shortcode); ?>
                 <?php endif; ?>
                 <?php if (!empty($footer_message)) : ?>
                 <div class="sub-message">
-                    <?= wp_kses_post($footer_message); ?>
+                    <?php echo wp_kses_post($footer_message); ?>
                 </div>
                 <?php endif; ?>
             </div>

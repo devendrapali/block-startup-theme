@@ -25,7 +25,7 @@ $site_team_members = get_field('select_team_member');
 $site_team_members = is_array($site_team_members) ? array_filter($site_team_members) : [];
 ?>
 
-<section id="<?= esc_attr($site_opts['id'] ?? ''); ?>" class="custom-block block-teams-card d-space-200 light-bg top-curve curve-up curve-bg-white bottom-curve <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_opts['id'] ?? ''); ?>" class="custom-block block-teams-card d-space-200 light-bg top-curve curve-up curve-bg-white bottom-curve <?php echo esc_attr($site_parallax_class) ?>">
 
 <?php 
 
@@ -34,10 +34,10 @@ if (!empty($site_opts['parallax_enabled'])) {
 }
 ?>
 
-<div class="content-wrap wrap <?= esc_attr($site_opts['class'] ?? '') ?> d-flex flex-direction-column">
+<div class="content-wrap wrap <?php echo esc_attr($site_opts['class'] ?? '') ?> d-flex flex-direction-column">
         <?php if ( $site_heading ) : ?>
         <div class="text-wrapper d-flex align-left d-mb-50">
-            <h2 class="section-title"><?= esc_html($site_heading); ?></h2>
+            <h2 class="section-title"><?php echo esc_html($site_heading); ?></h2>
         </div>
         <?php endif; ?>
 
@@ -69,19 +69,19 @@ if (!empty($site_opts['parallax_enabled'])) {
                     <div class="team-card">
                         <figure class="team-card-img light-green-plus-icon">
                             <?php if ( $site_image_url ) : ?>
-                                <img class="image-cover" src="<?= esc_url($site_image_url); ?>" alt="<?= esc_attr($site_image_alt); ?>" loading="lazy">
+                                <img class="image-cover" src="<?php echo esc_url($site_image_url); ?>" alt="<?php echo esc_attr($site_image_alt); ?>" loading="lazy">
                             <?php endif; ?>
                         </figure>
                         <div class="team-card-content  primary-bg">
-                            <h3 class="team-card-name"><?= esc_html($site_name); ?></h3>
+                            <h3 class="team-card-name"><?php echo esc_html($site_name); ?></h3>
                             <?php if ( $site_position ) : ?>
-                                <p class="team-card-position"><?= esc_html($site_position); ?></p>
+                                <p class="team-card-position"><?php echo esc_html($site_position); ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
                 <?php endforeach; ?>
             <?php else : ?>
-                <p><?= esc_html__('No team members found.', 'block-startup-theme'); ?></p>
+                <p><?php echo esc_html__('No team members found.', 'block-startup-theme'); ?></p>
             <?php endif; ?>
         </div>
     </div>

@@ -41,7 +41,7 @@ if (empty($site_media_url) && empty($site_title) && empty($site_description)) {
 }
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-text-image-two-columns d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?= esc_attr($site_parallax_class) ?> d-mt-0 d-pt-150">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-text-image-two-columns d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?> d-mt-0 d-pt-150">
 
 <?php 
 if (!empty($site_block_opts['parallax_enabled'])) {
@@ -53,12 +53,12 @@ if (!empty($site_block_opts['parallax_enabled'])) {
 
 
 
-  <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
+  <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
 
     <?php if (!empty($site_media_url)): ?>
     <div class="text-image-wrapper">
       <figure>
-        <img decoding="async" loading="lazy" src="<?= esc_url($site_media_url) ?>" alt="<?= esc_attr($site_media_alt) ?>">
+        <img decoding="async" loading="lazy" src="<?php echo esc_url($site_media_url) ?>" alt="<?php echo esc_attr($site_media_alt) ?>">
       </figure>
     </div>
     <?php endif; ?>
@@ -67,11 +67,11 @@ if (!empty($site_block_opts['parallax_enabled'])) {
     <div class="text-wrapper d-flex flex-wrap flex-direction-row align-center d-gap-50">
       <div class="wysiwyg-content">
         <?php if (!empty($site_title)): ?>
-          <h4 class="d-mb-50"><?= esc_html($site_title) ?></h4>
+          <h4 class="d-mb-50"><?php echo esc_html($site_title) ?></h4>
         <?php endif; ?>
 
         <?php if (!empty($site_description)): ?>
-          <p><?= nl2br(esc_html($site_description)) ?></p>
+          <p><?php echo nl2br(esc_html($site_description)) ?></p>
         <?php endif; ?>
       </div>
     </div>

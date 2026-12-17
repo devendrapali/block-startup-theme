@@ -42,7 +42,7 @@ $site_image_data = static function ($image, $fallback_alt = '') {
 [$site_heading_image_url, $site_heading_image_alt] = $site_image_data($site_heading_image);
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block bg-<?= esc_attr($site_block_opts['opts']['background']) ?> block-image-grid <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> block-image-grid <?php echo esc_attr($site_parallax_class) ?>">
 
 <?php 
 if (!empty($site_block_opts['parallax_enabled'])) {
@@ -51,11 +51,11 @@ if (!empty($site_block_opts['parallax_enabled'])) {
 ?>
 
 
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?>">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
     <?php if (!empty($site_heading_image_url)): ?>
         <div class="image-wrapper d-flex align-center justify-center">
             <figure>
-                <img src="<?= esc_url($site_heading_image_url); ?>" alt="<?= esc_attr($site_heading_image_alt); ?>">
+                <img src="<?php echo esc_url($site_heading_image_url); ?>" alt="<?php echo esc_attr($site_heading_image_alt); ?>">
             </figure>
         </div>
 
@@ -70,7 +70,7 @@ if (!empty($site_block_opts['parallax_enabled'])) {
                     ?>
                     <?php if ($site_image): ?>
                         <figure class="grid-item">
-                            <img src="<?= esc_url($site_image); ?>" alt="<?= esc_attr($site_image_alt); ?>">
+                            <img src="<?php echo esc_url($site_image); ?>" alt="<?php echo esc_attr($site_image_alt); ?>">
                             <?php 
      
             if (!empty($site_image_caption)) : 

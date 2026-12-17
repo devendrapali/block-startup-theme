@@ -47,8 +47,8 @@ if (!empty($site_images) || $site_gallery_radio_enabled === TRUE) {
 
 
     ?>
-    <section id="<?= esc_attr($site_block_opts['id']) ?>"
-      class="custom-block block-full-width-slider d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?= esc_attr($site_parallax_class) ?> d-mt-0">
+    <section id="<?php echo esc_attr($site_block_opts['id']) ?>"
+      class="custom-block block-full-width-slider d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?> d-mt-0">
       <?php
       if (!empty($site_block_opts['parallax_enabled'])) {
         site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
@@ -79,7 +79,7 @@ if (!empty($site_images) || $site_gallery_radio_enabled === TRUE) {
               }
             ?>
               <div>
-                <img src="<?= esc_url($image_src); ?>" alt="<?= esc_attr($image_alt); ?>">
+                <img src="<?php echo esc_url($image_src); ?>" alt="<?php echo esc_attr($image_alt); ?>">
               </div>
             <?php endforeach; ?>
           <?php endif; ?>

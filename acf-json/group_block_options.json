@@ -559,16 +559,6 @@
             {
                 "param": "block",
                 "operator": "!=",
-                "value": "acf/theme-product-filter"
-            },
-            {
-                "param": "block",
-                "operator": "!=",
-                "value": "acf/theme-all-product-lists"
-            },
-            {
-                "param": "block",
-                "operator": "!=",
                 "value": "acf/theme-accordion-text"
             }
         ]

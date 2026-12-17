@@ -39,8 +39,8 @@ if (! empty($site_block_opts['style'])) {
 $site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? $block['id']) ?>"
-         class="custom-block block-awards d-flex flex-wrap bg-<?= esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? $block['id']) ?>"
+         class="custom-block block-awards d-flex flex-wrap bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?>">
 
     <?php
     // Render parallax background if enabled
@@ -49,23 +49,23 @@ $site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-paral
     }
     ?>
 
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?>">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
 
         <!-- Featured Current Awardee -->
         <?php if ($site_current_image || $site_current_name): ?>
             <div class="featured-current d-flex flex-wrap flex-direction-column align-center d-gap-50">
                 <?php if ($site_current_image): ?>
                     <figure class="award-featured-image radius-30">
-                        <img src="<?= esc_url($site_current_image) ?>" alt="<?= esc_attr($site_current_name ?: __('Current awardee', 'block-startup-theme')) ?>">
+                        <img src="<?php echo esc_url($site_current_image) ?>" alt="<?php echo esc_attr($site_current_name ?: __('Current awardee', 'block-startup-theme')) ?>">
                     </figure>
                 <?php endif; ?>
 
                 <div class="person-info d-flex flex-wrap flex-direction-column align-center d-gap-20">
                     <?php if ($site_current_name): ?>
-                        <h4><?= esc_html($site_current_name) ?></h4>
+                        <h4><?php echo esc_html($site_current_name) ?></h4>
                     <?php endif; ?>
                     <?php if ($site_current_subtitle): ?>
-                        <p><?= esc_html($site_current_subtitle) ?></p>
+                        <p><?php echo esc_html($site_current_subtitle) ?></p>
                     <?php endif; ?>
                 </div>
             </div>
@@ -77,7 +77,7 @@ $site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-paral
 
                 <?php if ($site_previous_subtitle): ?>
                     <div class="sub-title">
-                        <h6><?= esc_html($site_previous_subtitle) ?></h6>
+                        <h6><?php echo esc_html($site_previous_subtitle) ?></h6>
                     </div>
                 <?php endif; ?>
 
@@ -96,16 +96,16 @@ $site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-paral
                         <div class="award-item d-flex flex-wrap flex-direction-column align-center d-gap-20">
                             <?php if ($site_photo): ?>
                                 <figure class="award-image radius-20">
-                                    <img class="image-cover" src="<?= esc_url($site_photo) ?>" alt="<?= esc_attr($site_name ?: __('Awardee', 'block-startup-theme')) ?>">
+                                    <img class="image-cover" src="<?php echo esc_url($site_photo) ?>" alt="<?php echo esc_attr($site_name ?: __('Awardee', 'block-startup-theme')) ?>">
                                 </figure>
                             <?php endif; ?>
 
                             <div class="person-info d-flex flex-wrap flex-direction-column align-center">
                                 <?php if ($site_name): ?>
-                                    <h5><?= esc_html($site_name) ?></h5>
+                                    <h5><?php echo esc_html($site_name) ?></h5>
                                 <?php endif; ?>
                                 <?php if ($site_year): ?>
-                                    <p><?= esc_html($site_year) ?></p>
+                                    <p><?php echo esc_html($site_year) ?></p>
                                 <?php endif; ?>
                             </div>
                         </div>

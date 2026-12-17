@@ -35,8 +35,8 @@ if (empty($site_heading) && !have_rows('timeline_content')) {
 ?>
 
 <section 
-    id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" 
-    class="custom-block block-timeline d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?= esc_attr($site_parallax_class) ?> d-mt-0"
+    id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" 
+    class="custom-block block-timeline d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?> d-mt-0"
 >
     
     <?php 
@@ -48,12 +48,12 @@ if (empty($site_heading) && !have_rows('timeline_content')) {
     }
     ?>
 
-    <div class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
+    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
         
         <div class="card-block card-timeline light-bg-grey">
         
             <?php if (!empty($site_heading)) : ?>
-                <h4><?= esc_html($site_heading); ?></h4>
+                <h4><?php echo esc_html($site_heading); ?></h4>
             <?php endif; ?>
         
             <?php if (have_rows('timeline_content')) : ?>
@@ -71,16 +71,16 @@ if (empty($site_heading) && !have_rows('timeline_content')) {
                     ?>
                         <li>
                             <?php if ($site_title) : ?>
-                            <h6><?= esc_html($site_title); ?></h6>
+                            <h6><?php echo esc_html($site_title); ?></h6>
                             <?php endif; ?>
                             
                             <?php if ($site_description) : ?>
                             <?php if ($is_first_item) : ?>
                                 <div class="history-content">
-                                    <p><?= wp_kses_post(nl2br($site_description)); ?></p>
+                                    <p><?php echo wp_kses_post(nl2br($site_description)); ?></p>
                                 </div>
                             <?php else : ?>
-                                <p><?= wp_kses_post(nl2br($site_description)); ?></p>
+                                <p><?php echo wp_kses_post(nl2br($site_description)); ?></p>
                             <?php endif; ?>
                             <?php endif; ?>
                             

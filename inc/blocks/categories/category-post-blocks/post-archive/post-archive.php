@@ -78,30 +78,30 @@ $site_query = new WP_Query($site_args);
 $site_filter_id = $site_block_opts['id'] . '-posts';
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-post-archive d-no-margin bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>" data-per-page="<?= esc_attr($site_per_page); ?>" data-category="<?= esc_attr($initial_category_slug); ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-post-archive d-no-margin bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>" data-per-page="<?php echo esc_attr($site_per_page); ?>" data-category="<?php echo esc_attr($initial_category_slug); ?>">
 <?php
     if (!empty($site_block_opts['parallax_enabled'])) {
         site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
     }
 ?>
-<div class="content-wrap wrap <?= esc_attr($site_block_opts['class']) ?>">
+<div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?>">
 
     <div class="post-filter">
         <ul class="site-filter-list d-flex flex-wrap flex-direction-row align-center d-gap-20">
-            <li class="<?= $initial_category_slug === 'all' ? 'active' : ''; ?>" data-category="all">
-                <button type="button" class="filter-button" aria-pressed="<?= $initial_category_slug === 'all' ? 'true' : 'false'; ?>" aria-controls="<?= esc_attr($site_filter_id); ?>"><span><?php esc_html_e('All posts', 'block-startup-theme'); ?></span></button>
+            <li class="<?php echo $initial_category_slug === 'all' ? 'active' : ''; ?>" data-category="all">
+                <button type="button" class="filter-button" aria-pressed="<?php echo $initial_category_slug === 'all' ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr($site_filter_id); ?>"><span><?php esc_html_e('All posts', 'block-startup-theme'); ?></span></button>
             </li>
             <?php foreach ($site_filter_categories as $site_cat) :
                 $site_is_active = $site_cat->slug === $initial_category_slug; ?>
-                <li class="<?= $site_is_active ? 'active' : ''; ?>" data-category="<?= esc_attr($site_cat->slug); ?>">
-                    <button type="button" class="filter-button" aria-pressed="<?= $site_is_active ? 'true' : 'false'; ?>" aria-controls="<?= esc_attr($site_filter_id); ?>"><span><?= esc_html(ucfirst(strtolower($site_cat->name))); ?></span></button>
+                <li class="<?php echo $site_is_active ? 'active' : ''; ?>" data-category="<?php echo esc_attr($site_cat->slug); ?>">
+                    <button type="button" class="filter-button" aria-pressed="<?php echo $site_is_active ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr($site_filter_id); ?>"><span><?php echo esc_html(ucfirst(strtolower($site_cat->name))); ?></span></button>
                 </li>
             <?php endforeach; ?>
         </ul>
     </div>
 
 <div class="post-container">
-    <div id="<?= esc_attr($site_filter_id); ?>" class="post-archive-wrapper narrow-large card-grid d-flex flex-direction-row flex-wrap d-gap-30 d-mb-100 m-mb-50" aria-live="polite">
+    <div id="<?php echo esc_attr($site_filter_id); ?>" class="post-archive-wrapper narrow-large card-grid d-flex flex-direction-row flex-wrap d-gap-30 d-mb-100 m-mb-50" aria-live="polite">
         <?php
         while ($site_query->have_posts()) {
             $site_query->the_post();
@@ -113,7 +113,7 @@ $site_filter_id = $site_block_opts['id'] . '-posts';
 
     <div class="post-pagination d-flex flex-direction-column flex-wrap d-gap-30 align-center">
         <div class="pagination-results d-flex flex-direction-column flex-wrap d-gap-30 align-center">
-            <p data-total="<?= esc_attr((int) $site_query->found_posts); ?>" data-count="<?= esc_attr((int) $site_query->post_count); ?>">
+            <p data-total="<?php echo esc_attr((int) $site_query->found_posts); ?>" data-count="<?php echo esc_attr((int) $site_query->post_count); ?>">
                 <?php
                 /* translators: 1: number of posts shown, 2: total posts */
                 echo esc_html(sprintf(__('Showing %1$d of %2$d results', 'block-startup-theme'), (int) $site_query->post_count, (int) $site_query->found_posts));
@@ -124,7 +124,7 @@ $site_filter_id = $site_block_opts['id'] . '-posts';
             </span>
         </div>
         <div class="btn-group d-flex flex-wrap">
-            <a class="btn js-load-more" href="#" role="button"<?= $site_query->max_num_pages > 1 ? '' : ' style="display:none;"'; ?>><?php esc_html_e('Load more', 'block-startup-theme'); ?></a>
+            <a class="btn js-load-more" href="#" role="button"<?php echo $site_query->max_num_pages > 1 ? '' : ' style="display:none;"'; ?>><?php esc_html_e('Load more', 'block-startup-theme'); ?></a>
             <a class="btn btn-secondary" href="#top"><?php esc_html_e('Back to top', 'block-startup-theme'); ?></a>
         </div>
     </div>

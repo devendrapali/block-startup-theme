@@ -28,8 +28,8 @@ if ( empty($description) && empty($name) && empty($role) ) {
 
 $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
-<section id="<?= esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-testimonial d-flex flex-wrap flex-direction-row bg-none d-mt-0  
-            bg-<?= esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-testimonial d-flex flex-wrap flex-direction-row bg-none d-mt-0  
+            bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?>">
 
             <?php
     if (!empty($site_block_opts['parallax_enabled'])) {

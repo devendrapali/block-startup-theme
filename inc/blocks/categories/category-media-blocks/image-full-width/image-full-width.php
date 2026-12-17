@@ -28,15 +28,15 @@ if (is_array($image_url)) {
 }
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-image-full-width d-flex flex-wrap flex-direction-row bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-image-full-width d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
 
-  <div class="content-wrap wrap  <?= esc_attr($site_block_opts['class']) ?> d-flex ">
+  <div class="content-wrap wrap  <?php echo esc_attr($site_block_opts['class']) ?> d-flex ">
   <?php if ($image_url) : ?>
           <div class="image-full-width">
               <figure class="wp-block-image size-large has-custom-border">
-                  <img src="<?= esc_url($image_url); ?>" alt="<?= esc_attr($image_alt ?: $caption); ?>">
+                  <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt ?: $caption); ?>">
                   <?php if ($caption) : ?>
-                      <figcaption class="wp-element-caption"><?= esc_html($caption); ?></figcaption>
+                      <figcaption class="wp-element-caption"><?php echo esc_html($caption); ?></figcaption>
                   <?php endif; ?>
               </figure>
           </div>

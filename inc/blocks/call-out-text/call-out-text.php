@@ -52,7 +52,7 @@ if (empty($site_horizontal_url) && empty($site_vertical_url) && empty($heading) 
 }
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id'] ?? '') ?>"
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>"
   class="custom-block block-call-out-text d-flex flex-wrap flex-direction-row bg-none d-mt-0">
   <?php
 
@@ -61,34 +61,34 @@ if (empty($site_horizontal_url) && empty($site_vertical_url) && empty($heading) 
   }
   ?>
   <div
-    class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
+    class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
     <div class="horizontal-image-wrapper">
       <figure class="radius-30 overflow-hidden">
         <?php if (!empty($site_horizontal_url)): ?>
-          <img decoding="async" loading="lazy" src="<?= esc_url($site_horizontal_url); ?>"
-            alt="<?= esc_attr($site_horizontal_alt ?: ($heading ?: '')); ?>">
+          <img decoding="async" loading="lazy" src="<?php echo esc_url($site_horizontal_url); ?>"
+            alt="<?php echo esc_attr($site_horizontal_alt ?: ($heading ?: '')); ?>">
         <?php endif; ?>
       </figure>
     </div>
   </div>
 
   <div
-    class="content-wrap wrap <?= esc_attr($site_block_opts['class'] ?? '') ?> content-wrap-btm d-flex flex-direction-row two-col d-gap-120 d-pt-10">
+    class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> content-wrap-btm d-flex flex-direction-row two-col d-gap-120 d-pt-10">
     <div class="wysiwyg-content">
       <?php if (!empty($heading)): ?>
-        <h3 class="d-mb-50"><?= esc_html($heading); ?></h3>
+        <h3 class="d-mb-50"><?php echo esc_html($heading); ?></h3>
       <?php endif; ?>
 
       <?php if (!empty($description)): ?>
-        <p><?= wp_kses_post(nl2br($description)); ?></p>
+        <p><?php echo wp_kses_post(nl2br($description)); ?></p>
       <?php endif; ?>
     </div>
 
     <div class="verticle-image">
       <figure class="radius-30 overflow-hidden">
         <?php if (!empty($site_vertical_url)): ?>
-          <img decoding="async" loading="lazy" src="<?= esc_url($site_vertical_url); ?>"
-            alt="<?= esc_attr($site_vertical_alt); ?>">
+          <img decoding="async" loading="lazy" src="<?php echo esc_url($site_vertical_url); ?>"
+            alt="<?php echo esc_attr($site_vertical_alt); ?>">
         <?php endif; ?>
       </figure>
     </div>

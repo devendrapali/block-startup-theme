@@ -19,14 +19,14 @@ $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parall
 $blog_archive_url = get_field('blog_page_link');
 ?>
 
-<section id="<?= esc_attr($site_block_opts['id']) ?>" class="custom-block block-related-post bg-<?= esc_attr($site_block_opts['opts']['background']) ?> <?= esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-related-post bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
    
 <?php if (!empty($site_block_opts['parallax_enabled'])): ?>
         <?php 
           site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
         ?>
     <?php endif; ?>
-<div class="content-wrap wrap <?= esc_attr($site_block_opts['class']) ?> d-flex flex-direction-column">
+<div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?> d-flex flex-direction-column">
         <div class="text-wrapper d-flex align-center space-inbetween d-mb-50">
             <h2 class="section-title"><?php esc_html_e('Related posts', 'block-startup-theme'); ?></h2>
             <?php if (!empty($blog_archive_url)) : ?>
