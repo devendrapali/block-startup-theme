@@ -29,13 +29,11 @@ $site_images = is_array($site_images) ? $site_images : [];
 // 3. Get the Last Priority Trigger
 $site_gallery_radio_enabled = get_field('gallery_radio', $site_currentID); 
 
-
-
 if (!empty($site_images) || $site_gallery_radio_enabled === TRUE) {
 
     // --- Block rendering setup starts here ---
 
-    // Get block options (id, class, style, parallax, opts)
+    // Get block options (id, class, style, opts)
     $site_block_opts = site_render_block_options($block, 'site_full_width_slider');
 
     // Apply block custom styles if any
@@ -43,19 +41,10 @@ if (!empty($site_images) || $site_gallery_radio_enabled === TRUE) {
         site_add_block_style($site_block_opts['style']);
     }
 
-    $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
-
     ?>
     <section id="<?php echo esc_attr($site_block_opts['id']) ?>"
-      class="custom-block block-full-width-slider d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?> d-mt-0">
-      <?php
-      if (!empty($site_block_opts['parallax_enabled'])) {
-        site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-
-      }
-      ?>
-      <div class="content-wrap wrap d-flex flex-direction-row two-col d-gap-180">
+      class="custom-block block-full-width-slider d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?>">
+            <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
 
         <div class="carousel-full-width">
 

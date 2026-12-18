@@ -1,0 +1,163 @@
+/* BLOCK: Banner – Hero Search. Copy + search on the left, image collage with a stat card on the right. */
+.block-hero-search {
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--scheme-bg);
+}
+/* Two soft glows tinted from the scheme's accent. */
+.block-hero-search::before,
+.block-hero-search::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.block-hero-search::before {
+  right: -16rem;
+  top: -12rem;
+  width: 45rem;
+  height: 45rem;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--scheme-accent) 22%, transparent), transparent 68%);
+}
+.block-hero-search::after {
+  left: -11rem;
+  bottom: -14rem;
+  width: 32rem;
+  height: 32rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--secondary) 14%, transparent), transparent 70%);
+}
+
+.block-hero-search .hero-search__inner {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: var(--wp--preset--spacing--60);
+  align-items: center;
+}
+.block-hero-search .hero-search__inner--solo {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 52rem;
+}
+.block-hero-search .hero-search__content {
+  min-width: 0;
+}
+.block-hero-search .hero-search__title {
+  max-width: 16ch;
+  margin-top: var(--wp--preset--spacing--30);
+}
+.block-hero-search .badge-pill + .hero-search__title {
+  margin-top: var(--wp--preset--spacing--30);
+}
+.block-hero-search .hero-search__lead {
+  max-width: 48ch;
+  margin-top: var(--wp--preset--spacing--30);
+  font-size: var(--wp--preset--font-size--large);
+  line-height: 1.65;
+}
+.block-hero-search .hero-search__form {
+  margin-top: var(--wp--preset--spacing--40);
+}
+
+.block-hero-search .hero-search__popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: var(--wp--preset--spacing--30);
+  font-size: var(--wp--preset--font-size--small);
+}
+.block-hero-search .hero-search__popular-label {
+  font-weight: 700;
+  color: var(--scheme-heading);
+}
+
+/* Collage */
+.block-hero-search .hero-search__media {
+  position: relative;
+  height: 35rem;
+}
+.block-hero-search .hero-search__img {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  background: var(--scheme-soft);
+}
+.block-hero-search .hero-search__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.block-hero-search .hero-search__img--main {
+  right: 0;
+  top: 0;
+  width: 88%;
+  height: 25rem;
+  border-radius: var(--radius-30);
+  box-shadow: var(--shadow-raised);
+}
+.block-hero-search .hero-search__img--inset {
+  left: 0;
+  bottom: 2.25rem;
+  width: 54%;
+  height: 15.5rem;
+  border: 8px solid var(--scheme-bg);
+  border-radius: var(--radius-20);
+  box-shadow: var(--shadow-card);
+}
+.block-hero-search .hero-search__stats {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--20);
+  padding: 1.25rem 1.625rem;
+  border-radius: var(--radius-20);
+  box-shadow: var(--shadow-raised);
+}
+.block-hero-search .hero-search__stat-num {
+  display: block;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--xx-large);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--scheme-accent);
+}
+.block-hero-search .hero-search__stat-label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--scheme-text);
+}
+.block-hero-search .hero-search__stat-divider {
+  width: 1px;
+  height: 2.625rem;
+  background: var(--scheme-line);
+}
+
+@media (max-width: 1100px) {
+  .block-hero-search .hero-search__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--50);
+  }
+  .block-hero-search .hero-search__media {
+    height: clamp(23.75rem, 62vw, 35rem);
+  }
+  .block-hero-search .hero-search__img--main { height: 72%; }
+  .block-hero-search .hero-search__img--inset { height: 45%; }
+}
+@media (max-width: 600px) {
+  .block-hero-search .hero-search__img--main { width: 100%; }
+  .block-hero-search .hero-search__img--inset { width: 60%; bottom: 4rem; }
+  .block-hero-search .hero-search__stats {
+    left: 0;
+    right: 0;
+    justify-content: center;
+    padding: 1rem 1.25rem;
+  }
+}

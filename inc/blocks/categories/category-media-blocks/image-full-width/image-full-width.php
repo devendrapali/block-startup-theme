@@ -14,7 +14,6 @@ $site_block_opts = site_render_block_options($block, 'site_image_full_width');
 if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 $image_url   = get_field('image');
 $caption     = get_field('caption');
 $image_alt   = '';
@@ -28,7 +27,7 @@ if (is_array($image_url)) {
 }
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-image-full-width d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-image-full-width d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?>">
 
   <div class="content-wrap wrap  <?php echo esc_attr($site_block_opts['class']) ?> d-flex ">
   <?php if ($image_url) : ?>

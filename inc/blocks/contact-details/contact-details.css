@@ -23,10 +23,6 @@
   gap: 35px;
 }
 
-.block-contact-details.linear-gradient:before,
-.linear-gradient:before {
-  background: none;
-}
 .card-block {
   border-radius: var(--radius-30);
   padding: 50px 40px;

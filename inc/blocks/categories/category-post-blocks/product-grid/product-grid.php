@@ -18,7 +18,6 @@ if (!function_exists('wc_get_product') || !function_exists('site_wc_render_produ
     return;
 }
 
-// Get block options (includes id, class, style, opts, parallax info)
 $site_block_opts = site_render_block_options($block, 'site_product_grid');
 
 // Apply custom styles if available
@@ -29,8 +28,6 @@ if (!empty($site_block_opts['style'])) {
 // Local variables
 $site_heading        = get_field('heading') ?: '';
 $site_source         = get_field('product_source') ?: 'manual';
-$site_parallax_image = $site_block_opts['parallax_image'] ?? '';
-$site_parallax_on    = !empty($site_block_opts['parallax_enabled']);
 
 // Display options shared by every card (true_false fields; null = never saved -> default).
 $site_display = [
@@ -101,17 +98,11 @@ if (!$site_rows && empty($is_preview) && empty($site_heading)) {
 
 // Section classes
 $site_section_classes = 'custom-block block-product-grid block-wc-product-grid';
-if ($site_parallax_on) {
-    $site_section_classes .= ' bg-parallax';
-}
+
 ?>
 
 <section id="<?php echo esc_attr($site_block_opts['id'] ?? ''); ?>"
          class="<?php echo esc_attr($site_section_classes); ?>">
-
-    <?php if ($site_parallax_on && !empty($site_parallax_image)): ?>
-        <?php site_add_block_parallax($site_parallax_image); ?>
-    <?php endif; ?>
 
     <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-column">
 

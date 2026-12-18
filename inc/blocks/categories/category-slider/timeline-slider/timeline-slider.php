@@ -10,7 +10,6 @@
  * @package block-startup-theme
  */
 
-
 // === Block Options ===
 $site_block_opts = site_render_block_options($block, 'site_timeline_slider');
 
@@ -18,21 +17,13 @@ if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
 
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
 // === ACF Fields ===
 $site_timeline_items = get_field('timeline_slider');
 $site_timeline_items = is_array($site_timeline_items) ? $site_timeline_items : [];
 ?>
 
 <section id="<?php echo esc_attr($site_block_opts['id']) ?>"
-    class="custom-block block-timeline-carousel bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?>">
-
-    <?php
-    if (!empty($site_block_opts['parallax_enabled'])) {
-        site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-    }
-    ?>
+    class="custom-block block-timeline-carousel bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?>">
 
     <div class="content-wrap wrap  <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
 
@@ -111,5 +102,4 @@ $site_timeline_items = is_array($site_timeline_items) ? $site_timeline_items : [
 
     </div>
 </section>
-
 

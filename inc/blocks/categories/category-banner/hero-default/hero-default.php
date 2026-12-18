@@ -17,7 +17,6 @@ $site_block_opts = site_render_block_options($block, 'site_hero_default');
 if ( ! empty( $site_block_opts['style'] ) ) {
     site_add_block_style( $site_block_opts['style'] );
 }
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 
 // Allowed HTML in the heading: <br> and <i>.
 $allowed_html_tags = array(
@@ -64,12 +63,7 @@ $site_before_output = wp_kses(implode('<br>', $site_before_lines), $allowed_html
 $site_before_output = preg_replace('#(<br\s*/?>\s*)+$#i', '', $site_before_output);
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-hero-banner bottom-curve curve-up curve-bg-light d-flex linear-gradient d-pb-90 m-pb-40 bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
-<?php 
-if (!empty($site_block_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-}
-?>
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-hero-banner d-flex bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?>">
     <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
         <?php if ($site_before_output !== '' || $site_after_output !== '' || !empty($site_after_lines)) : ?>
         <h1 class="heading">

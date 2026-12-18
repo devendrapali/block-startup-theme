@@ -45,10 +45,9 @@ if ($site_button_url && $site_button_label === '') {
 }
 $site_button_target = in_array($site_button_target, array('_self', '_blank', '_parent', '_top'), true) ? $site_button_target : '_self';
 $site_text_class = $site_text_color === 'light' ? 'primary-light-text' : 'primary-dark-text';
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-text-cta d-no-margin bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-text-cta bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?>">
     <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row align-right d-mb-50 d-gap-120">
         
         <div class="text-wrapper <?php echo esc_attr($site_text_class); ?>">
@@ -59,12 +58,7 @@ $site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parall
 
         <?php if ($site_button_url) : ?>
         <div class="button-wrapper">
-            <a class="btn light-green-bg" href="<?php echo esc_url($site_button_url); ?>" target="<?php echo esc_attr($site_button_target); ?>"<?php echo $site_button_target === '_blank' ? ' rel="noopener noreferrer"' : ''; ?>>
-                <span><?php echo esc_html($site_button_label); ?></span>
-                <svg width="12" height="12" viewBox="0 0 12 12">
-                    <path d="M11.8595 6.28963L6.29113 11.8594C6.13051 12.0469 5.8628 12.0469 5.70218 11.8594C5.62186 11.7791 5.56832 11.672 5.56832 11.5649C5.56832 11.4577 5.62186 11.3506 5.70218 11.2703L10.5209 6.42352H0.428332C0.187395 6.42352 0 6.23608 0 5.99508C0 5.75408 0.187395 5.56663 0.428332 5.56663H10.5209L5.70218 0.719846C5.51478 0.559179 5.51478 0.291401 5.70218 0.130734C5.88957 -0.0299325 6.13051 -0.0567103 6.29113 0.130734L11.8595 5.70052C12.0468 5.86119 12.0468 6.12896 11.8595 6.28963Z" fill="#fff"></path>
-                </svg>
-            </a>
+            <?php echo site_button(['link' => ['url' => $site_button_url, 'target' => $site_button_target], 'label' => $site_button_label, 'variation' => 'light']); ?>
         </div>
         <?php endif; ?>
 

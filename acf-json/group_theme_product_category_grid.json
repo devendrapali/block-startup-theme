@@ -3,6 +3,22 @@
     "title": "Block: Product Category Grid",
     "fields": [
         {
+            "key": "field_product_category_grid__tab_content",
+            "label": "Content",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_product_category_grid__heading",
             "label": "Heading",
             "name": "heading",
@@ -532,5 +548,5 @@
     "active": true,
     "description": "Fields for the Product Category Grid block (WooCommerce).",
     "show_in_rest": 0,
-    "modified": 1797509164
+    "modified": 1797577990
 }

@@ -21,7 +21,7 @@ if (empty($heading) && empty($sub_heading) && empty($form_shortcode) && empty($f
 }
 ?>
 
-<div class="custom-block block-subscription d-no-margin display-<?php echo esc_attr($display_type ?: 'default'); ?>">
+<div class="custom-block block-subscription display-<?php echo esc_attr($display_type ?: 'default'); ?>">
     <div class="content-wrap wrap radius-30">
         <div class="subscription-content d-flex flex-direction-column d-gap-20 <?php echo ( $display_type === 'two_col' ) ? 'two-col' : ''; ?>">
 

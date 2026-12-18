@@ -4,7 +4,7 @@
  *
  * This is the only place CSS/JS is enqueued:
  *  - Global theme CSS + JS (every front-end page).
- *  - Shared libraries (slick, GSAP, Lenis) are only *registered* here and get loaded
+ *  - Shared libraries (slick, Lenis) are only *registered* here and get loaded
  *    when a block lists them in its "Script Dependencies" / "Style Dependencies" header.
  *  - Each block's own CSS/JS is loaded by its ACF/SCF `enqueue_assets` callback
  *    (see acf-config.php), so it only loads where the block is used.
@@ -25,9 +25,6 @@ function theme_library_handles()
     return [
         'jquery'        => ['script' => 'jquery'],
         'slick'         => ['script' => 'theme-slick', 'style' => 'theme-slick'],
-        'gsap'          => ['script' => 'theme-gsap'],
-        'scrolltrigger' => ['script' => 'theme-gsap-scrolltrigger'],
-        'flip'          => ['script' => 'theme-gsap-flip'],
         'lenis'         => ['script' => 'theme-lenis'],
     ];
 }
@@ -45,10 +42,6 @@ add_action('init', function () {
     wp_register_script('theme-slick', $uri . 'js/slick.min.js', ['jquery'], $ver('js/slick.min.js'), true);
     wp_register_style('theme-slick', $uri . 'css/slick.css', [], $ver('css/slick.css'));
 
-    wp_register_script('theme-gsap', $uri . 'js/gsap.min.js', [], $ver('js/gsap.min.js'), true);
-    wp_register_script('theme-gsap-scrolltrigger', $uri . 'js/ScrollTrigger.min.js', ['theme-gsap'], $ver('js/ScrollTrigger.min.js'), true);
-    wp_register_script('theme-gsap-flip', $uri . 'js/Flip.min.js', ['theme-gsap'], $ver('js/Flip.min.js'), true);
-
     wp_register_script('theme-lenis', $uri . 'js/lenis.min.js', [], $ver('js/lenis.min.js'), true);
 });
 
@@ -62,6 +55,7 @@ add_action('wp_enqueue_scripts', function () {
     $styles = [
         'theme-style'      => 'style.css',
         'theme-main'       => 'assets/css/main-style.css',
+        'theme-components' => 'assets/css/components.css',
         'theme-responsive' => 'assets/css/responsive.css',
     ];
     $prev = [];

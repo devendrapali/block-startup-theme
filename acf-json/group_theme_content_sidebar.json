@@ -1,0 +1,1202 @@
+{
+    "key": "group_theme_content_sidebar",
+    "title": "Block: Content with Sidebar",
+    "fields": [
+        {
+            "key": "field_content_sidebar__tab_content",
+            "label": "Content",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_content_sidebar__feature_image",
+            "label": "Feature Image",
+            "name": "feature_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Optional wide image above the content (16:9).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": ""
+        },
+        {
+            "key": "field_content_sidebar__content",
+            "label": "Content",
+            "name": "content",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Headings, lists, quotes, images and embeds. Numbered lists show as boxed, numbered rows when the option in Display is on.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        },
+        {
+            "key": "field_content_sidebar__people_heading",
+            "label": "People Heading",
+            "name": "people_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional list of people under the content, e.g. presenters, authors or speakers.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Presenters",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_content_sidebar__people",
+            "label": "People",
+            "name": "people",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add person",
+            "pagination": 0,
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_content_sidebar__people__photo",
+                    "label": "Photo",
+                    "name": "photo",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "Initials are shown when empty.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "preview_size": "thumbnail",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "parent_repeater": "field_content_sidebar__people"
+                },
+                {
+                    "key": "field_content_sidebar__people__name",
+                    "label": "Name",
+                    "name": "name",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_content_sidebar__people"
+                },
+                {
+                    "key": "field_content_sidebar__people__role",
+                    "label": "Role",
+                    "name": "role",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_content_sidebar__people"
+                }
+            ]
+        },
+        {
+            "key": "field_content_sidebar__tags",
+            "label": "Footer Tags",
+            "name": "tags",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Small tag links under the content.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add tag",
+            "pagination": 0,
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_content_sidebar__tags__text",
+                    "label": "Text",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_content_sidebar__tags"
+                },
+                {
+                    "key": "field_content_sidebar__tags__link",
+                    "label": "Link (optional)",
+                    "name": "link",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "parent_repeater": "field_content_sidebar__tags"
+                }
+            ]
+        },
+        {
+            "key": "field_content_sidebar__pager",
+            "label": "Previous / Next Links",
+            "name": "pager",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Optional links under the content for pages that belong to a series or collection. The link text is shown as the title.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_content_sidebar__pager__prev",
+                    "label": "Previous",
+                    "name": "prev",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_content_sidebar__pager__next",
+                    "label": "Next",
+                    "name": "next",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array"
+                }
+            ]
+        },
+        {
+            "key": "field_content_sidebar__tab_sidebar",
+            "label": "Sidebar",
+            "name": "tab_sidebar",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_content_sidebar__sidebar",
+            "label": "Sidebar Cards",
+            "name": "sidebar",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "Cards are stacked in this order.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Add sidebar card",
+            "layouts": {
+                "layout_content_sidebar__sidebar__details": {
+                    "key": "layout_content_sidebar__sidebar__details",
+                    "name": "details",
+                    "label": "Details list",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_content_sidebar__sidebar__details__title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Details",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__details"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__details__card_scheme",
+                            "label": "Card Colour",
+                            "name": "card_scheme",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Light is a white card with a shadow.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "light": "Light (page background)",
+                                "tint": "Tint (light grey)",
+                                "dark": "Dark (primary)",
+                                "brand": "Brand (secondary)"
+                            },
+                            "default_value": "light",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__details"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__details__date",
+                            "label": "Date Badge (optional)",
+                            "name": "date",
+                            "aria-label": "",
+                            "type": "date_picker",
+                            "instructions": "Shows a day / month badge at the top, e.g. for an event.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "display_format": "j F Y",
+                            "return_format": "Y-m-d",
+                            "first_day": 1,
+                            "parent_layout": "layout_content_sidebar__sidebar__details"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__details__date_label",
+                            "label": "Date Label",
+                            "name": "date_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Thursday",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__details"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__details__date_time",
+                            "label": "Time",
+                            "name": "date_time",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "1:00 – 2:30 PM",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__details"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__details__rows",
+                            "label": "Rows",
+                            "name": "rows",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "",
+                            "min": 0,
+                            "max": 0,
+                            "layout": "table",
+                            "button_label": "Add row",
+                            "pagination": 0,
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_content_sidebar__sidebar__details__rows__label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_content_sidebar__sidebar__details__rows"
+                                },
+                                {
+                                    "key": "field_content_sidebar__sidebar__details__rows__value",
+                                    "label": "Value",
+                                    "name": "value",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_content_sidebar__sidebar__details__rows"
+                                },
+                                {
+                                    "key": "field_content_sidebar__sidebar__details__rows__link",
+                                    "label": "Link (optional)",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "url",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "parent_repeater": "field_content_sidebar__sidebar__details__rows"
+                                }
+                            ],
+                            "parent_layout": "layout_content_sidebar__sidebar__details"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_content_sidebar__sidebar__links": {
+                    "key": "layout_content_sidebar__sidebar__links",
+                    "name": "links",
+                    "label": "Links list",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_content_sidebar__sidebar__links__title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__links"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__links__card_scheme",
+                            "label": "Card Colour",
+                            "name": "card_scheme",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Light is a white card with a shadow.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "light": "Light (page background)",
+                                "tint": "Tint (light grey)",
+                                "dark": "Dark (primary)",
+                                "brand": "Brand (secondary)"
+                            },
+                            "default_value": "light",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__links"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__links__style",
+                            "label": "Style",
+                            "name": "style",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Numbered menu highlights the link to the current page and can be collapsed on phones.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "arrows": "Arrow links",
+                                "menu": "Numbered menu (series / collection)"
+                            },
+                            "default_value": "arrows",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__links"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__links__links",
+                            "label": "Links",
+                            "name": "links",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "",
+                            "min": 0,
+                            "max": 0,
+                            "layout": "table",
+                            "button_label": "Add link",
+                            "pagination": 0,
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_content_sidebar__sidebar__links__links__link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_content_sidebar__sidebar__links__links"
+                                }
+                            ],
+                            "parent_layout": "layout_content_sidebar__sidebar__links"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__links__footer_link",
+                            "label": "Footer Link (optional)",
+                            "name": "footer_link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Shown under the list, e.g. All collections.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_content_sidebar__sidebar__links"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_content_sidebar__sidebar__text_card": {
+                    "key": "layout_content_sidebar__sidebar__text_card",
+                    "name": "text_card",
+                    "label": "Text and button",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_content_sidebar__sidebar__text_card__title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__text_card"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__text_card__card_scheme",
+                            "label": "Card Colour",
+                            "name": "card_scheme",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Light is a white card with a shadow.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "light": "Light (page background)",
+                                "tint": "Tint (light grey)",
+                                "dark": "Dark (primary)",
+                                "brand": "Brand (secondary)"
+                            },
+                            "default_value": "dark",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__text_card"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__text_card__text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "rows": 3,
+                            "new_lines": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__text_card"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__text_card__button",
+                            "label": "Button",
+                            "name": "button",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_content_sidebar__sidebar__text_card"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__text_card__button_style",
+                            "label": "Button Style",
+                            "name": "button_style",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Styles are edited in Styles → Blocks → Button.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "fill": "Fill",
+                                "secondary": "Secondary",
+                                "outline": "Outline",
+                                "text-link": "Text link",
+                                "light": "Light",
+                                "small": "Small"
+                            },
+                            "default_value": "fill",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__text_card"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_content_sidebar__sidebar__latest_posts": {
+                    "key": "layout_content_sidebar__sidebar__latest_posts",
+                    "name": "latest_posts",
+                    "label": "Latest posts",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_content_sidebar__sidebar__latest_posts__title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Latest news",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__latest_posts"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__latest_posts__card_scheme",
+                            "label": "Card Colour",
+                            "name": "card_scheme",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Light is a white card with a shadow.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "light": "Light (page background)",
+                                "tint": "Tint (light grey)",
+                                "dark": "Dark (primary)",
+                                "brand": "Brand (secondary)"
+                            },
+                            "default_value": "light",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__latest_posts"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__latest_posts__post_type",
+                            "label": "Post Type",
+                            "name": "post_type",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Post type slug, e.g. post or page.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "post",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__latest_posts"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__latest_posts__number",
+                            "label": "Number of Posts",
+                            "name": "number",
+                            "aria-label": "",
+                            "type": "number",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": 3,
+                            "min": 1,
+                            "max": 10,
+                            "step": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__latest_posts"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__latest_posts__show_date",
+                            "label": "Show Date",
+                            "name": "show_date",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__latest_posts"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_content_sidebar__sidebar__topics": {
+                    "key": "layout_content_sidebar__sidebar__topics",
+                    "name": "topics",
+                    "label": "Topics (terms)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_content_sidebar__sidebar__topics__title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Topics",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__topics"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__topics__card_scheme",
+                            "label": "Card Colour",
+                            "name": "card_scheme",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Light is a white card with a shadow.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "light": "Light (page background)",
+                                "tint": "Tint (light grey)",
+                                "dark": "Dark (primary)",
+                                "brand": "Brand (secondary)"
+                            },
+                            "default_value": "tint",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__topics"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__topics__taxonomy",
+                            "label": "Taxonomy",
+                            "name": "taxonomy",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Taxonomy slug, e.g. category or post_tag.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "category",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__topics"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__topics__source",
+                            "label": "Which Terms",
+                            "name": "source",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "On pages without terms, the most used terms are shown.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "current": "Terms of the current post",
+                                "popular": "Most used terms"
+                            },
+                            "default_value": "popular",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__topics"
+                        },
+                        {
+                            "key": "field_content_sidebar__sidebar__topics__number",
+                            "label": "Max Terms",
+                            "name": "number",
+                            "aria-label": "",
+                            "type": "number",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": 8,
+                            "min": 1,
+                            "max": 30,
+                            "step": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__topics"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_content_sidebar__sidebar__image": {
+                    "key": "layout_content_sidebar__sidebar__image",
+                    "name": "image",
+                    "label": "Image",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_content_sidebar__sidebar__image__image",
+                            "label": "Image",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Cover or illustration, shown 4:3.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "preview_size": "medium",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "parent_layout": "layout_content_sidebar__sidebar__image"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            }
+        },
+        {
+            "key": "field_content_sidebar__tab_display",
+            "label": "Display",
+            "name": "tab_display",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_content_sidebar__sidebar_position",
+            "label": "Sidebar Position",
+            "name": "sidebar_position",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "On phones the sidebar moves above the content when it is on the left, and below it when it is on the right.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "right": "Right",
+                "left": "Left"
+            },
+            "default_value": "right",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_content_sidebar__sticky",
+            "label": "Sticky Sidebar",
+            "name": "sticky",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "message": "Keep the sidebar in view while scrolling (large screens)",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_content_sidebar__boxed_numbers",
+            "label": "Boxed Numbered Lists",
+            "name": "boxed_numbers",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "message": "Show numbered lists in the content as boxed, numbered rows",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/theme-content-sidebar"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Long-form content column beside a stack of sidebar cards (details, links, call to action, latest posts, topics, image).",
+    "show_in_rest": 0,
+    "modified": 1797582484
+}

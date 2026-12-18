@@ -18,7 +18,6 @@ $site_block_opts = site_render_block_options($block, 'site_image_grid');
 if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 
 /**
  * Normalise an image field value (URL, attachment ID or array) to [url, alt].
@@ -42,14 +41,7 @@ $site_image_data = static function ($image, $fallback_alt = '') {
 [$site_heading_image_url, $site_heading_image_alt] = $site_image_data($site_heading_image);
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> block-image-grid <?php echo esc_attr($site_parallax_class) ?>">
-
-<?php 
-if (!empty($site_block_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_block_opts['parallax_image']);
-}
-?>
-
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> block-image-grid">
 
     <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
     <?php if (!empty($site_heading_image_url)): ?>
@@ -82,7 +74,6 @@ if (!empty($site_block_opts['parallax_enabled'])) {
                     <?php endif; ?>
                 <?php endforeach; ?>
 
-         
         </div>
         <?php endif; ?>
     </div>

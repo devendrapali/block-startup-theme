@@ -3,6 +3,22 @@
     "title": "Block: Custom Embed",
     "fields": [
         {
+            "key": "field_custom_embed__tab_content",
+            "label": "Content",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_custom_embed__embed_url",
             "label": "Embed Url",
             "name": "embed_url",
@@ -37,5 +53,5 @@
     "active": true,
     "description": "Fields for the Custom Embed block (auto-generated from the template).",
     "show_in_rest": 0,
-    "modified": 1797465600
+    "modified": 1797577990
 }

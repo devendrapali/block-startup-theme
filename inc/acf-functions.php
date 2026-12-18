@@ -6,8 +6,9 @@ if (!function_exists('site_get_block_options')) {
     function site_get_block_options() {
         //  Fetch ACF values from Option Tab
         $wrap_background = get_field('wrap_background');
-        $wrap_height_parallax = get_field('wrap_height_parallax');
-        $height= $wrap_height_parallax['height'] ?? '';
+        // The Height group keeps its original field name so saved block data still loads.
+        $wrap_height = get_field('wrap_height_parallax');
+        $height      = $wrap_height['height'] ?? '';
        // $height          = get_field('height');
 
         $spacing         = get_field('spacing');
@@ -22,51 +23,21 @@ if (!function_exists('site_get_block_options')) {
         $data['background_color'] = $wrap_background['background_color'] ?? '';
         $data['background_image'] = $wrap_background['background_image'] ?? '';
         $data['background_video'] = $wrap_background['background_video'] ?? '';
+        $data['gradient_type']    = $wrap_background['gradient_type'] ?? 'linear';
+        $data['gradient_angle']   = $wrap_background['gradient_angle'] ?? 180;
+        $data['gradient_start']   = $wrap_background['gradient_start'] ?? '';
+        $data['gradient_end']     = $wrap_background['gradient_end'] ?? '';
 
         // =====================
-        //  Section Height and Parallax
+        //  Section Height
         // =====================
-        $data['section_height']   = $height ?? 100;
-      
-        $data['parallax_enabled'] = !empty($wrap_height_parallax['parallax_background']);
-        //$data['parallax_image']   = $wrap_height_parallax['parallax_image'] ?? '';
+        $data['section_height']   = $height;
 
-        $data['parallax_image'] = $wrap_height_parallax['parallax_image'] ?? '';
-
-        $data['parallax_position'] = $wrap_height_parallax['parallax_position'] ?? 'center';
-
-
-
-if (!empty($wrap_height_parallax['parallax_image'])) {
-    $img = $wrap_height_parallax['parallax_image'];
-
-    
-
-    if (is_array($img)) {
-        //  ACF return = Image Array
-        $data['parallax_image'] = [
-            'url'   => $img['url'] ?? '',
-            'alt'   => $img['alt'] ?? '',
-            'title' => $img['title'] ?? '',
-        ];
-    } elseif (is_numeric($img)) {
-        //  ACF return = Image ID
-        $data['parallax_image'] = [
-            'url'   => wp_get_attachment_url($img),
-            'alt'   => get_post_meta($img, '_wp_attachment_image_alt', true),
-            'title' => get_the_title($img),
-        ];
-    } else {
-        // ACF return = URL
-        $data['parallax_image'] = [
-            'url'   => $img,
-            'alt'   => '',
-            'title' => '',
-        ];
-    }
-} else {
-    $data['parallax_image'] = [];
-}
+        // Only these CSS units are output. Blocks saved before the unit field
+        // existed have no unit, so they keep the old "%" behaviour.
+        $height_units = ['%', 'px', 'rem', 'em', 'vh', 'svh', 'dvh'];
+        $height_unit  = $wrap_height['height_unit'] ?? '%';
+        $data['section_height_unit'] = in_array($height_unit, $height_units, true) ? $height_unit : '%';
 
         
         // =====================
@@ -91,11 +62,19 @@ if (!empty($wrap_height_parallax['parallax_image'])) {
         // =====================
         // Wrapper Class
         // =====================
-        $wrap_class = '';
-        
-        if ($data['wrap_size'] === 'full') $wrap_class = 'wide';
-        elseif ($data['wrap_size'] === 'narrow') $wrap_class = 'narrow';
-        $data['wrap_class'] = trim($wrap_class);
+        // Content Width choice => width class on the block's .wrap element.
+        // The classes are defined in assets/css/main-style.css; "default" adds none.
+        $width_classes = [
+            'extra-narrow'  => 'extra-narrow',
+            'narrow'        => 'narrow',
+            'narrow-medium' => 'narrow-medium',
+            'narrow-large'  => 'narrow-large',
+            'narrow-wide'   => 'narrow-wide',
+            'wide'          => 'wide',
+            'full-width'    => 'full-width',
+            'full'          => 'wide', // Legacy value of the old "Full width" choice; keeps its previous output.
+        ];
+        $data['wrap_class'] = $width_classes[$data['wrap_size']] ?? '';
 
     
 
@@ -103,25 +82,105 @@ if (!empty($wrap_height_parallax['parallax_image'])) {
     }
 }
 
+if (!function_exists('site_sanitize_css_color')) {
+    /**
+     * A colour from an SCF colour picker: #hex, or rgba()/rgb() when opacity is on.
+     * Returns '' for anything else, so it is safe to print inside CSS.
+     */
+    function site_sanitize_css_color($color) {
+        $color = is_string($color) ? trim($color) : '';
+        if ($hex = sanitize_hex_color($color)) {
+            return $hex;
+        }
+        if (preg_match('/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*(0|1|0?\.\d+|1\.0+)\s*)?\)$/', $color, $m)) {
+            if ($m[1] <= 255 && $m[2] <= 255 && $m[3] <= 255) {
+                return isset($m[4]) && $m[4] !== ''
+                    ? "rgba({$m[1]},{$m[2]},{$m[3]},{$m[4]})"
+                    : "rgb({$m[1]},{$m[2]},{$m[3]})";
+            }
+        }
+        return '';
+    }
+}
+
+if (!function_exists('site_block_anchor')) {
+    /**
+     * The block's "HTML anchor" from the editor's Advanced panel, made safe for an id.
+     */
+    function site_block_anchor($block) {
+        $anchor = is_array($block) && isset($block['anchor']) && is_string($block['anchor']) ? $block['anchor'] : '';
+        return preg_replace('/[^A-Za-z0-9_-]/', '', $anchor);
+    }
+}
+
+if (!function_exists('site_css_id_selector')) {
+    /**
+     * CSS selector for an id. Escapes a leading digit (allowed in an anchor, not in CSS).
+     */
+    function site_css_id_selector($id) {
+        if (preg_match('/^[0-9]/', $id)) {
+            return '#\\3' . $id[0] . ' ' . substr($id, 1);
+        }
+        return '#' . $id;
+    }
+}
+
+/**
+ * Editor "Advanced" settings on the theme's SCF blocks: "Additional CSS class(es)"
+ * are added to the block's outer element, and "HTML anchor" becomes its id when
+ * the template did not set one (templates that use site_render_block_options()
+ * already use the anchor as their id). Done here once, so every block template,
+ * including new ones, supports them without extra code.
+ */
+add_filter('render_block', function ($html, $block) {
+    $name = $block['blockName'] ?? '';
+    if ($html === '' || !is_string($name) || strpos($name, 'acf/' . THEME_ACF_PREFIX . '-') !== 0) {
+        return $html;
+    }
+
+    $classes = array_filter(array_map('sanitize_html_class', preg_split('/\s+/', (string) ($block['attrs']['className'] ?? ''))));
+    $anchor  = site_block_anchor($block['attrs'] ?? []);
+    if (!$classes && $anchor === '') {
+        return $html;
+    }
+
+    $tags = new WP_HTML_Tag_Processor($html);
+    if (!$tags->next_tag()) {
+        return $html;
+    }
+    foreach ($classes as $class) {
+        $tags->add_class($class);
+    }
+    if ($anchor !== '' && $tags->get_attribute('id') === null) {
+        $tags->set_attribute('id', $anchor);
+    }
+    return $tags->get_updated_html();
+}, 10, 2);
+
 if (!function_exists('site_render_block_options')) {
     function site_render_block_options($block, $prefix = 'site_block') {
         $opts = site_get_block_options() ?: [];
 
-        // Spacing / height values are numbers only (px / %), never raw CSS.
+        // Spacing / height values are numbers only, never raw CSS. Units are added
+        // below: px for spacing, the whitelisted section_height_unit for height.
         foreach ($opts as $key => $value) {
             if (preg_match('/^(desktop|mobile)_(margin|padding)_/', $key) || $key === 'section_height') {
                 $opts[$key] = is_numeric($value) ? $value + 0 : '';
             }
         }
-        $block_id = $prefix . '_' . uniqid();
+        // The block's "HTML anchor" (Advanced panel) becomes its id, so #links work.
+        // Without one, a unique id is generated for the block's own styles.
+        $anchor   = site_block_anchor($block);
+        $block_id = $anchor !== '' ? $anchor : $prefix . '_' . uniqid();
+        $selector = site_css_id_selector($block_id);
 
         // ===========================
         // Build Desktop Styles
         // ===========================
         $desktop_styles = [];
 
-        if (!empty($opts['section_height'])) 
-            $desktop_styles[] = "min-height:{$opts['section_height']}%;";
+        if (!empty($opts['section_height']) && $opts['section_height'] > 0)
+            $desktop_styles[] = "min-height:{$opts['section_height']}{$opts['section_height_unit']};";
 
         if (!empty($opts['desktop_margin_top'])) 
             $desktop_styles[] = "margin-top:{$opts['desktop_margin_top']}px;";
@@ -139,6 +198,17 @@ if (!function_exists('site_render_block_options')) {
         $bg_color = sanitize_hex_color($opts['background_color'] ?? '');
         if ($opts['background'] === 'color' && $bg_color) {
             $desktop_styles[] = "background-color:{$bg_color};";
+        } elseif ($opts['background'] === 'gradient') {
+            $start = site_sanitize_css_color($opts['gradient_start'] ?? '');
+            $end   = site_sanitize_css_color($opts['gradient_end'] ?? '');
+            if ($start && $end) {
+                if (($opts['gradient_type'] ?? '') === 'radial') {
+                    $desktop_styles[] = "background-image:radial-gradient(circle, {$start}, {$end});";
+                } else {
+                    $angle = is_numeric($opts['gradient_angle'] ?? '') ? max(0, min(360, (float) $opts['gradient_angle'])) : 180;
+                    $desktop_styles[] = "background-image:linear-gradient({$angle}deg, {$start}, {$end});";
+                }
+            }
         } elseif ($opts['background'] === 'image' && !empty($opts['background_image'])) {
             if (is_array($opts['background_image'])) {
                 $bg_url = $opts['background_image']['url'] ?? '';
@@ -157,32 +227,17 @@ if (!function_exists('site_render_block_options')) {
         // ===========================
         $style_output = '';
 
-        $style_output .= '#'.esc_attr($block_id).' { ' . implode(' ', $desktop_styles) . ' } ';
+        $style_output .= $selector . ' { ' . implode(' ', $desktop_styles) . ' } ';
         
         if (!empty($opts['mobile_enabled'])) {
             $style_output .= '@media (max-width: 768px) {';
-            $style_output .= '#'.esc_attr($block_id).' {';
+            $style_output .= $selector . ' {';
             $style_output .= !empty($opts['mobile_margin_top']) ? "margin-top:{$opts['mobile_margin_top']}px;" : '';
             $style_output .= !empty($opts['mobile_margin_bottom']) ? "margin-bottom:{$opts['mobile_margin_bottom']}px;" : '';
             $style_output .= !empty($opts['mobile_padding_top']) ? "padding-top:{$opts['mobile_padding_top']}px;" : '';
             $style_output .= !empty($opts['mobile_padding_bottom']) ? "padding-bottom:{$opts['mobile_padding_bottom']}px;" : '';
             $style_output .= '}';
             $style_output .= '}';
-        }
-
-    
-        // Parallax Handling
-
-        $parallax_enabled = !empty($opts['parallax_enabled']);
-        $parallax_image   = '';
-        $parallax_class   = '';
-        $parallax_position = $opts['parallax_position'] ?? 'center';
-
-
-        if ($parallax_enabled && !empty($opts['parallax_image'])) {
-            $parallax_image = $opts['parallax_image'];
-            $parallax_class = 'bg-parallax';
-         
         }
         
         // Return all for use in block template
@@ -191,9 +246,6 @@ if (!function_exists('site_render_block_options')) {
             'class' => $opts['wrap_class'] ?? '',
             'style' => $style_output, // raw CSS only
             'opts' => $opts,
-            'parallax_image'   => $parallax_image,
-            'parallax_enabled' => $parallax_enabled,
-            'parallax_position' => $parallax_position,
         
         ];
         
@@ -238,31 +290,13 @@ add_action( 'wp_head', function() {
     }
 }
 
-function site_add_block_parallax($parallax_image, $parallax_position = 'center') {
-    if (empty($parallax_image['url'])) {
-        return; // no image, nothing to show
+if (!function_exists('site_add_block_parallax')) {
+    /**
+     * Deprecated: the parallax block option was removed. Kept as a no-op so old
+     * template code (e.g. in a child theme) does not cause a fatal error.
+     */
+    function site_add_block_parallax($parallax_image = null, $parallax_position = 'center') {
     }
-        // Determine parallax position class
-        $position_class = 'site-parallax-center'; // default
-        if ($parallax_position === 'left') {
-            $position_class = 'site-parallax-left';
-        } elseif ($parallax_position === 'right') {
-            $position_class = 'site-parallax-right';
-        }
-
-    $site_img_url   = $parallax_image['url'];
-    $site_img_alt   = $parallax_image['alt'] ?? '';
-    $site_img_title = $parallax_image['title'] ?? '';
-    $parallax_block_id = 'site_parallax_uid' . '_' . uniqid();
-    // Fallback: if alt is empty, use title
-    $site_final_alt = !empty($site_img_alt) ? $site_img_alt : $site_img_title;
-    ?>
-    <div class="site-parallax-wrapper <?php echo esc_attr($position_class) ?> <?php echo esc_attr($parallax_block_id) ?>" id="<?php echo esc_attr($parallax_block_id) ?>">
-        <figure>
-            <img src="<?php echo esc_url($site_img_url); ?>" alt="<?php echo esc_attr($site_final_alt); ?>">
-        </figure>
-    </div>
-    <?php
 }
 
 

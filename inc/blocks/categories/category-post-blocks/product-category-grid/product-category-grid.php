@@ -18,7 +18,6 @@ if (!function_exists('wc_get_product') || !function_exists('site_wc_render_categ
     return;
 }
 
-// Get block options (includes id, class, style, opts, parallax info)
 $site_block_opts = site_render_block_options($block, 'site_product_category_grid');
 
 // Apply custom styles if available
@@ -28,8 +27,6 @@ if (!empty($site_block_opts['style'])) {
 
 // Local variables
 $site_heading        = get_field('heading') ?: '';
-$site_parallax_image = $site_block_opts['parallax_image'] ?? '';
-$site_parallax_on    = !empty($site_block_opts['parallax_enabled']);
 $site_archive_mode   = get_field('archive_children');
 $site_archive_mode   = (null === $site_archive_mode) ? true : (bool) $site_archive_mode;
 
@@ -112,17 +109,11 @@ if (!$site_rows && empty($is_preview) && empty($site_heading)) {
 
 // Section classes
 $site_section_classes = 'custom-block block-product-grid block-wc-category-grid';
-if ($site_parallax_on) {
-    $site_section_classes .= ' bg-parallax';
-}
+
 ?>
 
 <section id="<?php echo esc_attr($site_block_opts['id'] ?? ''); ?>"
          class="<?php echo esc_attr($site_section_classes); ?>">
-
-    <?php if ($site_parallax_on && !empty($site_parallax_image)): ?>
-        <?php site_add_block_parallax($site_parallax_image); ?>
-    <?php endif; ?>
 
     <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-column">
 

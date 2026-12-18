@@ -35,18 +35,10 @@ if (! empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
 
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
 ?>
 <section id="<?php echo esc_attr($site_block_opts['id']) ?>"
-    class="custom-block block-cta-two-column d-flex flex-wrap flex-direction-row  
-            bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
-            <?php 
-if (!empty($site_block_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_block_opts['parallax_image']);
-}
-?>
-    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?> d-flex flex-wrap flex-direction-row two-col">
+    class="custom-block block-cta-two-column d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?>">
+                <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?> d-flex flex-wrap flex-direction-row two-col">
 
         <div class="text-image-wrapper">
             <?php if ($site_image): ?>
@@ -55,7 +47,6 @@ if (!empty($site_block_opts['parallax_enabled'])) {
                 </figure>
             <?php endif; ?>
 
-          
             <?php if ($site_heading): ?>
                 <h3><?php echo esc_html($site_heading) ?></h3>
             <?php endif; ?>
@@ -72,12 +63,7 @@ if (!empty($site_block_opts['parallax_enabled'])) {
 
             <?php if ($site_read_more_title): ?>
                 <div class="cta-buttons">
-                    <a class="btn primary" href="<?php echo esc_url($site_read_more_url) ?>" target="<?php echo esc_attr($site_read_more_target) ?>"<?php echo $site_read_more_target === '_blank' ? ' rel="noopener noreferrer"' : ''; ?>>
-                        <span><?php echo esc_html($site_read_more_title) ?></span>
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M11.8595 6.28963L6.29113 11.8594C6.13051 12.0469 5.8628 12.0469 5.70218 11.8594C5.62186 11.7791 5.56832 11.672 5.56832 11.5649C5.56832 11.4577 5.62186 11.3506 5.70218 11.2703L10.5209 6.42352H0.428332C0.187395 6.42352 0 6.23608 0 5.99508C0 5.75408 0.187395 5.56663 0.428332 5.56663H10.5209L5.70218 0.719846C5.51478 0.559179 5.51478 0.291401 5.70218 0.130734C5.88957 -0.0299325 6.13051 -0.0567103 6.29113 0.130734L11.8595 5.70052C12.0468 5.86119 12.0468 6.12896 11.8595 6.28963Z" fill="white" />
-                        </svg>
-                    </a>
+                    <?php echo site_button(['link' => ['url' => $site_read_more_url, 'target' => $site_read_more_target], 'label' => $site_read_more_title]); ?>
                 </div>
             <?php endif; ?>
         </div>

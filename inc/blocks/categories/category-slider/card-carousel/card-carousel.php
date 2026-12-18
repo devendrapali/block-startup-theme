@@ -10,8 +10,6 @@
  * @package block-startup-theme
  */
 
-
-
 $site_heading      = get_field('heading');
 $site_sub_heading  = get_field('sub_heading');
 $site_slider_items = get_field('slider_content');
@@ -21,7 +19,6 @@ $site_block_opts = site_render_block_options($block, 'site_card_carousel');
 if ( ! empty( $site_block_opts['style'] ) ) {
     site_add_block_style( $site_block_opts['style'] );
 }
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 
 // {logo} placeholder in the heading: custom logo if set, otherwise the site name.
 $site_logo_id   = get_theme_mod('custom_logo');
@@ -30,13 +27,8 @@ $site_logo_html = $site_logo_id
     : esc_html(get_bloginfo('name'));
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-card-carousel bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?>">
-    <?php
-    if (!empty($site_block_opts['parallax_enabled'])) {
-        site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-    }
-    ?>
-    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-card-carousel bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?>">
+        <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
 
         <!--  Text Section -->
         <div class="text-wrapper narrow d-flex flex-direction-column m-mb-50">
@@ -74,7 +66,6 @@ $site_logo_html = $site_logo_id
                     $image_label = $primary_heading ?: ($secondary_heading ?: wp_strip_all_tags($site_heading));
                     ?>
 
-                   
                     <?php if ($primary_heading || $primary_sub_heading || $primary_description): ?>
                         <div class="carousel-card card-item card-medium primary-bg d-flex flex-direction-column space-inbetween">
                             <div class="carousel-stats d-flex flex-direction-column">
@@ -109,7 +100,6 @@ $site_logo_html = $site_logo_id
                         </div>
                     <?php endif; ?>
 
-                   
                     <?php if ($image): ?>
                         <div class="carousel-card card-item image-card card-medium d-flex flex-direction-column space-inbetween" role="img" aria-label="<?php echo esc_attr($image_label); ?>" style="background-image: url('<?php echo esc_url($image); ?>');">
                             <figure></figure>

@@ -8,16 +8,13 @@
  *
  * @package block-startup-theme
  */
-// Get block options (id, class, style, parallax, opts)
+// Get block options (id, class, style, opts)
 $site_block_opts = site_render_block_options($block, 'site_block_quote');
 
 // Apply custom block styles once
 if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
-
-// Parallax class
-$parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 
 // Get all ACF fields at once (cleaner)
 $heading      = get_field('heading');
@@ -31,12 +28,7 @@ if (empty($heading) && empty($name) && empty($designation)) {
 ?>
 
 <section id="<?php echo esc_attr($site_block_opts['id']); ?>"
-         class="custom-block block-block-quote d-flex flex-wrap flex-direction-row bg-none d-mt-0 
-                bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? ''); ?> <?php echo esc_attr($parallax_class); ?>">
-
-    <?php if (!empty($site_block_opts['parallax_enabled'])): ?>
-        <?php site_add_block_parallax($site_block_opts['parallax_image']); ?>
-    <?php endif; ?>
+         class="custom-block block-block-quote d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? ''); ?>">
 
     <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
         <div class="card-block card-block-quote primary-bg">

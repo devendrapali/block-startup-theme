@@ -1,9 +1,8 @@
 <?php
 /**
  * Block Name: Call Out Text
- * Description: Heading and text with horizontal and vertical images that animate on scroll.
- * Block Keywords: callout, text, image, animation
- * Script Dependencies: gsap, scrolltrigger
+ * Description: Heading and text with horizontal and vertical images.
+ * Block Keywords: callout, text, image
  *
  * Field names used in this template must match the SCF field group in acf-json/.
  *
@@ -53,14 +52,8 @@ if (empty($site_horizontal_url) && empty($site_vertical_url) && empty($heading) 
 ?>
 
 <section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>"
-  class="custom-block block-call-out-text d-flex flex-wrap flex-direction-row bg-none d-mt-0">
-  <?php
-
-  if (!empty($site_block_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-  }
-  ?>
-  <div
+  class="custom-block block-call-out-text d-flex flex-wrap flex-direction-row">
+    <div
     class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
     <div class="horizontal-image-wrapper">
       <figure class="radius-30 overflow-hidden">

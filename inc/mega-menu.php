@@ -136,7 +136,7 @@ class Block_Startup_Menu_Walker extends Walker_Nav_Menu
                 }
 
                 if ($has_right_content) {
-                    $output .= "$indent\t<a href=\"" . esc_url($cta['button_url']) . "\" class=\"btn btn-primary cta-button\">" . esc_html($cta['button_text']) . "</a>\n";
+                    $output .= "$indent\t" . site_button(['link' => $cta['button_url'], 'label' => $cta['button_text'], 'class' => 'cta-button']) . "\n";
                 }
 
                 $output .= "$indent</div>\n";

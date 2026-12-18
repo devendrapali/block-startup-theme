@@ -13,7 +13,7 @@
 $site_heading = get_field('heading') ?? '';
 $site_cards   = get_field('icon_text_card_carousel_content') ?? [];
 
-// Block options (spacing, background, parallax, ID, etc.)
+// Block options (spacing, background, ID, etc.)
 $site_block_opts = site_render_block_options($block, 'site_icon_text_card_carousel');
 
 // Add inline styles if any
@@ -21,19 +21,11 @@ if (! empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
 
-// Parallax class
-$site_parallax_class = ! empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
 <section id="<?php echo esc_attr($site_block_opts['id'] ?? $block['id']) ?>"
-         class="custom-block block-icon-text-card-carousel d-flex flex-wrap bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?> <?php echo esc_attr($site_parallax_class) ?>">
+         class="custom-block block-icon-text-card-carousel d-flex flex-wrap bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? 'none') ?>">
 
-    <?php
-    // Render parallax background if enabled
-    if (! empty($site_block_opts['parallax_enabled']) && ! empty($site_block_opts['parallax_image'])) {
-        site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-    }
-    ?>
 
     <div class="content-wrap wrap d-flex flex-direction-column <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
 

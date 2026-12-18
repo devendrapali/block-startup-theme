@@ -1,0 +1,84 @@
+/* BLOCK: Stats Band. Full-width band (scheme, dark by default): intro copy + 2-column stat cards. */
+.block-stats-band {
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--scheme-bg);
+}
+.block-stats-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -9rem;
+  top: -10rem;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--scheme-accent) 24%, transparent), transparent 68%);
+  pointer-events: none;
+}
+.block-stats-band .stats-band__inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--wp--preset--spacing--60);
+  align-items: center;
+}
+.block-stats-band .stats-band__inner--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.block-stats-band .section-heading {
+  max-width: 16ch;
+}
+.block-stats-band .section-lead {
+  max-width: 44ch;
+  margin-top: var(--wp--preset--spacing--30);
+}
+.block-stats-band .stats-band__grid {
+  --grid-gap: 1.25rem;
+}
+.block-stats-band .stats-band__inner--solo .stats-band__grid {
+  --cols: 4;
+}
+.block-stats-band .stats-band__card {
+  padding: 1.875rem 1.75rem;
+  border-radius: var(--radius-20);
+  background: var(--scheme-soft);
+}
+.block-stats-band .stats-band__num {
+  display: block;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--xxx-large);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--scheme-accent);
+}
+.block-stats-band .stats-band__label {
+  display: block;
+  margin-top: 0.625rem;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  color: var(--scheme-heading);
+}
+.block-stats-band .stats-band__sub {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--wp--preset--font-size--x-small);
+  line-height: 1.55;
+  color: var(--scheme-text);
+}
+
+@media (max-width: 1000px) {
+  .block-stats-band .stats-band__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--40);
+  }
+  .block-stats-band .stats-band__inner--solo .stats-band__grid {
+    --cols: 2;
+  }
+}
+@media (max-width: 640px) {
+  .block-stats-band .stats-band__grid,
+  .block-stats-band .stats-band__inner--solo .stats-band__grid {
+    --cols: 1;
+  }
+}

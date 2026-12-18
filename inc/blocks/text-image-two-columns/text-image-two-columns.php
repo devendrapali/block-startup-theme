@@ -15,8 +15,6 @@ if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
 
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
 // === ACF Fields ===
 $site_media       = get_field('media');
 $site_title       = get_field('title');
@@ -41,17 +39,7 @@ if (empty($site_media_url) && empty($site_title) && empty($site_description)) {
 }
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-text-image-two-columns d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?> d-mt-0 d-pt-150">
-
-<?php 
-if (!empty($site_block_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-}
-
-?>
-
-
-
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" class="custom-block block-text-image-two-columns d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?>">
 
   <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
 

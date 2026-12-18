@@ -3,6 +3,22 @@
     "title": "Block: Advance Buttons",
     "fields": [
         {
+            "key": "field_advance_buttons__tab_content",
+            "label": "Content",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_advance_buttons__advance_button",
             "label": "Advance Button",
             "name": "advance_button",
@@ -44,7 +60,7 @@
                     "label": "Button Type",
                     "name": "button_type",
                     "type": "select",
-                    "instructions": "",
+                    "instructions": "Button styles are set in Appearance > Editor > Styles > Blocks > Button.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -53,8 +69,12 @@
                         "id": ""
                     },
                     "choices": {
-                        "primary": "Primary",
-                        "secondary": "Secondary"
+                        "primary": "Fill",
+                        "secondary": "Secondary",
+                        "outline": "Outline",
+                        "text-link": "Text link",
+                        "light": "Light",
+                        "small": "Small"
                     },
                     "default_value": "primary",
                     "return_format": "value",
@@ -86,5 +106,5 @@
     "active": true,
     "description": "Fields for the Advance Buttons block (auto-generated from the template).",
     "show_in_rest": 0,
-    "modified": 1797465600
+    "modified": 1797581030
 }

@@ -140,7 +140,7 @@ The block's settings come from the header comment of its PHP file:
  * Block Keywords: hero, banner
  * Block Icon: star-filled                (optional Dashicon slug or SVG; default theme icon)
  * Block Mode: preview                     (optional: preview | edit | auto; default preview)
- * Script Dependencies: slick, jquery      (optional: jquery, slick, gsap, scrolltrigger, flip, lenis or any script handle)
+ * Script Dependencies: slick, jquery      (optional: jquery, slick, lenis or any script handle)
  * Style Dependencies: slick               (optional)
  * Block Requires: woocommerce             (optional: only register when the plugin is active; woocommerce, gravityforms, or a function/class name)
  */
@@ -148,7 +148,7 @@ The block's settings come from the header comment of its PHP file:
 
 Note: the block's *name* (`acf/theme-<folder>`) comes from the folder and is saved in page content, so don't rename a block folder once the block is in use. The *title* shown in the editor comes from `Block Name:`.
 
-**Fields:** create a field group in **SCF > Field Groups** with the location rule *Block is equal to <your block>*. It is saved to `acf-json/` automatically, so it travels with the theme. Read fields in the template with `get_field('field_name')`. Every block also gets the shared **Block Options** group (width, background, height/parallax, spacing); call `site_render_block_options($block, 'prefix')` in the template to use them (see existing blocks).
+**Fields:** create a field group in **SCF > Field Groups** with the location rule *Block is equal to <your block>*. It is saved to `acf-json/` automatically, so it travels with the theme. Read fields in the template with `get_field('field_name')`. Every block also gets the shared **Block Options** group (width, background, height, spacing), shown as the last tab in the block's sidebar. Start your own field group with a tab (e.g. "Content") so its fields sit in the same tab bar. Call `site_render_block_options($block, 'prefix')` in the template to use them (see existing blocks).
 
 #### WordPress Integration
 

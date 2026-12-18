@@ -25,10 +25,6 @@
     font-size: calc(var(--d-fs-12) + 3px);
 }
 
-.block-teams-card.curve-bg-white:after {
-    background-color: var(--c-light-grey);
-}
-
 .team-card-img.light-green-plus-icon::after {
     display: none;
 }

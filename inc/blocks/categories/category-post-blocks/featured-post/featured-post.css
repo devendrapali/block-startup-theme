@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Featured Post: one large horizontal card (image + copy).
+   Card shell and clickable title come from .ui-card in components.css.
+   ========================================================================== */
+
+.block-featured-post .featured-post__card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  border-radius: var(--radius-24);
+}
+
+.block-featured-post .featured-post__card--image-right {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.block-featured-post .featured-post__card--image-right .featured-post__media {
+  order: 2;
+}
+
+.block-featured-post .featured-post__media {
+  position: relative;
+  min-height: 25rem;
+  margin: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--wp--preset--color--primary) 8%, var(--wp--preset--color--base));
+}
+
+.block-featured-post .featured-post__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.block-featured-post .featured-post__card:hover .featured-post__media img {
+  transform: scale(1.03);
+}
+
+.block-featured-post .featured-post__badge {
+  position: absolute;
+  left: var(--wp--preset--spacing--30);
+  top: var(--wp--preset--spacing--30);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--base);
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.block-featured-post .featured-post__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--wp--preset--spacing--20);
+  padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--60);
+}
+
+.block-featured-post .featured-post__title {
+  font-size: var(--wp--preset--font-size--xx-large);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.block-featured-post .featured-post__excerpt {
+  margin: 0;
+  color: var(--wp--preset--color--grey);
+  line-height: 1.7;
+}
+
+.block-featured-post .featured-post__more {
+  margin-top: var(--wp--preset--spacing--20);
+}
+
+.block-featured-post .featured-post__more .wp-block-button {
+  margin: 0;
+}
+
+.block-featured-post__notice {
+  margin: 0;
+  padding: var(--wp--preset--spacing--30);
+  border: 1px dashed var(--wp--preset--color--grey);
+  border-radius: var(--radius-md);
+  color: var(--wp--preset--color--grey);
+  font-size: var(--wp--preset--font-size--small);
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .block-featured-post .featured-post__card,
+  .block-featured-post .featured-post__card--image-right {
+    grid-template-columns: 1fr;
+  }
+
+  .block-featured-post .featured-post__card--image-right .featured-post__media {
+    order: 0;
+  }
+
+  .block-featured-post .featured-post__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .block-featured-post .featured-post__body {
+    padding: var(--wp--preset--spacing--40);
+  }
+
+  .block-featured-post .featured-post__title {
+    font-size: var(--wp--preset--font-size--x-large);
+    line-height: 1.25;
+  }
+}

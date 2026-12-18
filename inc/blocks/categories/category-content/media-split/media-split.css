@@ -1,0 +1,157 @@
+/* BLOCK: Media Split. Two-image collage + badge beside copy.
+   .media-split--reverse puts the images on the right. */
+.block-media-split {
+  background-color: var(--scheme-bg);
+}
+.block-media-split .media-split__inner {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: var(--wp--preset--spacing--60);
+  align-items: center;
+}
+.block-media-split.media-split--reverse .media-split__inner {
+  grid-template-columns: 1.08fr 0.92fr;
+}
+.block-media-split.media-split--reverse .media-split__media {
+  order: 2;
+}
+.block-media-split.media-split--no-media .media-split__inner {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 48rem;
+}
+
+/* Collage */
+.block-media-split .media-split__media {
+  --ms-a-height: 18.75rem;
+  --ms-b-height: 18.125rem;
+  position: relative;
+  height: 29.375rem;
+}
+.block-media-split .media-split__img {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-24);
+  background: var(--scheme-soft);
+  box-shadow: var(--shadow-card);
+}
+.block-media-split .media-split__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.block-media-split .media-split__img--a {
+  left: 0;
+  top: 0;
+  width: 66%;
+  height: var(--ms-a-height);
+}
+.block-media-split .media-split__img--b {
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  height: var(--ms-b-height);
+  border: 8px solid var(--scheme-bg);
+}
+.block-media-split.media-split--reverse .media-split__img--a {
+  left: auto;
+  right: 0;
+}
+.block-media-split.media-split--reverse .media-split__img--b {
+  right: auto;
+  left: 0;
+}
+
+/* Badge on image A's bottom-left corner (bottom-right of image B's top when reversed). */
+.block-media-split .media-split__badge {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: var(--ms-a-height);
+  transform: translateY(-100%);
+  padding: 1.125rem 1.5rem;
+  border-radius: var(--radius-16);
+  background: var(--wp--preset--color--tertiary);
+  color: var(--wp--preset--color--primary);
+  box-shadow: var(--shadow-raised);
+}
+.block-media-split.media-split--reverse .media-split__badge {
+  left: auto;
+  right: 0;
+  top: auto;
+  bottom: var(--ms-b-height);
+  transform: none;
+}
+.block-media-split .media-split__badge-num {
+  display: block;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--xx-large);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.block-media-split .media-split__badge-label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Copy */
+.block-media-split .section-heading {
+  max-width: 18ch;
+}
+.block-media-split .section-lead {
+  margin-top: var(--wp--preset--spacing--30);
+  font-size: var(--wp--preset--font-size--large);
+}
+.block-media-split .media-split__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp--preset--spacing--30);
+  margin-top: var(--wp--preset--spacing--40);
+}
+.block-media-split .media-split__actions .wp-block-button {
+  margin: 0;
+}
+.block-media-split .media-split__note {
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.5;
+  color: var(--scheme-text);
+}
+.block-media-split .media-split__note > * {
+  margin: 0;
+}
+.block-media-split .media-split__note strong {
+  font-size: var(--wp--preset--font-size--medium);
+  color: var(--scheme-heading);
+}
+.block-media-split .media-split__note a {
+  color: inherit;
+}
+
+@media (max-width: 1000px) {
+  .block-media-split .media-split__inner,
+  .block-media-split.media-split--reverse .media-split__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--50);
+  }
+  .block-media-split.media-split--reverse .media-split__media {
+    order: 0;
+  }
+  .block-media-split .media-split__media {
+    width: 100%;
+    max-width: 38.75rem;
+  }
+}
+@media (max-width: 600px) {
+  .block-media-split .media-split__media {
+    --ms-a-height: 13.75rem;
+    --ms-b-height: 13.125rem;
+    height: 22.5rem;
+  }
+}

@@ -15,7 +15,6 @@ $site_block_opts = site_render_block_options($block, 'site_accordion_image');
 if ( ! empty( $site_block_opts['style'] ) ) {
     site_add_block_style( $site_block_opts['style'] );
 }
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 
 // === ACF Fields ===
 $site_heading   = get_field('heading', $block['id']);           // Important: pass $block['id']
@@ -35,17 +34,12 @@ if (is_array($site_accordion)) {
 $site_uid = sanitize_html_class($site_block_opts['id'] ?? ('accordion-image-' . ($block['id'] ?? uniqid())));
 
 // === Section Classes ===
-$site_section_classes = 'custom-block block-accordion-image m-block-0 mobile-block-0 d-flex primary-bg bottom-curve curve-up curve-bg-light';
+$site_section_classes = 'custom-block block-accordion-image d-flex';
 ?>
 
 <?php if (!empty($site_heading) || !empty($site_rows)): ?>
-<section id="<?php echo esc_attr($site_block_opts['id'] ?? ''); ?>" class="<?php echo esc_attr($site_section_classes); ?> bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?>">
-<?php 
-if (!empty($site_block_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_block_opts['parallax_image']);
-}
-?>   
-<div class="content-wrap wrap d-flex flex-direction-column">
+<section id="<?php echo esc_attr($site_block_opts['id'] ?? ''); ?>" class="<?php echo esc_attr($site_section_classes); ?> bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?>">
+<div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-column">
 
         <?php if (!empty($site_heading)): ?>
             <div class="text-wrapper d-flex align-center d-mb-50">

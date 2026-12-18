@@ -1,0 +1,5 @@
+/* Advance Buttons: spacing follows Styles → Layout → Block spacing. */
+.btn-group {
+  gap: var(--wp--style--block-gap, 1rem);
+  align-items: center;
+}

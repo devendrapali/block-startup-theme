@@ -1,1 +1,112 @@
 /* Admin related Stylings here  */
+
+/* ==========================================================================
+   SCF block forms (Content tab, Block Options tab)
+   --------------------------------------------------------------------------
+   Field widths set in SCF (25% / 33% / 50%) suit the wide "expanded" block
+   editor, but crush the fields in the narrow block sidebar. The block form is
+   a size container, so its layout follows the form's own width, not the
+   screen's: narrow forms stack fields, the expanded editor keeps columns.
+   ========================================================================== */
+
+.acf-block-fields {
+  container-type: inline-size;
+  container-name: theme-block-form;
+}
+
+/* Unit suffix (e.g. "px") is as tall as its input at every width. */
+.acf-block-fields .acf-input:has(> .acf-input-append) {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+}
+
+.acf-block-fields .acf-input:has(> .acf-input-append) > .acf-input-append {
+  float: none;
+  display: flex;
+  align-items: center;
+}
+
+.acf-block-fields .acf-input:has(> .acf-input-append) > .acf-input-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.acf-block-fields .acf-input:has(> .acf-input-append) > .acf-input-wrap input {
+  height: 100%;
+}
+
+/* Medium width: fields narrower than half go to half width (2 per row). */
+@container theme-block-form (max-width: 640px) {
+  .acf-field[data-width="20"],
+  .acf-field[data-width="25"],
+  .acf-field[data-width="33"],
+  .acf-field[data-width="34"],
+  .acf-field[data-width="40"] {
+    width: 50% !important;
+  }
+
+  /* Start every second half-width field on a new row so rows line up. */
+  .acf-fields > .acf-field[data-width]:nth-child(odd of .acf-field[data-width]) {
+    clear: left;
+  }
+}
+
+/* Sidebar width: one field per row, full width. */
+@container theme-block-form (max-width: 420px) {
+  .acf-field[data-width] {
+    float: none !important;
+    width: 100% !important;
+    clear: both;
+  }
+
+  /* Column dividers become row dividers. */
+  .acf-fields > .acf-field[data-width] + .acf-field[data-width] {
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid #eeeeee;
+  }
+
+  /* Less padding, so nested groups (e.g. Spacing > Desktop) keep usable width. */
+  .acf-fields > .acf-field {
+    padding: 12px;
+  }
+
+  .acf-field-group .acf-fields > .acf-field {
+    padding: 10px 8px;
+  }
+
+  /* Labels and help text wrap on words, not mid-word. */
+  .acf-field .acf-label label,
+  .acf-field .acf-label .description,
+  .acf-field > .acf-input > p.description {
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
+  }
+
+  /* Inputs fill the row (number fields keep their unit suffix beside them). */
+  .acf-field input[type="text"],
+  .acf-field input[type="number"],
+  .acf-field input[type="url"],
+  .acf-field input[type="email"],
+  .acf-field textarea,
+  .acf-field select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Tab buttons wrap instead of overflowing the sidebar. */
+  .acf-tab-wrap .acf-tab-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .acf-tab-wrap .acf-tab-group li {
+    margin: 0;
+  }
+}

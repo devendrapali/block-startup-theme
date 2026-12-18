@@ -16,8 +16,6 @@ if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
 
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
 // Shared card markup + AJAX handler (normally loaded from functions.php).
 if (!function_exists('site_render_post_archive_card')) {
     require_once get_template_directory() . '/inc/ajax-load-more.php';
@@ -78,12 +76,7 @@ $site_query = new WP_Query($site_args);
 $site_filter_id = $site_block_opts['id'] . '-posts';
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-post-archive d-no-margin bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>" data-per-page="<?php echo esc_attr($site_per_page); ?>" data-category="<?php echo esc_attr($initial_category_slug); ?>">
-<?php
-    if (!empty($site_block_opts['parallax_enabled'])) {
-        site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-    }
-?>
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-post-archive bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?>" data-per-page="<?php echo esc_attr($site_per_page); ?>" data-category="<?php echo esc_attr($initial_category_slug); ?>">
 <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?>">
 
     <div class="post-filter">
@@ -124,8 +117,8 @@ $site_filter_id = $site_block_opts['id'] . '-posts';
             </span>
         </div>
         <div class="btn-group d-flex flex-wrap">
-            <a class="btn js-load-more" href="#" role="button"<?php echo $site_query->max_num_pages > 1 ? '' : ' style="display:none;"'; ?>><?php esc_html_e('Load more', 'block-startup-theme'); ?></a>
-            <a class="btn btn-secondary" href="#top"><?php esc_html_e('Back to top', 'block-startup-theme'); ?></a>
+            <?php echo site_button(['link' => '#', 'label' => __('Load more', 'block-startup-theme'), 'class' => 'js-load-more', 'attrs' => ['role' => 'button', 'style' => $site_query->max_num_pages > 1 ? false : 'display:none;']]); ?>
+            <?php echo site_button(['link' => '#top', 'label' => __('Back to top', 'block-startup-theme'), 'variation' => 'outline']); ?>
         </div>
     </div>
 </div>

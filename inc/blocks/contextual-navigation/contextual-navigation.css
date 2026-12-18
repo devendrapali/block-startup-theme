@@ -6,10 +6,6 @@ section.block-contextual-navigation {
     position: relative;
 }
 
-.block-contextual-navigation .site-parallax-right {
-    top: -10%;
-}
-
 .navigation-inner {
     margin: 0 auto;
     /* display: flex; */
@@ -177,7 +173,7 @@ section.block-contextual-navigation {
     margin-bottom: 1.5rem;
 }
 
-.navigation-content a:not(.btn) {
+.navigation-content a:not(.wp-element-button) {
     color: var(--c-light-green);
 }
 

@@ -16,9 +16,6 @@ if (!empty($site_block_opts['style'])) {
   site_add_block_style($site_block_opts['style']);
 }
 
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
-
 // Fetch the Repeater field data
 $slides = get_field('carousel_slides');
 $slides = is_array($slides) ? $slides : [];
@@ -27,12 +24,8 @@ $slide_count = count($slides);
 ?>
 
 <section id="<?php echo esc_attr($site_block_opts['id']) ?>"
-  class="custom-block block-carousel-center d-flex flex-wrap flex-direction-row bg-none d-mt-0 <?php echo esc_attr($site_parallax_class) ?>">
+  class="custom-block block-carousel-center d-flex flex-wrap flex-direction-row <?php echo esc_attr($site_block_opts['class'] ?? '') ?>">
 
-  <?php if (!empty($site_block_opts['parallax_enabled'])): 
-          site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-   endif; ?>
-  
   <div class="carousel-center-wrapper">
     <div class="carousel-center">
       
@@ -79,8 +72,6 @@ $slide_count = count($slides);
           fill="#1F0D3C" />
       </svg>
     </button>
-
-
 
     <button type="button" class="next-btn-cs" aria-label="Next">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">

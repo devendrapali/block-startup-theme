@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Topic Grid: numbered (or icon) cards linking to taxonomy terms.
+   ========================================================================== */
+
+.block-topic-grid .topic-grid__list {
+  --grid-gap: var(--wp--preset--spacing--20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block-topic-grid .topic-grid__item {
+  display: flex;
+  margin: 0;
+}
+
+.block-topic-grid .topic-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--20);
+  min-height: 13rem;
+  padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30) var(--wp--preset--spacing--30);
+  border: 1.5px solid var(--scheme-line);
+  border-radius: var(--radius-lg);
+  background: var(--wp--preset--color--base);
+  color: var(--wp--preset--color--contrast);
+  text-decoration: none;
+  transition: border-color var(--ease), background-color var(--ease), transform var(--ease);
+}
+
+.block-topic-grid a.topic-card:hover {
+  border-color: var(--wp--preset--color--primary);
+  background: color-mix(in srgb, var(--wp--preset--color--tertiary) 40%, var(--wp--preset--color--base));
+  transform: translateY(-3px);
+}
+
+.block-topic-grid a.topic-card:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 3px;
+}
+
+.block-topic-grid .topic-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: var(--radius-md);
+  background: var(--wp--preset--color--tertiary);
+  color: var(--wp--preset--color--primary);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--medium);
+  font-weight: 800;
+}
+
+.block-topic-grid .topic-card__num--icon {
+  padding: 0.625rem;
+}
+
+.block-topic-grid .topic-card__icon-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.block-topic-grid .topic-card__title {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--large);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--wp--preset--color--contrast);
+}
+
+.block-topic-grid .topic-card__text {
+  color: var(--wp--preset--color--grey);
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.6;
+}
+
+.block-topic-grid .topic-card__count {
+  margin-top: auto;
+  color: var(--wp--preset--color--accent);
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.block-topic-grid__notice {
+  margin: 0;
+  padding: var(--wp--preset--spacing--30);
+  border: 1px dashed var(--wp--preset--color--grey);
+  border-radius: var(--radius-md);
+  color: var(--wp--preset--color--grey);
+  font-size: var(--wp--preset--font-size--small);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .block-topic-grid .topic-card {
+    min-height: 0;
+  }
+}

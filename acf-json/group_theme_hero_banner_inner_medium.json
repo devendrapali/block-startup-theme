@@ -3,6 +3,22 @@
     "title": "Block: Hero Banner Inner Medium",
     "fields": [
         {
+            "key": "field_hero_banner_inner_medium__tab_content",
+            "label": "Content",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_hero_banner_inner_medium__heading",
             "label": "Heading",
             "name": "heading",
@@ -40,5 +56,5 @@
     "active": true,
     "description": "Fields for the Hero Banner Inner Medium block (auto-generated from the template).",
     "show_in_rest": 0,
-    "modified": 1797465600
+    "modified": 1797577990
 }

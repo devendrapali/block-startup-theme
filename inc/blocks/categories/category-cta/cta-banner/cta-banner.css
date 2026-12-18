@@ -1,0 +1,53 @@
+/* BLOCK: CTA – Banner. Rounded panel; colour comes from the scheme class on the box. */
+.block-cta-banner .cta-banner__box {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: var(--wp--preset--spacing--50);
+  align-items: center;
+  padding: var(--wp--preset--spacing--50);
+  border-radius: var(--radius-40);
+  background-color: var(--scheme-bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Soft decorative circle, tinted from the scheme's accent. */
+.block-cta-banner .cta-banner__box::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -5rem;
+  top: -7.5rem;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--scheme-accent) 28%, transparent), transparent 68%);
+  pointer-events: none;
+}
+.block-cta-banner .section-heading {
+  max-width: 20ch;
+}
+.block-cta-banner .section-lead {
+  max-width: 50ch;
+}
+.block-cta-banner .cta-banner__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--20);
+}
+.block-cta-banner .cta-banner__actions .wp-block-button,
+.block-cta-banner .cta-banner__actions .wp-block-button__link {
+  width: 100%;
+  margin: 0;
+}
+.block-cta-banner .cta-banner__actions .is-style-text-link {
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .block-cta-banner .cta-banner__box {
+    grid-template-columns: 1fr;
+    gap: var(--wp--preset--spacing--30);
+    padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+  }
+}

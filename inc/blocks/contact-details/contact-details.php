@@ -17,9 +17,6 @@ if (!empty($site_opts['style'])) {
   site_add_block_style($site_opts['style']);
 }
 
-// Parallax class
-$site_parallax_class = !empty($site_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
 // === ACF Fields ===
 $site_heading        = get_field('heading');
 $site_sub_heading    = get_field('sub_heading');
@@ -27,17 +24,7 @@ $site_form_shortcode = get_field('gravity_form');
 ?>
 
 <section id="<?php echo esc_attr($site_opts['id'] ?? ''); ?>"
-  class="custom-block block-contact-details d-flex d-pt-200 d-pb-200 <?php echo esc_attr($site_parallax_class); ?>">
-
-  <?php
-  // Add parallax
-  if (!empty($site_opts['parallax_enabled'])) {
-    site_add_block_parallax(
-      $site_opts['parallax_image'],
-      $site_opts['parallax_position'] ?? 'center'
-    );
-  }
-  ?>
+  class="custom-block block-contact-details d-flex">
 
   <div class="content-wrap wrap <?php echo esc_attr($site_opts['class'] ?? '') ?>">
     <div class="d-flex flex-direction-row two-col">
@@ -57,7 +44,6 @@ $site_form_shortcode = get_field('gravity_form');
           <?php endif; ?>
         </div>
         <?php endif; ?>
-
 
         <div class="title-content">
 

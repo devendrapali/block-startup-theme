@@ -15,25 +15,16 @@ if (!empty($site_block_opts['style'])) {
     site_add_block_style($site_block_opts['style']);
 }
 
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 $blog_archive_url = get_field('blog_page_link');
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-related-post bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> <?php echo esc_attr($site_parallax_class) ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block block-related-post bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?>">
    
-<?php if (!empty($site_block_opts['parallax_enabled'])): ?>
-        <?php 
-          site_add_block_parallax($site_block_opts['parallax_image'], $site_block_opts['parallax_position'] ?? 'center');
-        ?>
-    <?php endif; ?>
 <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?> d-flex flex-direction-column">
         <div class="text-wrapper d-flex align-center space-inbetween d-mb-50">
             <h2 class="section-title"><?php esc_html_e('Related posts', 'block-startup-theme'); ?></h2>
             <?php if (!empty($blog_archive_url)) : ?>
-            <a class="btn primary" href="<?php echo esc_url($blog_archive_url); ?>">
-                <span><?php esc_html_e('Back to all posts', 'block-startup-theme'); ?></span>
-                <svg width="12" height="12" viewBox="0 0 12 12"><path d="M11.8595 6.28963L6.29113 11.8594C6.13051 12.0469 5.8628 12.0469 5.70218 11.8594C5.62186 11.7791 5.56832 11.672 5.56832 11.5649C5.56832 11.4577 5.62186 11.3506 5.70218 11.2703L10.5209 6.42352H0.428332C0.187395 6.42352 0 6.23608 0 5.99508C0 5.75408 0.187395 5.56663 0.428332 5.56663H10.5209L5.70218 0.719846C5.51478 0.559179 5.51478 0.291401 5.70218 0.130734C5.88957 -0.0299325 6.13051 -0.0567103 6.29113 0.130734L11.8595 5.70052C12.0468 5.86119 12.0468 6.12896 11.8595 6.28963Z" fill="white"/></svg>
-            </a>
+            <?php echo site_button(['link' => $blog_archive_url, 'label' => __('Back to all posts', 'block-startup-theme')]); ?>
             <?php endif; ?>
         </div>
 
@@ -107,7 +98,6 @@ $blog_archive_url = get_field('blog_page_link');
                 <span class="post-date"><?php echo esc_html(get_the_date()); ?></span>
             </div>
 
-            
         </div>
 
         <?php if ($thumb) : ?>

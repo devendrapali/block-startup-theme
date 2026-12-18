@@ -87,15 +87,9 @@ if (empty($site_video_html)) {
     $site_video_html = '<p class="no-video">' . esc_html__('No valid video source provided.', 'block-startup-theme') . '</p>';
 }
 
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> video-fullwidth <?php echo esc_attr($site_parallax_class) ?>">
-<?php 
-if (!empty($site_block_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_block_opts['parallax_image']);
-}
-?>    
+<section id="<?php echo esc_attr($site_block_opts['id']) ?>" class="custom-block bg-<?php echo esc_attr($site_block_opts['opts']['background']) ?> video-fullwidth">
 <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class']) ?>">
         <div class="video-wrapper" data-video-platform="<?php echo esc_attr($selected_platform); ?>">
 

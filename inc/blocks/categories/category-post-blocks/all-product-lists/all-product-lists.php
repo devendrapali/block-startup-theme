@@ -38,8 +38,6 @@ $site_cat_style    = in_array($site_cat_style, ['checkbox', 'select', 'none'], t
 $site_limit_cats   = array_filter(array_map('absint', (array) $site_field('limit_categories', [])));
 $site_show_sale    = (bool) $site_field('show_sale_filter', true);
 $site_show_stock   = (bool) $site_field('show_stock_filter', true);
-$site_parallax_img = $site_block_opts['parallax_image'] ?? '';
-$site_parallax_on  = !empty($site_block_opts['parallax_enabled']);
 
 $site_settings = [
     'layout'     => 'az',
@@ -81,15 +79,9 @@ $site_nav_letters = range('A', 'Z');
 $site_nav_letters[] = '#';
 
 $site_section_classes = 'custom-block block-product-lists block-all-product-lists js-product-filter';
-if ($site_parallax_on) {
-    $site_section_classes .= ' bg-parallax';
-}
+
 ?>
 <section id="<?php echo esc_attr($site_uid); ?>" class="<?php echo esc_attr($site_section_classes); ?>" data-settings="<?php echo esc_attr(wp_json_encode($site_data)); ?>">
-
-  <?php if ($site_parallax_on && !empty($site_parallax_img)) : ?>
-    <?php site_add_block_parallax($site_parallax_img, $site_block_opts['parallax_position'] ?? 'center'); ?>
-  <?php endif; ?>
 
   <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? ''); ?>">
     <div class="product-lists-wrapper">
@@ -212,7 +204,7 @@ if ($site_parallax_on) {
         </p>
 
         <div class="product-filter-more">
-          <button type="button" class="btn primary js-pf-more" <?php echo $site_result['has_more'] ? '' : 'hidden'; ?>><?php esc_html_e('Load more', 'block-startup-theme'); ?></button>
+          <?php echo site_button(['label' => __('Load more', 'block-startup-theme'), 'class' => 'js-pf-more', 'attrs' => ['hidden' => !$site_result['has_more']]]); ?>
         </div>
 
       </div>

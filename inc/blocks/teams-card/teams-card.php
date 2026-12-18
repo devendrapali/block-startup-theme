@@ -15,24 +15,13 @@ if ( ! empty( $site_opts['style'] ) ) {
     site_add_block_style( $site_opts['style'] );
 }
 
-$site_parallax_class = !empty($site_opts['parallax_enabled']) ? 'bg-parallax' : '';
-
-
-
 // === ACF Fields ===
 $site_heading = get_field('heading');
 $site_team_members = get_field('select_team_member');
 $site_team_members = is_array($site_team_members) ? array_filter($site_team_members) : [];
 ?>
 
-<section id="<?php echo esc_attr($site_opts['id'] ?? ''); ?>" class="custom-block block-teams-card d-space-200 light-bg top-curve curve-up curve-bg-white bottom-curve <?php echo esc_attr($site_parallax_class) ?>">
-
-<?php 
-
-if (!empty($site_opts['parallax_enabled'])) {
-    site_add_block_parallax($site_opts['parallax_image'], $site_opts['parallax_position'] ?? 'center');
-}
-?>
+<section id="<?php echo esc_attr($site_opts['id'] ?? ''); ?>" class="custom-block block-teams-card">
 
 <div class="content-wrap wrap <?php echo esc_attr($site_opts['class'] ?? '') ?> d-flex flex-direction-column">
         <?php if ( $site_heading ) : ?>
@@ -86,5 +75,4 @@ if (!empty($site_opts['parallax_enabled'])) {
         </div>
     </div>
 </section>
-
 

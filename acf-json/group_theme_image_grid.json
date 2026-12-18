@@ -3,6 +3,22 @@
     "title": "Block: Image Grid",
     "fields": [
         {
+            "key": "field_image_grid__tab_content",
+            "label": "Content",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_image_grid__heading_image",
             "label": "Heading Image",
             "name": "heading_image",
@@ -113,5 +129,5 @@
     "active": true,
     "description": "Fields for the Image Grid block (auto-generated from the template).",
     "show_in_rest": 0,
-    "modified": 1797465600
+    "modified": 1797577990
 }

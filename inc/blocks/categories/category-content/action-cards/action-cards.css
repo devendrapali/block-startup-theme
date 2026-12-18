@@ -1,0 +1,92 @@
+/* BLOCK: Action Cards. Quick-link cards; each card carries its own scheme class.
+   .action-cards--overlap pulls the row up over the block above (pair with Page Header "Overlap"). */
+.block-action-cards {
+  --action-cards-overlap: var(--wp--preset--spacing--60);
+  z-index: 2;
+}
+.block-action-cards.action-cards--overlap {
+  padding-top: 0;
+  margin-top: calc(var(--action-cards-overlap) * -1);
+}
+.block-action-cards .action-cards__grid {
+  --grid-gap: var(--wp--preset--spacing--30);
+}
+
+.block-action-cards .action-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem 1.875rem;
+  border-radius: var(--radius-20);
+  background-color: var(--scheme-bg);
+  color: var(--scheme-text);
+  box-shadow: var(--shadow-raised);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.block-action-cards .action-card:has(a):hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.block-action-cards .action-card:has(.action-card__title a:focus-visible) {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 3px;
+}
+.block-action-cards .action-card__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.625rem;
+  height: 3.625rem;
+  border-radius: var(--radius-16);
+  background: var(--scheme-soft);
+}
+.block-action-cards .action-card__icon img {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+.block-action-cards .action-card__body {
+  min-width: 0;
+}
+.block-action-cards .action-card__title {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--large);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--scheme-heading);
+}
+.block-action-cards .action-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Whole card clickable through its title link. */
+.block-action-cards .action-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.block-action-cards .action-card__title a:focus-visible {
+  outline: none;
+}
+.block-action-cards .action-card__text {
+  margin: 0.3rem 0 0;
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.5;
+  color: var(--scheme-text);
+}
+
+@media (max-width: 1000px) {
+  .block-action-cards .grid-cols--3,
+  .block-action-cards .grid-cols--4 {
+    --cols: 2;
+  }
+}
+@media (max-width: 640px) {
+  .block-action-cards .action-cards__grid {
+    --cols: 1;
+  }
+}

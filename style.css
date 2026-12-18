@@ -106,6 +106,7 @@ Tags: block-patterns, custom-colors, custom-logo, editor-style, featured-images,
   --container-narrow: 768px;
   --container-extra-narrow: 520px;
 
+  --page-full-width:100%;
   --page-size: 1200px;
   --page-size-narrow: 700px;
   --page-size-wide: 1440px;

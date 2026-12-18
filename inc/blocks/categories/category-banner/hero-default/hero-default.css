@@ -136,12 +136,6 @@
         gap: calc(var(--d-space-50) - 10px);
     }
 
-    .block-hero-banner:after {
-        width: calc(100% + 2px);
-        right: -1px;
-        bottom: -1px;
-        mask: radial-gradient(70% 50px at top, #0000 calc(105% - 25px), #000);
-    }
 
     .banner-search-form input[type="text"] {
         max-width: 30%;

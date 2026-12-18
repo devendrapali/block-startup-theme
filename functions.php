@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function block_startup_theme_setup() {
     // Load theme CSS inside the block editor so SCF block previews match the front end.
     add_theme_support( 'editor-styles' );
-    add_editor_style( array( 'style.css', 'assets/css/main-style.css' ) );
+    add_editor_style( array( 'style.css', 'assets/css/main-style.css', 'assets/css/components.css' ) );
 
     add_theme_support( 'responsive-embeds' );
 }
@@ -38,6 +38,8 @@ add_action( 'admin_notices', 'block_startup_theme_require_scf_notice' );
 
 require_once get_template_directory() . '/acf-config.php';
 require_once get_template_directory() . '/inc/acf-functions.php';
+require_once get_template_directory() . '/inc/button-styles.php';
+require_once get_template_directory() . '/inc/block-ui.php';
 require_once get_template_directory() . '/inc/block-assets.php';
 require_once get_template_directory() . '/inc/block-icons.php';
 require_once get_template_directory() . '/inc/ajax-load-more.php';

@@ -3,11 +3,11 @@
     "title": "Block Options (shared)",
     "fields": [
         {
-            "key": "field_block_options__accordion",
+            "key": "field_block_options__tab",
             "label": "Block Options",
             "name": "",
-            "type": "accordion",
-            "instructions": "Width, background, height, parallax and spacing for this block.",
+            "type": "tab",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -15,8 +15,7 @@
                 "class": "",
                 "id": ""
             },
-            "open": 0,
-            "multi_expand": 1,
+            "placement": "top",
             "endpoint": 0
         },
         {
@@ -39,7 +38,7 @@
                     "label": "Content Width",
                     "name": "wrap_size",
                     "type": "select",
-                    "instructions": "",
+                    "instructions": "Maximum width of the block's content, narrowest to widest. Default uses the block's own width.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -48,9 +47,14 @@
                         "id": ""
                     },
                     "choices": {
+                        "extra-narrow": "Extra narrow",
+                        "narrow": "Narrow",
+                        "narrow-medium": "Narrow medium",
+                        "narrow-large": "Narrow large",
+                        "narrow-wide": "Narrow wide",
                         "default": "Default",
-                        "full": "Full width",
-                        "narrow": "Narrow"
+                        "wide": "Wide",
+                        "full-width": "Full width"
                     },
                     "default_value": "default",
                     "return_format": "value",
@@ -76,6 +80,7 @@
                     "choices": {
                         "no-bg-img": "None",
                         "color": "Colour",
+                        "gradient": "Gradient",
                         "image": "Image"
                     },
                     "default_value": "no-bg-img",
@@ -109,6 +114,132 @@
                     },
                     "default_value": "",
                     "enable_opacity": 0,
+                    "return_format": "string",
+                    "custom_palette_source": "themejson",
+                    "palette_colors": "",
+                    "show_color_wheel": 1
+                },
+                {
+                    "key": "field_block_options__wrap_background__gradient_type",
+                    "label": "Gradient Type",
+                    "name": "gradient_type",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_block_options__wrap_background__background",
+                                "operator": "==",
+                                "value": "gradient"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "linear": "Linear",
+                        "radial": "Radial (from the centre)"
+                    },
+                    "default_value": "linear",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_block_options__wrap_background__gradient_angle",
+                    "label": "Angle",
+                    "name": "gradient_angle",
+                    "type": "number",
+                    "instructions": "0 = bottom to top, 90 = left to right, 180 = top to bottom.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_block_options__wrap_background__background",
+                                "operator": "==",
+                                "value": "gradient"
+                            },
+                            {
+                                "field": "field_block_options__wrap_background__gradient_type",
+                                "operator": "==",
+                                "value": "linear"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": 180,
+                    "min": 0,
+                    "max": 360,
+                    "step": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "°"
+                },
+                {
+                    "key": "field_block_options__wrap_background__gradient_start",
+                    "label": "Start Colour",
+                    "name": "gradient_start",
+                    "type": "color_picker",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_block_options__wrap_background__background",
+                                "operator": "==",
+                                "value": "gradient"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "#0b2b36",
+                    "enable_opacity": 1,
+                    "custom_palette_source": "themejson",
+                    "palette_colors": "",
+                    "show_color_wheel": 1,
+                    "return_format": "string"
+                },
+                {
+                    "key": "field_block_options__wrap_background__gradient_end",
+                    "label": "End Colour",
+                    "name": "gradient_end",
+                    "type": "color_picker",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_block_options__wrap_background__background",
+                                "operator": "==",
+                                "value": "gradient"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "#3b2a5c",
+                    "enable_opacity": 1,
+                    "custom_palette_source": "themejson",
+                    "palette_colors": "",
+                    "show_color_wheel": 1,
                     "return_format": "string"
                 },
                 {
@@ -147,7 +278,7 @@
         },
         {
             "key": "field_block_options__wrap_height_parallax",
-            "label": "Height & Parallax",
+            "label": "Height",
             "name": "wrap_height_parallax",
             "type": "group",
             "instructions": "",
@@ -165,7 +296,7 @@
                     "label": "Minimum Height",
                     "name": "height",
                     "type": "number",
-                    "instructions": "",
+                    "instructions": "Leave empty for the block's natural height.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -176,16 +307,16 @@
                     "default_value": "",
                     "min": 0,
                     "max": "",
-                    "step": 1,
+                    "step": "any",
                     "placeholder": "",
                     "prepend": "",
-                    "append": "%"
+                    "append": ""
                 },
                 {
-                    "key": "field_block_options__wrap_height_parallax__parallax_background",
-                    "label": "Parallax Image",
-                    "name": "parallax_background",
-                    "type": "true_false",
+                    "key": "field_block_options__wrap_height_parallax__height_unit",
+                    "label": "Unit",
+                    "name": "height_unit",
+                    "type": "select",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -194,77 +325,22 @@
                         "class": "",
                         "id": ""
                     },
-                    "message": "",
-                    "default_value": 0,
-                    "ui": 1,
-                    "ui_on_text": "",
-                    "ui_off_text": ""
-                },
-                {
-                    "key": "field_block_options__wrap_height_parallax__parallax_position",
-                    "label": "Parallax Position",
-                    "name": "parallax_position",
-                    "type": "select",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": [
-                        [
-                            {
-                                "field": "field_block_options__wrap_height_parallax__parallax_background",
-                                "operator": "==",
-                                "value": "1"
-                            }
-                        ]
-                    ],
-                    "wrapper": {
-                        "width": "33",
-                        "class": "",
-                        "id": ""
-                    },
                     "choices": {
-                        "center": "Center",
-                        "left": "Left",
-                        "right": "Right"
+                        "%": "% (of parent height)",
+                        "px": "px (pixels)",
+                        "rem": "rem (root font size)",
+                        "em": "em (block font size)",
+                        "vh": "vh (viewport height)",
+                        "svh": "svh (small viewport height, mobile-safe)",
+                        "dvh": "dvh (dynamic viewport height)"
                     },
-                    "default_value": "center",
+                    "default_value": "%",
                     "return_format": "value",
                     "allow_null": 0,
                     "multiple": 0,
                     "ui": 0,
                     "ajax": 0,
                     "placeholder": ""
-                },
-                {
-                    "key": "field_block_options__wrap_height_parallax__parallax_image",
-                    "label": "Parallax Image File",
-                    "name": "parallax_image",
-                    "type": "image",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": [
-                        [
-                            {
-                                "field": "field_block_options__wrap_height_parallax__parallax_background",
-                                "operator": "==",
-                                "value": "1"
-                            }
-                        ]
-                    ],
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "array",
-                    "library": "all",
-                    "preview_size": "medium",
-                    "min_width": "",
-                    "min_height": "",
-                    "min_size": "",
-                    "max_width": "",
-                    "max_height": "",
-                    "max_size": "",
-                    "mime_types": ""
                 }
             ]
         },
@@ -570,7 +646,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Shared width, background, height/parallax and spacing options read by site_get_block_options() in inc/acf-functions.php.",
+    "description": "Shared width, background, height and spacing options, shown as the last tab of every block. Read by site_get_block_options() in inc/acf-functions.php.",
     "show_in_rest": 0,
-    "modified": 1797465600
+    "modified": 1797580352
 }

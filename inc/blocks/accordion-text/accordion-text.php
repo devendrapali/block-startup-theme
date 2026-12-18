@@ -29,7 +29,7 @@ if (empty($site_heading) && empty($site_rows)) {
 }
 ?>
 
-<section class="custom-block block-accordion-text m-block-0 d-flex">
+<section class="custom-block block-accordion-text d-flex">
     <div class="content-wrap wrap  d-flex flex-direction-column">
 
         <?php if ( $site_heading ) : ?>

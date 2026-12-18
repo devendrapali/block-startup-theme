@@ -8,7 +8,6 @@
  *
  * @package block-startup-theme
  */
-// Get block options (includes id, class, style, opts, parallax info)
 $site_block_opts = site_render_block_options($block, 'site_inner_banner_large');
 
 // Apply custom styles if available
@@ -22,18 +21,11 @@ $site_heading     = get_field('heading') ?? '';
 $site_description = get_field('description') ?? '';
 $site_bg_image    = get_field('background_image') ?? '';
 
-// Parallax / Background setup
-$site_parallax_on    = !empty($site_block_opts['parallax_enabled']);
-$site_parallax_image = $site_block_opts['parallax_image'] ?? '';
 $site_bg_class       = $site_block_opts['opts']['background'] ?? 'primary';
 
 // Section class builder
-$site_section_classes = 'custom-block block-inner-banner-large bottom-curve curve-up mobile-block-0 curve-bg-primary m-block-0 d-flex bg-image';
-if ($site_parallax_on) {
-    $site_section_classes .= ' bg-parallax';
-}
+$site_section_classes = 'custom-block block-inner-banner-large d-flex bg-image';
 
-// Background image inline style (if not parallax)
 $site_bg_style = '';
 $site_bg_url = '';
 if (is_array($site_bg_image)) {
@@ -43,7 +35,7 @@ if (is_array($site_bg_image)) {
 } elseif (is_string($site_bg_image)) {
     $site_bg_url = $site_bg_image;
 }
-if ($site_bg_url && !$site_parallax_on) {
+if ($site_bg_url) {
     $site_bg_style = 'style="background-image:url(' . esc_url($site_bg_url) . ')"';
 }
 ?>
@@ -52,13 +44,8 @@ if ($site_bg_url && !$site_parallax_on) {
          class="<?php echo esc_attr($site_section_classes); ?> "
          <?php echo $site_bg_style; ?>>
 
-    <?php if ($site_parallax_on && !empty($site_parallax_image)): ?>
-        <?php site_add_block_parallax($site_parallax_image); ?>
-    <?php endif; ?>
-
-    <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> narrow-medium ">
+    <div class="content-wrap wrap <?php echo esc_attr(($site_block_opts['class'] ?? '') ?: 'narrow-medium') ?>">
 <?php 
-
 
 // Check if any field has content
 $site_has_content = !empty($site_title) || !empty($site_heading) || !empty($site_description);

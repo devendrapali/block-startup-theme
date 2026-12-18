@@ -268,34 +268,38 @@
     width: 100%;
   }
   
-  .extra-narrow {
+  .extra-narrow, section:has(.wrap.extra-narrow) {
     max-width: var(--page-size-extra-narrow);
     width: 100%;
   }
   
-  .narrow {
+  .narrow,section:has(.wrap.narrow) {
     max-width: var(--page-size-narrow);
     width: 100%;
   }
   
-  .narrow-medium {
+  .narrow-medium, section:has(.wrap.narrow-medium) {
     max-width: var(--narrow-medium);
     width: 100%;
   }
-  .narrow-large {
+  .narrow-large, section:has(.wrap.narrow-large) {
     max-width: var(--narrow-large);
     width: 100%;
   }
   
-  .narrow-wide {
+  .narrow-wide, section:has(.wrap.narrow-wide) {
     max-width: var(--narrow-wide);
     width: 100%;
   }
-  .wide {
+  .wide, section:has(.wrap.wide) {
     max-width: var(--page-size-wide);
     width: 100%;
   }
   
+  .full-width, section:has(.wrap.full-width) {
+    max-width: var(--page-full-width);
+    width: 100%;
+  }
 
 
 .radius-200 {

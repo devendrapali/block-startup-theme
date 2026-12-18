@@ -10,11 +10,10 @@
  */
 // --- 1. INITIALIZATION & SETUP ---
 
-// Get block options (id, class, style, parallax, opts)
+// Get block options (id, class, style, opts)
 $site_block_opts = site_render_block_options($block, 'site_timeline');
 
 // Initialize classes and styles
-$site_parallax_class = !empty($site_block_opts['parallax_enabled']) ? 'bg-parallax' : '';
 
 // Apply block custom styles if any
 if (!empty($site_block_opts['style'])) {
@@ -36,17 +35,8 @@ if (empty($site_heading) && !have_rows('timeline_content')) {
 
 <section 
     id="<?php echo esc_attr($site_block_opts['id'] ?? '') ?>" 
-    class="custom-block block-timeline d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?> <?php echo esc_attr($site_parallax_class) ?> d-mt-0"
+    class="custom-block block-timeline d-flex flex-wrap flex-direction-row bg-<?php echo esc_attr($site_block_opts['opts']['background'] ?? '') ?>"
 >
-    
-    <?php 
-    // Add parallax element if enabled
-    if (!empty($site_block_opts['parallax_enabled'])) {
-        // Ensure to escape position just in case
-        $site_parallax_position = $site_block_opts['parallax_position'] ?? 'center';
-        site_add_block_parallax($site_block_opts['parallax_image'], $site_parallax_position);
-    }
-    ?>
 
     <div class="content-wrap wrap <?php echo esc_attr($site_block_opts['class'] ?? '') ?> d-flex flex-direction-row two-col d-gap-180">
         
