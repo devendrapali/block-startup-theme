@@ -1,0 +1,390 @@
+/* BLOCK: Contact Form. Form (any plugin, by shortcode) beside contact details, a checklist card
+   and a notice panel. Form elements inside .contact-form__form get theme styles, so typical
+   form plugin output (Contact Form 7, WPForms, Gravity Forms, Fluent Forms...) looks right. */
+.block-contact-form .contact-form__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: var(--wp--preset--spacing--60);
+  align-items: start;
+}
+.block-contact-form.contact-form--form-right .contact-form__inner {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+.block-contact-form.contact-form--form-right .contact-form__aside {
+  grid-row: 1;
+  grid-column: 1;
+}
+.block-contact-form.no-aside .contact-form__inner {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.block-contact-form .contact-form__main {
+  min-width: 0;
+}
+.block-contact-form .contact-form__head {
+  margin-bottom: var(--wp--preset--spacing--40);
+}
+
+/* ---------- Form card ---------- */
+.block-contact-form .contact-form__form {
+  --cf-field-bg: var(--wp--preset--color--light-grey);
+  --cf-field-line: color-mix(in srgb, var(--wp--preset--color--contrast) 14%, transparent);
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--radius-30);
+  background: var(--wp--preset--color--base);
+  color: var(--wp--preset--color--contrast);
+}
+.block-contact-form .contact-form__form--shadow {
+  box-shadow: var(--shadow-card);
+}
+.block-contact-form .contact-form__form--border {
+  border: 1.5px solid var(--cf-field-line);
+}
+.block-contact-form .contact-form__form--none {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+.block-contact-form .contact-form__placeholder {
+  border: 2px dashed var(--cf-field-line);
+  box-shadow: none;
+  color: var(--wp--preset--color--grey);
+}
+.block-contact-form .contact-form__placeholder p {
+  margin: 0 0 var(--wp--preset--spacing--10);
+}
+.block-contact-form .contact-form__form-note {
+  margin: var(--wp--preset--spacing--20) 0 0;
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--grey);
+}
+
+/* ---------- Common form elements ---------- */
+.block-contact-form .contact-form__form :is(form, fieldset) {
+  margin: 0;
+  min-width: 0;
+}
+.block-contact-form .contact-form__form fieldset {
+  padding: 0;
+  border: 0;
+}
+.block-contact-form .contact-form__form legend {
+  margin-bottom: var(--wp--preset--spacing--20);
+  padding: 0;
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--accent);
+}
+.block-contact-form .contact-form__form form > p {
+  margin: 0 0 var(--wp--preset--spacing--30);
+}
+.block-contact-form .contact-form__form label {
+  display: block;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--wp--preset--color--contrast);
+}
+.block-contact-form .contact-form__form :is(
+  input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"],
+  input[type="password"], input[type="search"], input[type="date"], input[type="datetime-local"],
+  input[type="time"], input[type="month"], input:not([type]), select, textarea
+) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  border: 1.5px solid var(--cf-field-line);
+  border-radius: var(--radius-md);
+  background-color: var(--cf-field-bg);
+  color: var(--wp--preset--color--contrast);
+  font-family: var(--wp--preset--font-family--body);
+  font-size: var(--wp--preset--font-size--medium);
+  line-height: 1.4;
+  box-shadow: none;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+.block-contact-form .contact-form__form textarea {
+  min-height: 9.5rem;
+  resize: vertical;
+}
+.block-contact-form .contact-form__form select {
+  appearance: none;
+  padding-right: 3rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--wp--preset--color--grey) 50%), linear-gradient(135deg, var(--wp--preset--color--grey) 50%, transparent 50%);
+  background-position: right 1.5rem center, right calc(1.5rem - 5px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.block-contact-form .contact-form__form select[multiple] {
+  padding-right: 1.25rem;
+  background-image: none;
+}
+.block-contact-form .contact-form__form :is(input, select, textarea)::placeholder {
+  color: var(--wp--preset--color--grey);
+  opacity: 0.85;
+}
+.block-contact-form .contact-form__form :is(input, select, textarea):hover {
+  border-color: color-mix(in srgb, var(--wp--preset--color--contrast) 28%, transparent);
+}
+.block-contact-form .contact-form__form :is(input, select, textarea):focus {
+  border-color: var(--wp--preset--color--primary);
+  background-color: var(--wp--preset--color--base);
+  outline: 2px solid color-mix(in srgb, var(--wp--preset--color--primary) 25%, transparent);
+  outline-offset: 1px;
+}
+.block-contact-form .contact-form__form :is(input[type="checkbox"], input[type="radio"]) {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0 0.5rem 0 0;
+  vertical-align: -0.15em;
+  accent-color: var(--wp--preset--color--primary);
+  cursor: pointer;
+}
+.block-contact-form .contact-form__form label:has(> :is(input[type="checkbox"], input[type="radio"])) {
+  font-weight: 500;
+  cursor: pointer;
+}
+.block-contact-form .contact-form__form input[type="file"] {
+  max-width: 100%;
+  font-size: var(--wp--preset--font-size--small);
+}
+.block-contact-form .contact-form__form :is(small, .description, .help-text) {
+  font-size: var(--wp--preset--font-size--x-small);
+  color: var(--wp--preset--color--grey);
+}
+.block-contact-form .contact-form__form a {
+  color: var(--wp--preset--color--primary);
+}
+
+/* Submit buttons look like the theme Fill button (theme.json styles.elements.button). */
+.block-contact-form .contact-form__form :is(input[type="submit"], button[type="submit"], button:not([type]), input[type="button"].button-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin-top: var(--wp--preset--spacing--10);
+  padding: 0.875rem 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--base);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--medium);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.block-contact-form .contact-form__form :is(input[type="submit"], button[type="submit"], button:not([type])):is(:hover, :focus) {
+  background: var(--wp--preset--color--accent);
+  color: var(--wp--preset--color--base);
+}
+.block-contact-form .contact-form__form :is(input[type="submit"], button[type="submit"], button:not([type])):focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 3px;
+}
+.block-contact-form .contact-form__form :is(input[type="submit"], button[type="submit"]):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Side column ---------- */
+.block-contact-form .contact-form__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--40);
+  min-width: 0;
+}
+.block-contact-form .contact-form__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.block-contact-form .contact-item {
+  display: flex;
+  gap: 1.125rem;
+}
+.block-contact-form .contact-item__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: var(--radius-md);
+  background: var(--scheme-soft);
+}
+.block-contact-form .contact-item__icon img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+.block-contact-form .contact-item__body {
+  min-width: 0;
+}
+.block-contact-form .contact-item__label {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--large);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--scheme-heading);
+}
+.block-contact-form .contact-item__text {
+  margin: 0.25rem 0 0;
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.6;
+  color: var(--scheme-text);
+}
+.block-contact-form .contact-item__link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  color: var(--scheme-accent);
+  overflow-wrap: anywhere;
+}
+
+/* Checklist card and notice panel. */
+.block-contact-form :is(.contact-form__card, .contact-form__notice) {
+  position: relative;
+  padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+  border-radius: var(--radius-24);
+  overflow: hidden;
+  isolation: isolate;
+}
+.block-contact-form .contact-form__card--plain {
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--shadow-card);
+}
+.block-contact-form .contact-form__card-title {
+  margin: 0 0 var(--wp--preset--spacing--30);
+  font-size: var(--wp--preset--font-size--large);
+  color: var(--scheme-heading);
+}
+.block-contact-form .benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.block-contact-form .benefit-list li {
+  position: relative;
+  padding-left: 2.25rem;
+}
+.block-contact-form .benefit-list li::before,
+.block-contact-form .benefit-list li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.block-contact-form .benefit-list li::before {
+  border-radius: 50%;
+  background: var(--wp--preset--color--tertiary);
+}
+.block-contact-form .benefit-list li::after {
+  background: var(--wp--preset--color--primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 4 4L19 7'/%3E%3C/svg%3E") center / 0.8rem no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 4 4L19 7'/%3E%3C/svg%3E") center / 0.8rem no-repeat;
+}
+.block-contact-form .benefit-list__title {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--scheme-heading);
+}
+.block-contact-form .benefit-list__text {
+  margin: 0.125rem 0 0;
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.55;
+  color: var(--scheme-text);
+}
+.block-contact-form .contact-form__notice::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -5.5rem;
+  top: -5.5rem;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--scheme-accent) 30%, transparent), transparent 68%);
+  pointer-events: none;
+}
+.block-contact-form .contact-form__notice-title {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--large);
+  font-weight: 800;
+  color: var(--scheme-heading);
+}
+.block-contact-form .contact-form__notice-text {
+  margin: var(--wp--preset--spacing--10) 0 0;
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.6;
+  color: var(--scheme-text);
+}
+.block-contact-form .contact-form__notice-link {
+  display: inline-block;
+  margin-top: var(--wp--preset--spacing--20);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--xx-large);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--scheme-accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.block-contact-form .contact-form__notice-link:hover {
+  color: var(--scheme-heading);
+}
+.block-contact-form .contact-form__notice-button {
+  margin-top: var(--wp--preset--spacing--20);
+}
+.block-contact-form .contact-form__notice-button .wp-block-button {
+  margin: 0;
+}
+.block-contact-form .contact-form__note {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--small);
+  line-height: 1.55;
+  color: var(--scheme-text);
+}
+.block-contact-form .contact-form__note a {
+  color: var(--scheme-accent);
+}
+
+@media (max-width: 1000px) {
+  .block-contact-form .contact-form__inner,
+  .block-contact-form.contact-form--form-right .contact-form__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--50);
+  }
+  .block-contact-form.contact-form--form-right .contact-form__aside {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+@media (max-width: 640px) {
+  .block-contact-form .contact-form__form:not(.contact-form__form--none) {
+    padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--20);
+  }
+}

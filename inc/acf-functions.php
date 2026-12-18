@@ -125,6 +125,23 @@ if (!function_exists('site_css_id_selector')) {
     }
 }
 
+if (!function_exists('site_block_default_align')) {
+    /**
+     * Default alignment of a theme block: 'full' (a full-width section whose
+     * .wrap holds the content), or '' for small inline blocks that sit in the
+     * normal content column. Filter: site_block_default_align.
+     *
+     * @param string $block_name Block name, e.g. acf/theme-cta-banner.
+     * @return string 'full' or ''.
+     */
+    function site_block_default_align($block_name) {
+        $inline = ['subscription', 'post-share', 'accordion-text'];
+        $short  = preg_replace('#^acf/' . preg_quote(THEME_ACF_PREFIX, '#') . '-#', '', (string) $block_name);
+        $align  = in_array($short, $inline, true) ? '' : 'full';
+        return (string) apply_filters('site_block_default_align', $align, $block_name);
+    }
+}
+
 /**
  * Editor "Advanced" settings on the theme's SCF blocks: "Additional CSS class(es)"
  * are added to the block's outer element, and "HTML anchor" becomes its id when
@@ -140,8 +157,17 @@ add_filter('render_block', function ($html, $block) {
 
     $classes = array_filter(array_map('sanitize_html_class', preg_split('/\s+/', (string) ($block['attrs']['className'] ?? ''))));
     $anchor  = site_block_anchor($block['attrs'] ?? []);
-    if (!$classes && $anchor === '') {
-        return $html;
+
+    // Theme blocks are full-width sections by default: the background spans the
+    // page and .wrap (Block Options > Width) holds the content. The block
+    // toolbar's Wide / Left / Right / Centre alignments still apply when chosen.
+    $align = (string) ($block['attrs']['align'] ?? '');
+    if (!in_array($align, ['wide', 'full', 'left', 'right', 'center'], true)) {
+        $align = site_block_default_align($name);
+    }
+    array_unshift($classes, 'theme-block');
+    if ($align !== '') {
+        $classes[] = 'align' . $align;
     }
 
     $tags = new WP_HTML_Tag_Processor($html);

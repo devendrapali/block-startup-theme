@@ -261,44 +261,71 @@
     padding: 0 !important;
   }
   
+  /* ---------- Section layout ----------
+     Theme blocks are full-width sections (alignfull, added in
+     inc/acf-functions.php): the background spans the page and .wrap holds
+     the content at the Block Options width, with a side gutter so content
+     never touches the screen edge. */
+  :root {
+    --site-gutter: clamp(1.25rem, 4vw, 2.75rem);
+  }
+
+  /* Sections set their own spacing (padding), so no block gap between them. */
+  .is-layout-constrained > .theme-block,
+  .is-layout-flow > .theme-block {
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+
   .wrap {
-    max-width: var(--page-size);
+    --wrap-size: var(--page-size);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(var(--wrap-size) + 2 * var(--site-gutter));
     margin: 0 auto;
+    padding-inline: var(--site-gutter);
     z-index: 1;
-    width: 100%;
   }
-  
-  .extra-narrow, section:has(.wrap.extra-narrow) {
-    max-width: var(--page-size-extra-narrow);
-    width: 100%;
+
+  /* Content widths (Block Options > Width). On .wrap the gutter is added on
+     top; on any other element the class is a plain max-width. */
+  .extra-narrow { max-width: var(--page-size-extra-narrow); width: 100%; }
+  .narrow { max-width: var(--page-size-narrow); width: 100%; }
+  .narrow-medium { max-width: var(--narrow-medium); width: 100%; }
+  .narrow-large { max-width: var(--narrow-large); width: 100%; }
+  .narrow-wide { max-width: var(--narrow-wide); width: 100%; }
+  .wide { max-width: var(--page-size-wide); width: 100%; }
+  .full-width { max-width: var(--page-full-width); width: 100%; }
+
+  .wrap.extra-narrow { --wrap-size: var(--page-size-extra-narrow); }
+  .wrap.narrow { --wrap-size: var(--page-size-narrow); }
+  .wrap.narrow-medium { --wrap-size: var(--narrow-medium); }
+  .wrap.narrow-large { --wrap-size: var(--narrow-large); }
+  .wrap.narrow-wide { --wrap-size: var(--narrow-wide); }
+  .wrap.wide { --wrap-size: var(--page-size-wide); }
+  .wrap.extra-narrow,
+  .wrap.narrow,
+  .wrap.narrow-medium,
+  .wrap.narrow-large,
+  .wrap.narrow-wide,
+  .wrap.wide {
+    max-width: calc(var(--wrap-size) + 2 * var(--site-gutter));
   }
-  
-  .narrow,section:has(.wrap.narrow) {
-    max-width: var(--page-size-narrow);
-    width: 100%;
+  /* A block that puts the width class on its section (e.g. Center Slider)
+     keeps that width even though the section is full width. */
+  .is-layout-constrained > .theme-block:is(.extra-narrow, .narrow, .narrow-medium, .narrow-large, .narrow-wide, .wide) {
+    margin-inline: auto;
   }
-  
-  .narrow-medium, section:has(.wrap.narrow-medium) {
-    max-width: var(--narrow-medium);
-    width: 100%;
-  }
-  .narrow-large, section:has(.wrap.narrow-large) {
-    max-width: var(--narrow-large);
-    width: 100%;
-  }
-  
-  .narrow-wide, section:has(.wrap.narrow-wide) {
-    max-width: var(--narrow-wide);
-    width: 100%;
-  }
-  .wide, section:has(.wrap.wide) {
-    max-width: var(--page-size-wide);
-    width: 100%;
-  }
-  
-  .full-width, section:has(.wrap.full-width) {
-    max-width: var(--page-full-width);
-    width: 100%;
+  .is-layout-constrained > .theme-block.extra-narrow { max-width: var(--page-size-extra-narrow); }
+  .is-layout-constrained > .theme-block.narrow { max-width: var(--page-size-narrow); }
+  .is-layout-constrained > .theme-block.narrow-medium { max-width: var(--narrow-medium); }
+  .is-layout-constrained > .theme-block.narrow-large { max-width: var(--narrow-large); }
+  .is-layout-constrained > .theme-block.narrow-wide { max-width: var(--narrow-wide); }
+  .is-layout-constrained > .theme-block.wide { max-width: var(--page-size-wide); }
+
+  /* Full width: spans the page; the gutter still keeps text off the edges. */
+  .wrap.full-width {
+    max-width: none;
   }
 
 

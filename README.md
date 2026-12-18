@@ -150,6 +150,10 @@ Note: the block's *name* (`acf/theme-<folder>`) comes from the folder and is sav
 
 **Fields:** create a field group in **SCF > Field Groups** with the location rule *Block is equal to <your block>*. It is saved to `acf-json/` automatically, so it travels with the theme. Read fields in the template with `get_field('field_name')`. Every block also gets the shared **Block Options** group (width, background, height, spacing), shown as the last tab in the block's sidebar. Start your own field group with a tab (e.g. "Content") so its fields sit in the same tab bar. Call `site_render_block_options($block, 'prefix')` in the template to use them (see existing blocks).
 
+**Layout:** theme blocks are full-width sections by default (alignfull), so backgrounds span the page and stacked sections have no gap between them. Put the content in a `.wrap` element with the Block Options width class (`$site_block_opts['class']`); `.wrap` centres it at that width and adds a side gutter (`--site-gutter`) so it never touches the screen edge. Use the section's own padding (`.custom-block`) for vertical spacing. Small inline blocks (Subscription, Post Share, Accordion Text) stay in the normal content column; change the list with the `site_block_default_align` filter.
+
+**Shared parts for section blocks:** `assets/css/components.css` (colour schemes `.scheme-tint|dark|brand`, `.eyebrow`, `.section-head`, `.tag`, `.chip`, `.check-list`, `.grid-cols`, `.ui-card`, search form) and `inc/block-ui.php` (`site_section_head()`, `site_scheme_class()`, `site_heading_html()`, `site_block_image()`, `site_search_form()`). Buttons always use `site_button()` from `inc/button-styles.php`, so they follow Styles → Blocks → Button. Everything uses theme.json presets only.
+
 #### WordPress Integration
 
 - Activate the theme in WordPress admin

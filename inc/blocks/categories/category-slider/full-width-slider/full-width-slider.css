@@ -121,3 +121,8 @@
     display: none !important;
   }
 }
+
+/* Full width: media runs edge to edge (no side gutter). */
+.block-full-width-slider > .wrap.full-width {
+  padding-inline: 0;
+}

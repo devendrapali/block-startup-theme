@@ -1,3 +1,7 @@
 .block-image-full-width .content-wrap {
     /* max-width: 100%; */
 }
+/* Full width: media runs edge to edge (no side gutter). */
+.block-image-full-width > .wrap.full-width {
+  padding-inline: 0;
+}

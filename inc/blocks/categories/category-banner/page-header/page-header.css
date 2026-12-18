@@ -38,9 +38,7 @@
 
 /* Breadcrumb */
 .block-page-header .page-header__breadcrumb ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: block;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -48,9 +46,12 @@
   font-weight: 600;
   color: var(--scheme-text);
 }
+.block-page-header .page-header__breadcrumb li {
+  display: inline;
+}
 .block-page-header .page-header__breadcrumb li + li::before {
   content: "›";
-  margin-right: 0.5rem;
+  margin: 0 0.5rem;
   color: var(--scheme-text);
   opacity: 0.6;
 }

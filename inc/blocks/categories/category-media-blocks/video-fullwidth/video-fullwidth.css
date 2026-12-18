@@ -175,3 +175,8 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+
+/* Full width: media runs edge to edge (no side gutter). */
+.video-fullwidth > .wrap.full-width {
+  padding-inline: 0;
+}

@@ -11,6 +11,7 @@
 
 .block-topic-grid .topic-grid__item {
   display: flex;
+  min-width: 0;
   margin: 0;
 }
 
@@ -19,6 +20,7 @@
   flex: 1;
   flex-direction: column;
   gap: var(--wp--preset--spacing--20);
+  min-width: 0;
   min-height: 13rem;
   padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30) var(--wp--preset--spacing--30);
   border: 1.5px solid var(--scheme-line);
@@ -72,6 +74,8 @@
   font-weight: 700;
   line-height: 1.25;
   color: var(--wp--preset--color--contrast);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .block-topic-grid .topic-card__text {

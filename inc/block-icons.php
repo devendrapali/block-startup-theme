@@ -67,7 +67,7 @@ function theme_get_dashicons()
  */
 function theme_block_icon_svg_kses()
 {
-    $common = ['fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true, 'fill-rule' => true, 'clip-rule' => true, 'opacity' => true, 'transform' => true, 'class' => true];
+    $common = ['fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true, 'fill-rule' => true, 'clip-rule' => true, 'opacity' => true, 'fill-opacity' => true, 'stroke-opacity' => true, 'stroke-miterlimit' => true, 'transform' => true, 'class' => true];
     return [
         'svg'      => $common + ['xmlns' => true, 'width' => true, 'height' => true, 'viewbox' => true, 'role' => true, 'aria-hidden' => true, 'focusable' => true],
         'g'        => $common,
@@ -80,6 +80,95 @@ function theme_block_icon_svg_kses()
         'polygon'  => $common + ['points' => true],
         'title'    => [],
     ];
+}
+
+/**
+ * Move an SVG's CSS colours into plain attributes.
+ *
+ * Design tools (Illustrator, Figma) often colour shapes with a <style> block
+ * (.st0{fill:#fff}) or style="" attributes. Both are removed when the icon is
+ * sanitised, which would leave every shape black. This copies the simple
+ * presentation properties (fill, stroke, opacity...) onto each element as
+ * attributes first, and drops elements hidden with display:none.
+ *
+ * @param string $svg Raw SVG file contents.
+ * @return string SVG markup (unchanged if it cannot be parsed).
+ */
+function theme_svg_styles_to_attributes($svg)
+{
+    if (!class_exists('DOMDocument') || stripos($svg, '<svg') === false) {
+        return $svg;
+    }
+    $allowed = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit',
+        'fill-rule', 'clip-rule', 'opacity', 'fill-opacity', 'stroke-opacity'];
+
+    $parse_decls = function ($text) {
+        $out = [];
+        foreach (explode(';', (string) $text) as $decl) {
+            $parts = explode(':', $decl, 2);
+            if (count($parts) === 2) {
+                $out[strtolower(trim($parts[0]))] = trim($parts[1]);
+            }
+        }
+        return $out;
+    };
+
+    $doc = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    // LIBXML_NONET: never fetch external entities or DTDs.
+    $loaded = $doc->loadXML(preg_replace('/<!DOCTYPE.*?>/s', '', $svg), LIBXML_NONET);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    if (!$loaded) {
+        return $svg;
+    }
+
+    // Class rules from <style> blocks: only plain ".a, .b { ... }" selectors.
+    $class_rules = [];
+    foreach (iterator_to_array($doc->getElementsByTagName('style')) as $style) {
+        $css = preg_replace('#/\*.*?\*/#s', '', $style->textContent);
+        if (preg_match_all('/([^{}]+)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER)) {
+            foreach ($rules as $rule) {
+                foreach (explode(',', $rule[1]) as $selector) {
+                    if (preg_match('/^\s*\.([A-Za-z0-9_-]+)\s*$/', $selector, $cls)) {
+                        $class_rules[$cls[1]] = array_merge($class_rules[$cls[1]] ?? [], $parse_decls($rule[2]));
+                    }
+                }
+            }
+        }
+    }
+
+    $remove = [];
+    foreach (iterator_to_array($doc->getElementsByTagName('*')) as $el) {
+        $props = [];
+        foreach (preg_split('/\s+/', trim($el->getAttribute('class'))) as $cls) {
+            if ($cls !== '' && isset($class_rules[$cls])) {
+                $props = array_merge($props, $class_rules[$cls]);
+            }
+        }
+        if ($el->hasAttribute('style')) {
+            $props = array_merge($props, $parse_decls($el->getAttribute('style')));
+            $el->removeAttribute('style');
+        }
+        if (($props['display'] ?? '') === 'none' || ($props['visibility'] ?? '') === 'hidden') {
+            $remove[] = $el;
+            continue;
+        }
+        foreach ($props as $name => $value) {
+            // Plain colours, numbers and keywords only: no url(), expressions or quotes.
+            if (in_array($name, $allowed, true) && preg_match('/^[#A-Za-z0-9.,%() -]+$/', $value) && stripos($value, 'url') === false) {
+                $el->setAttribute($name, $value);
+            }
+        }
+    }
+    foreach ($remove as $el) {
+        if ($el->parentNode) {
+            $el->parentNode->removeChild($el);
+        }
+    }
+
+    $out = $doc->saveXML($doc->documentElement);
+    return $out ?: $svg;
 }
 
 /**
@@ -99,7 +188,7 @@ function theme_get_svg_icon_markup($attachment_id)
         return '';
     }
 
-    $svg = file_get_contents($file);
+    $svg = theme_svg_styles_to_attributes((string) file_get_contents($file));
     // Drop XML prolog/doctype/comments, keep only the <svg> element.
     $svg = preg_replace('/<\?xml.*?\?>|<!DOCTYPE.*?>|<!--.*?-->/s', '', (string) $svg);
     // Remove script/style/foreignObject elements together with their contents.

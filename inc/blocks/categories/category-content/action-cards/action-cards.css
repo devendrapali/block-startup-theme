@@ -4,9 +4,9 @@
   --action-cards-overlap: var(--wp--preset--spacing--60);
   z-index: 2;
 }
-.block-action-cards.action-cards--overlap {
+.custom-block.block-action-cards.action-cards--overlap {
   padding-top: 0;
-  margin-top: calc(var(--action-cards-overlap) * -1);
+  margin-block-start: calc(var(--action-cards-overlap) * -1);
 }
 .block-action-cards .action-cards__grid {
   --grid-gap: var(--wp--preset--spacing--30);

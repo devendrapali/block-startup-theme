@@ -3,7 +3,7 @@
    Sidebar cards: plain (white + shadow) or a scheme class (tint / dark / brand). */
 .block-content-sidebar {
   --cs-sidebar: 22.5rem;
-  --cs-measure: 68ch;
+  --cs-measure: 48rem;
 }
 .block-content-sidebar .content-sidebar__inner {
   display: grid;
@@ -358,7 +358,10 @@
   box-shadow: var(--shadow-raised);
 }
 .block-content-sidebar .sidebar-card__title {
+  display: block;
   margin: 0 0 var(--wp--preset--spacing--20);
+  font-family: var(--wp--preset--font-family--heading);
+  font-weight: 700;
   font-size: var(--wp--preset--font-size--large);
   line-height: 1.3;
   color: var(--scheme-heading);

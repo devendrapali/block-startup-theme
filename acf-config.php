@@ -208,6 +208,13 @@ add_action('acf/init', function () {
             'icon' => $icon,
             'keywords' => $keywords,
             'mode' => $mode,
+            // Default alignment: a full-width section, except small inline blocks (see site_block_default_align()).
+            'attributes' => [
+                'align' => [
+                    'type'    => 'string',
+                    'default' => function_exists('site_block_default_align') ? site_block_default_align('acf/' . THEME_ACF_PREFIX . '-' . $block_name) : 'full',
+                ],
+            ],
             'supports' => [
                 'mode' => true,   // lets editors switch between preview and the field form
                 'align' => true,

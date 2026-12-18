@@ -225,3 +225,15 @@ add_filter('request', function ($vars) {
     }
     return $vars;
 });
+
+/*
+ * Search pills in Hero Search and Page Header: list the site's public post types.
+ * "all" means every type (turned into an empty post_type by the templates).
+ */
+foreach (['field_hero_search__search_scopes__post_type', 'field_page_header__search_scopes__post_type'] as $site_scope_key) {
+    add_filter('acf/load_field/key=' . $site_scope_key, function ($field) {
+        $field['choices'] = ['all' => __('All content', 'block-startup-theme')] + site_post_blocks_post_types();
+        return $field;
+    });
+}
+unset($site_scope_key);
