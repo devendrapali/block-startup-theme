@@ -167,6 +167,40 @@ function theme_svg_styles_to_attributes($svg)
         }
     }
 
+    // Multi-colour icons: shapes with no fill of their own inherit one, and the
+    // editor recolours icons (e.g. white in the selected List View row). A
+    // black circle behind white letters would then turn white too. Give such
+    // shapes their default (black) fill explicitly. Single-colour icons with no
+    // colours at all are left alone, so they still follow the editor's colour.
+    $shapes = ['path', 'circle', 'rect', 'ellipse', 'polygon', 'polyline', 'line', 'text'];
+    $root = $doc->documentElement;
+    $has_colours = false;
+    foreach (iterator_to_array($doc->getElementsByTagName('*')) as $el) {
+        $fill = strtolower(trim($el->getAttribute('fill')));
+        if ($el !== $root && $fill !== '' && $fill !== 'none' && $fill !== 'currentcolor') {
+            $has_colours = true;
+            break;
+        }
+    }
+    if ($has_colours) {
+        $default = $root->getAttribute('fill') !== '' ? $root->getAttribute('fill') : '#000000';
+        foreach (iterator_to_array($doc->getElementsByTagName('*')) as $el) {
+            if (!in_array(strtolower($el->localName), $shapes, true)) {
+                continue;
+            }
+            $inherits = true;
+            for ($node = $el; $node && $node !== $root && $node instanceof DOMElement; $node = $node->parentNode) {
+                if ($node->getAttribute('fill') !== '') {
+                    $inherits = false;
+                    break;
+                }
+            }
+            if ($inherits) {
+                $el->setAttribute('fill', $default);
+            }
+        }
+    }
+
     $out = $doc->saveXML($doc->documentElement);
     return $out ?: $svg;
 }
