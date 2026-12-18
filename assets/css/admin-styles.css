@@ -12,6 +12,35 @@
 .acf-block-fields {
   container-type: inline-size;
   container-name: theme-block-form;
+  /* A size container has no width of its own content, so it must never be
+     sized by its content: in SCF's pop-up block form (.acf-block-form-modal)
+     and other shrink-to-fit wrappers it would collapse to ~1 character wide. */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Every wrapper between the panel and the form fills its parent. */
+.acf-block-form-modal .components-modal__content,
+.acf-block-form-modal .acf-block-panel,
+.block-editor-block-inspector .acf-block-panel,
+.acf-block-body .acf-block-panel {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Pop-up block form: the modal content is a flex row, and the form's wrapper
+   (flex: 1 1 0%) shrinks when anything else lands in that row. Browser
+   extensions (NordPass, 1Password, LastPass…) append their autofill popups
+   there; the form then shrank to 0px. The form always takes the full row,
+   and anything else added there floats above it instead of taking space. */
+.acf-block-form-modal .components-modal__content > .components-modal__children-container {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.acf-block-form-modal .components-modal__content > :not(.components-modal__children-container) {
+  position: absolute !important;
 }
 
 /* Unit suffix (e.g. "px") is as tall as its input at every width. */
