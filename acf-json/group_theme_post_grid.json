@@ -157,7 +157,7 @@
             "name": "source",
             "aria-label": "",
             "type": "radio",
-            "instructions": "",
+            "instructions": "Related: posts of the same type as the page being viewed that share its categories (or its first taxonomy's terms). Meant for single post templates. Falls back to the latest posts when nothing is related. The current post is never shown.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -167,6 +167,7 @@
             },
             "choices": {
                 "latest": "Latest posts",
+                "related": "Related to current post",
                 "manual": "Pick posts by hand"
             },
             "default_value": "latest",
@@ -222,8 +223,8 @@
                 [
                     {
                         "field": "field_post_grid__source",
-                        "operator": "==",
-                        "value": "latest"
+                        "operator": "!=",
+                        "value": "manual"
                     }
                 ]
             ],
@@ -268,6 +269,78 @@
             "allow_null": 1,
             "multiple": 1,
             "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_post_grid__orderby",
+            "label": "Order By",
+            "name": "orderby",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_post_grid__source",
+                        "operator": "!=",
+                        "value": "manual"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "date": "Date published",
+                "modified": "Date updated",
+                "title": "Title",
+                "rand": "Random",
+                "menu_order": "Menu order (page order)",
+                "comment_count": "Comment count"
+            },
+            "default_value": "date",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_post_grid__order",
+            "label": "Order",
+            "name": "order",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_post_grid__source",
+                        "operator": "!=",
+                        "value": "manual"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "DESC": "Descending (newest, Z-A)",
+                "ASC": "Ascending (oldest, A-Z)"
+            },
+            "default_value": "DESC",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
             "ajax": 0,
             "placeholder": ""
         },
@@ -319,7 +392,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "20",
+                "width": "16",
                 "class": "",
                 "id": ""
             },
@@ -339,7 +412,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "20",
+                "width": "16",
                 "class": "",
                 "id": ""
             },
@@ -359,12 +432,32 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "20",
+                "width": "16",
                 "class": "",
                 "id": ""
             },
             "message": "",
             "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_post_grid__show_read_time",
+            "label": "Reading Time",
+            "name": "show_read_time",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "e.g. 4 min read.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "16",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
             "ui": 1,
             "ui_on_text": "",
             "ui_off_text": ""
@@ -379,7 +472,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "20",
+                "width": "16",
                 "class": "",
                 "id": ""
             },
@@ -399,7 +492,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "20",
+                "width": "16",
                 "class": "",
                 "id": ""
             },
@@ -500,7 +593,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Fields for the Post Grid block.",
+    "description": "Grid of post cards from the latest posts of any post type, posts related to the current post, or hand-picked content.",
     "show_in_rest": 0,
-    "modified": 1797582508
+    "modified": 1797586331
 }

@@ -1,6 +1,6 @@
 {
     "key": "group_theme_hero_search",
-    "title": "Block: Banner – Hero Search",
+    "title": "Block: Banner – Hero",
     "fields": [
         {
             "key": "field_hero_search__tab_content",
@@ -21,6 +21,32 @@
             "selected": 0
         },
         {
+            "key": "field_hero_search__layout",
+            "label": "Layout",
+            "name": "layout",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "split": "Split (text beside the image collage)",
+                "background": "Background (text over a full background image)"
+            },
+            "default_value": "split",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
             "key": "field_hero_search__color_scheme",
             "label": "Colour Scheme",
             "name": "color_scheme",
@@ -30,7 +56,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "33",
                 "class": "",
                 "id": ""
             },
@@ -41,6 +67,42 @@
                 "brand": "Brand (secondary)"
             },
             "default_value": "tint",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_hero_search__overlay",
+            "label": "Background Overlay",
+            "name": "overlay",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Darkens the background image so the light text stays readable.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_hero_search__layout",
+                        "operator": "==",
+                        "value": "background"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "none": "None",
+                "light": "Light",
+                "medium": "Medium",
+                "strong": "Strong"
+            },
+            "default_value": "medium",
             "return_format": "value",
             "allow_null": 0,
             "multiple": 0,
@@ -73,8 +135,8 @@
             "label": "Heading",
             "name": "heading",
             "aria-label": "",
-            "type": "text",
-            "instructions": "Main page heading (H1). Wrap a word in &lt;em&gt; to show it in the accent colour.",
+            "type": "textarea",
+            "instructions": "Main page heading (H1). Press Enter for a line break. Wrap a word in &lt;em&gt; to show it in the accent colour. Optional: put {search} on its own place in the heading to show the search form there; text after it is shown below the form in heading size.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -85,8 +147,8 @@
             "default_value": "",
             "maxlength": "",
             "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "rows": 2,
+            "new_lines": ""
         },
         {
             "key": "field_hero_search__lead",
@@ -305,7 +367,7 @@
             "name": "main_image",
             "aria-label": "",
             "type": "image",
-            "instructions": "",
+            "instructions": "Split: the large collage image. Background: used as the full background when no Block Options background image is set.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -330,7 +392,7 @@
             "name": "inset_image",
             "aria-label": "",
             "type": "image",
-            "instructions": "Smaller image overlapping the bottom left.",
+            "instructions": "Smaller image overlapping the bottom left. Split layout only.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -355,7 +417,7 @@
             "name": "stats",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "Up to two figures on a dark card over the images.",
+            "instructions": "Up to two figures. Split: a dark card over the images. Background: a row under the text.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -432,7 +494,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Fields for the Banner – Hero Search block.",
+    "description": "Fields for the Banner – Hero block.",
     "show_in_rest": 0,
-    "modified": 1797582375
+    "modified": 1797586506
 }

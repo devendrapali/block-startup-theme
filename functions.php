@@ -40,6 +40,7 @@ require_once get_template_directory() . '/acf-config.php';
 require_once get_template_directory() . '/inc/acf-functions.php';
 require_once get_template_directory() . '/inc/button-styles.php';
 require_once get_template_directory() . '/inc/block-ui.php';
+require_once get_template_directory() . '/inc/block-migrations.php';
 require_once get_template_directory() . '/inc/blocks/categories/category-post-blocks/post-blocks-setup.php';
 require_once get_template_directory() . '/inc/block-assets.php';
 require_once get_template_directory() . '/inc/block-icons.php';

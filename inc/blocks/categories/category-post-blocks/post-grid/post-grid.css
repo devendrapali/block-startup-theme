@@ -97,3 +97,9 @@
     margin-top: var(--wp--preset--spacing--40);
   }
 }
+
+/* Reading time after the date, with a dot between them. */
+.block-post-grid .post-card__meta time + .post-card__read-time::before {
+  content: "\00B7";
+  margin-inline-end: 1rem;
+}

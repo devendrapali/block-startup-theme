@@ -1,4 +1,7 @@
-/* BLOCK: CTA – Banner. Rounded panel; colour comes from the scheme class on the box. */
+/* BLOCK: CTA – Call to Action.
+   Panel (default): rounded box, the scheme class sits on the box.
+   Plain: no box, the scheme class sits on the section.
+   Layouts: side (default), stacked, centered. */
 .block-cta-banner .cta-banner__box {
   position: relative;
   display: grid;
@@ -44,10 +47,84 @@
   text-align: center;
 }
 
+/* Site logo dropped into the heading with {logo}. */
+.block-cta-banner .cta-banner__logo {
+  display: inline-block;
+  width: auto;
+  height: 1em;
+  vertical-align: baseline;
+}
+
+/* Plain: no box; the section carries the scheme colours. */
+.block-cta-banner.cta-banner--plain .cta-banner__box {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.block-cta-banner.cta-banner--plain .cta-banner__box::before {
+  content: none;
+}
+
+/* Stacked and centred: one column, buttons in a row below the text. */
+.block-cta-banner.cta-banner--stacked .cta-banner__box,
+.block-cta-banner.cta-banner--centered .cta-banner__box {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wp--preset--spacing--40);
+}
+.block-cta-banner.cta-banner--stacked .cta-banner__actions,
+.block-cta-banner.cta-banner--centered .cta-banner__actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.block-cta-banner.cta-banner--stacked .cta-banner__actions .wp-block-button,
+.block-cta-banner.cta-banner--stacked .cta-banner__actions .wp-block-button__link,
+.block-cta-banner.cta-banner--centered .cta-banner__actions .wp-block-button,
+.block-cta-banner.cta-banner--centered .cta-banner__actions .wp-block-button__link {
+  width: auto;
+}
+.block-cta-banner.cta-banner--stacked .section-heading,
+.block-cta-banner.cta-banner--centered .section-heading {
+  max-width: 28ch;
+}
+.block-cta-banner.cta-banner--stacked .section-lead,
+.block-cta-banner.cta-banner--centered .section-lead {
+  margin-top: var(--wp--preset--spacing--20);
+}
+.block-cta-banner.cta-banner--centered .cta-banner__copy {
+  text-align: center;
+}
+.block-cta-banner.cta-banner--centered .section-heading,
+.block-cta-banner.cta-banner--centered .section-lead {
+  margin-inline: auto;
+}
+.block-cta-banner.cta-banner--centered .cta-banner__actions {
+  justify-content: center;
+}
+.block-cta-banner.cta-banner--centered .eyebrow {
+  justify-content: center;
+}
+
+/* Plain, side by side: buttons keep their own width, aligned right. */
+.block-cta-banner.cta-banner--plain.cta-banner--side .cta-banner__actions {
+  align-items: flex-end;
+}
+.block-cta-banner.cta-banner--plain.cta-banner--side .cta-banner__actions .wp-block-button,
+.block-cta-banner.cta-banner--plain.cta-banner--side .cta-banner__actions .wp-block-button__link {
+  width: auto;
+}
+
 @media (max-width: 900px) {
   .block-cta-banner .cta-banner__box {
     grid-template-columns: 1fr;
     gap: var(--wp--preset--spacing--30);
     padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+  }
+  .block-cta-banner.cta-banner--plain .cta-banner__box {
+    padding: 0;
+  }
+  .block-cta-banner.cta-banner--plain.cta-banner--side .cta-banner__actions {
+    align-items: flex-start;
   }
 }

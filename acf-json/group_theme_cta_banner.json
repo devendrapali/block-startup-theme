@@ -1,6 +1,6 @@
 {
     "key": "group_theme_cta_banner",
-    "title": "Block: CTA Banner",
+    "title": "Block: CTA – Call to Action",
     "fields": [
         {
             "key": "field_cta_banner__tab_content",
@@ -21,16 +21,69 @@
             "selected": 0
         },
         {
+            "key": "field_cta_banner__style",
+            "label": "Style",
+            "name": "style",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Plain drops the box, so the colour scheme or the Block Options background fills the whole section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "panel": "Panel (rounded box)",
+                "plain": "Plain (no box)"
+            },
+            "default_value": "panel",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_cta_banner__layout",
+            "label": "Layout",
+            "name": "layout",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "side": "Side by side (buttons on the right)",
+                "stacked": "Stacked (left aligned)",
+                "centered": "Centred"
+            },
+            "default_value": "side",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
             "key": "field_cta_banner__color_scheme",
             "label": "Colour Scheme",
             "name": "color_scheme",
             "aria-label": "",
             "type": "select",
-            "instructions": "Background and text colours come from the theme palette (Styles → Colors). A Block Options background overrides this background.",
+            "instructions": "Light keeps dark text on the page or Block Options background. Dark and Brand give light text; with Plain style a Block Options background colour or image replaces the scheme colour.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "34",
                 "class": "",
                 "id": ""
             },
@@ -74,7 +127,7 @@
             "name": "heading",
             "aria-label": "",
             "type": "text",
-            "instructions": "Wrap a word in &lt;em&gt; to show it in the accent colour.",
+            "instructions": "Wrap a word in &lt;em&gt; to show it in the accent colour. Type {logo} to show the site logo inside the heading.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -197,7 +250,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Fields for the CTA Banner block.",
+    "description": "Fields for the CTA – Call to Action block.",
     "show_in_rest": 0,
-    "modified": 1797582035
+    "modified": 1797586460
 }

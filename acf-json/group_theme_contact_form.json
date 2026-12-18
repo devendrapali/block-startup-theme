@@ -62,11 +62,11 @@
         },
         {
             "key": "field_contact_form__text",
-            "label": "Text",
+            "label": "Intro Text",
             "name": "text",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "",
+            "instructions": "Line breaks are kept.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -210,7 +210,7 @@
                     "name": "text",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "",
+                    "instructions": "Line breaks are kept. Links, <strong> and <em> allowed.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -241,6 +241,73 @@
                     },
                     "return_format": "array",
                     "parent_repeater": "field_contact_form__contact_items"
+                }
+            ]
+        },
+        {
+            "key": "field_contact_form__social_links",
+            "label": "Social Links",
+            "name": "social_links",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Optional row of icon links under the contact items. Upload each network's icon (SVG or PNG); without an icon the link text shows.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add social link",
+            "pagination": 0,
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_contact_form__social_links__icon",
+                    "label": "Icon",
+                    "name": "icon",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "preview_size": "thumbnail",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "parent_repeater": "field_contact_form__social_links"
+                },
+                {
+                    "key": "field_contact_form__social_links__link",
+                    "label": "Link",
+                    "name": "link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "The link text is read out to screen readers, e.g. LinkedIn.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "75",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "parent_repeater": "field_contact_form__social_links"
                 }
             ]
         },
@@ -527,7 +594,7 @@
             "name": "form_position",
             "aria-label": "",
             "type": "select",
-            "instructions": "On phones the form always comes first.",
+            "instructions": "On phones the form comes first, unless the heading is in the side column.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -573,6 +640,58 @@
             "ui": 0,
             "ajax": 0,
             "placeholder": ""
+        },
+        {
+            "key": "field_contact_form__head_position",
+            "label": "Heading Position",
+            "name": "head_position",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Where the eyebrow, heading and intro text sit.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "main": "Above the form",
+                "aside": "Top of the side column"
+            },
+            "default_value": "main",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_contact_form__details_style",
+            "label": "Contact Item Style",
+            "name": "details_style",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Small label, large text suits short values such as a phone number or email.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "label_first": "Bold label, smaller text",
+                "text_first": "Small label, large text"
+            },
+            "default_value": "label_first",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
         }
     ],
     "location": [
@@ -591,7 +710,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Form from any form plugin (by shortcode) beside contact details, a notice panel and a checklist.",
+    "description": "Contact details beside a form from any form plugin (by shortcode), with optional social links, checklist card and notice panel.",
     "show_in_rest": 0,
-    "modified": 1797582619
+    "modified": 1797586416
 }

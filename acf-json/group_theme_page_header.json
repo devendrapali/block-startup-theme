@@ -76,6 +76,182 @@
             "placeholder": ""
         },
         {
+            "key": "field_page_header__height",
+            "label": "Height",
+            "name": "height",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Medium and Large make a taller banner, e.g. over a background image. Block Options → Height overrides this.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "compact": "Compact (fits the content)",
+                "medium": "Medium",
+                "large": "Large"
+            },
+            "default_value": "compact",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_page_header__text_align",
+            "label": "Text Alignment",
+            "name": "text_align",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "left": "Left",
+                "center": "Centre"
+            },
+            "default_value": "left",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_page_header__vertical_align",
+            "label": "Content Position",
+            "name": "vertical_align",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Where the text sits in a Medium or Large banner.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_page_header__height",
+                        "operator": "==",
+                        "value": "medium"
+                    }
+                ],
+                [
+                    {
+                        "field": "field_page_header__height",
+                        "operator": "==",
+                        "value": "large"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "bottom": "Bottom",
+                "center": "Middle",
+                "top": "Top"
+            },
+            "default_value": "bottom",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_page_header__overlay",
+            "label": "Background Overlay",
+            "name": "overlay",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Darkens a Block Options background image so the text stays readable. Any overlay switches to light text.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "none": "None",
+                "light": "Light",
+                "medium": "Medium",
+                "strong": "Strong"
+            },
+            "default_value": "none",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_page_header__bg_fit",
+            "label": "Background Image Fit",
+            "name": "bg_fit",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "How the Block Options background image is placed.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "cover": "Cover the whole banner",
+                "right": "Right side, original size (cut-out image on a colour)"
+            },
+            "default_value": "cover",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_page_header__title_source",
+            "label": "Title Source",
+            "name": "title_source",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Archive term uses the term name and its description as the lead when Heading and Lead are both empty; use it in archive templates.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "custom": "Custom heading (falls back to the page title)",
+                "page": "Current page / post title",
+                "term": "Current archive term (category, tag or taxonomy)"
+            },
+            "default_value": "custom",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
             "key": "field_page_header__show_breadcrumb",
             "label": "Show Breadcrumb",
             "name": "show_breadcrumb",
@@ -457,5 +633,5 @@
     "active": true,
     "description": "Fields for the Banner – Page Header block.",
     "show_in_rest": 0,
-    "modified": 1797582375
+    "modified": 1797586506
 }

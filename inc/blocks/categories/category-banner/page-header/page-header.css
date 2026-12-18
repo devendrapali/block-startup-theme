@@ -1,6 +1,8 @@
-/* BLOCK: Banner – Page Header. Inner page title band.
+/* BLOCK: Banner – Page Header. Inner page, archive and category title band.
    Layouts: --default, --long (smaller heading for long titles), --overlap (extra bottom room
-   for a following block with "Overlap previous block" on, e.g. Action Cards). */
+   for a following block with "Overlap previous block" on, e.g. Action Cards).
+   Heights: --h-compact (default), --h-medium, --h-large. Background image comes from
+   Block Options; --overlay-* darkens it and switches to light text. */
 .block-page-header {
   --page-header-overlap: var(--wp--preset--spacing--60);
   overflow: hidden;
@@ -134,5 +136,94 @@
   .block-page-header .page-header__aside {
     justify-content: flex-start;
     max-width: none;
+  }
+}
+
+/* ---------- Height ---------- */
+.block-page-header:is(.page-header--h-medium, .page-header--h-large) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.block-page-header.page-header--h-medium {
+  min-height: clamp(22rem, 55vw, 34rem);
+}
+.block-page-header.page-header--h-large {
+  min-height: clamp(34rem, 100svh, 60rem);
+}
+.block-page-header.page-header--v-center:is(.page-header--h-medium, .page-header--h-large) {
+  justify-content: center;
+}
+.block-page-header.page-header--v-top:is(.page-header--h-medium, .page-header--h-large) {
+  justify-content: flex-start;
+}
+.block-page-header:is(.page-header--h-medium, .page-header--h-large) > .wrap {
+  width: 100%;
+}
+
+/* ---------- Centred text ---------- */
+.block-page-header.page-header--align-center .page-header__inner {
+  justify-items: center;
+  text-align: center;
+}
+.block-page-header.page-header--align-center .page-header__title,
+.block-page-header.page-header--align-center .page-header__lead,
+.block-page-header.page-header--align-center .page-header__search {
+  margin-inline: auto;
+}
+.block-page-header.page-header--align-center :is(.eyebrow, .page-header__meta, .page-header__actions, .page-header__aside) {
+  justify-content: center;
+}
+.block-page-header.page-header--align-center .page-header__inner--aside {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Background image (from Block Options) ---------- */
+.block-page-header.page-header--has-image {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.block-page-header.page-header--has-image.page-header--fit-right {
+  background-size: auto 100%;
+  background-position: right center;
+}
+.block-page-header.page-header--has-image::before,
+.block-page-header.page-header--overlay::before {
+  display: none;
+}
+.block-page-header.page-header--fit-right .page-header__main {
+  max-width: min(100%, 36rem);
+}
+
+/* ---------- Overlay + light text ---------- */
+.block-page-header .page-header__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--wp--preset--color--primary) var(--page-header-overlay, 45%), transparent);
+  pointer-events: none;
+}
+.block-page-header.page-header--overlay-light { --page-header-overlay: 25%; }
+.block-page-header.page-header--overlay-medium { --page-header-overlay: 45%; }
+.block-page-header.page-header--overlay-strong { --page-header-overlay: 70%; }
+.block-page-header.page-header--overlay {
+  --scheme-heading: var(--wp--preset--color--base);
+  --scheme-text: color-mix(in srgb, var(--wp--preset--color--base) 85%, transparent);
+  --scheme-accent: var(--wp--preset--color--tertiary);
+  --scheme-line: color-mix(in srgb, var(--wp--preset--color--base) 18%, transparent);
+  color: var(--scheme-text);
+}
+.block-page-header.page-header--overlay :is(h1, h2, h3, h4) {
+  color: var(--scheme-heading);
+}
+
+@media (max-width: 600px) {
+  .block-page-header.page-header--has-image.page-header--fit-right {
+    background-size: 55% auto;
+    background-position: right top;
+  }
+  .block-page-header.page-header--has-image.page-header--fit-right {
+    padding-top: max(calc(var(--wp--preset--spacing--70) * 2), 50vw);
   }
 }

@@ -372,6 +372,70 @@
   color: var(--scheme-accent);
 }
 
+/* Heading at the top of the side column. */
+.block-contact-form.contact-form--head-aside .contact-form__head {
+  margin-bottom: 0;
+}
+
+/* Contact item style: small label, large text (short values such as a phone number). */
+.block-contact-form.contact-form--details-text_first .contact-item__label {
+  font-family: var(--wp--preset--font-family--body);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 500;
+  color: var(--scheme-text);
+}
+.block-contact-form.contact-form--details-text_first .contact-item__text {
+  margin-top: 0.125rem;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--large);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--scheme-heading);
+}
+.block-contact-form .contact-item__text a {
+  color: inherit;
+  text-decoration-color: var(--scheme-accent);
+  text-underline-offset: 0.2em;
+}
+
+/* Social links. */
+.block-contact-form .contact-form__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.block-contact-form .contact-form__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.25rem;
+  height: 3.25rem;
+  padding: 0 0.875rem;
+  border-radius: var(--radius-md);
+  background: var(--scheme-soft);
+  color: var(--scheme-heading);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--ease), transform var(--ease);
+}
+.block-contact-form .contact-form__social-link:hover {
+  background: color-mix(in srgb, var(--scheme-accent) 18%, var(--scheme-soft));
+  transform: translateY(-2px);
+}
+.block-contact-form .contact-form__social-link:focus-visible {
+  outline: 2px solid var(--scheme-accent);
+  outline-offset: 2px;
+}
+.block-contact-form .contact-form__social-link img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
 @media (max-width: 1000px) {
   .block-contact-form .contact-form__inner,
   .block-contact-form.contact-form--form-right .contact-form__inner {
@@ -381,6 +445,10 @@
   .block-contact-form.contact-form--form-right .contact-form__aside {
     grid-row: auto;
     grid-column: auto;
+  }
+  /* With the heading in the side column, the side column (heading first) leads on phones. */
+  .block-contact-form.contact-form--head-aside .contact-form__aside {
+    order: -1;
   }
 }
 @media (max-width: 640px) {

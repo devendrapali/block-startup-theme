@@ -1,4 +1,7 @@
-/* BLOCK: Banner – Hero Search. Copy + search on the left, image collage with a stat card on the right. */
+/* BLOCK: Banner – Hero.
+   --split (default): copy + search on the left, image collage with a stat card on the right.
+   --background: copy over a full background (Block Options image or the main image as a
+   cover), with an overlay and light text; the collage is hidden and stats sit under the copy. */
 .block-hero-search {
   overflow: hidden;
   isolation: isolate;
@@ -159,5 +162,102 @@
     right: 0;
     justify-content: center;
     padding: 1rem 1.25rem;
+  }
+}
+
+/* ---------- Heading text after an inline {search} ---------- */
+.block-hero-search .hero-search__after {
+  margin: var(--wp--preset--spacing--30) 0 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--xx-large);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--scheme-heading);
+}
+.block-hero-search .hero-search__after em {
+  font-style: normal;
+  color: var(--scheme-accent);
+}
+
+/* ---------- Background layout ---------- */
+.block-hero-search.hero-search--background {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(36rem, 62vw, 50rem);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.block-hero-search.hero-search--background > .wrap {
+  width: 100%;
+}
+.block-hero-search.hero-search--has-image::before,
+.block-hero-search.hero-search--has-image::after {
+  display: none;
+}
+.block-hero-search .hero-search__cover {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.block-hero-search .hero-search__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.block-hero-search .hero-search__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--wp--preset--color--primary) calc(var(--hero-overlay, 45%) + 20%), transparent),
+    color-mix(in srgb, var(--wp--preset--color--primary) var(--hero-overlay, 45%), transparent));
+  pointer-events: none;
+}
+.block-hero-search.hero-search--overlay-light { --hero-overlay: 20%; }
+.block-hero-search.hero-search--overlay-medium { --hero-overlay: 40%; }
+.block-hero-search.hero-search--overlay-strong { --hero-overlay: 65%; }
+
+/* Light text over an image (any overlay) — dark/brand schemes are light already. */
+.block-hero-search.hero-search--background.hero-search--has-image {
+  --scheme-heading: var(--wp--preset--color--base);
+  --scheme-text: color-mix(in srgb, var(--wp--preset--color--base) 86%, transparent);
+  --scheme-accent: var(--wp--preset--color--tertiary);
+  --scheme-line: color-mix(in srgb, var(--wp--preset--color--base) 22%, transparent);
+  color: var(--scheme-text);
+}
+.block-hero-search.hero-search--background .hero-search__title {
+  max-width: 20ch;
+  font-size: var(--wp--preset--font-size--huge);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.block-hero-search.hero-search--background .hero-search__inner--solo {
+  max-width: 60rem;
+}
+.block-hero-search.hero-search--has-image :is(.hero-search__popular-label, .hero-search__after) {
+  color: var(--scheme-heading);
+}
+.block-hero-search.hero-search--background .hero-search__stats {
+  position: static;
+  display: inline-flex;
+  margin-top: var(--wp--preset--spacing--40);
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+@media (max-width: 600px) {
+  .block-hero-search.hero-search--background {
+    min-height: clamp(30rem, 120vw, 40rem);
+  }
+  .block-hero-search.hero-search--background .hero-search__title {
+    font-size: var(--wp--preset--font-size--xxx-large);
+  }
+  .block-hero-search.hero-search--background .hero-search__stats {
+    left: auto;
+    right: auto;
+    justify-content: flex-start;
   }
 }

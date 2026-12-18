@@ -1,13 +1,37 @@
 <?php
 /**
  * Block Name: Banner – Page Header
- * Description: Inner page title band: breadcrumb, eyebrow or tag and date, heading, lead, buttons, optional search and filter links.
- * Block Keywords: page header, banner, title, breadcrumb, inner, search, filters
+ * Description: Title banner for inner pages, archives and categories: breadcrumb, eyebrow, heading (custom, page title or archive term name and description), lead, buttons, search and filter links. Compact, medium or large, over a colour or a background image with an overlay.
+ * Block Keywords: page header, banner, title, breadcrumb, inner, search, filters, hero, inner banner, medium, large, category, archive, term, taxonomy, image, colour, background, overlay
  *
  * Field names used in this template must match the SCF field group in acf-json/.
  *
  * @package block-startup-theme
  */
+
+if (!function_exists('site_page_header_term_text')) {
+    /**
+     * Heading and lead from the queried archive term (any public taxonomy).
+     * The lead is the term's SCF "excerpt" field when it has one, else the term description.
+     *
+     * @return array{0:string,1:string} [name, description HTML] or ['', ''] outside a term archive.
+     */
+    function site_page_header_term_text()
+    {
+        if (!(is_category() || is_tag() || is_tax())) {
+            return ['', ''];
+        }
+        $term = get_queried_object();
+        if (!$term instanceof WP_Term) {
+            return ['', ''];
+        }
+        $desc = function_exists('get_field') ? (string) get_field('excerpt', $term) : '';
+        if (trim($desc) === '') {
+            $desc = (string) term_description($term->term_id, $term->taxonomy);
+        }
+        return [$term->name, $desc];
+    }
+}
 
 if (!function_exists('site_page_header_breadcrumb')) {
     /**
@@ -70,6 +94,40 @@ $site_actions     = get_field('actions') ?: [];
 $site_show_search = (bool) get_field('show_search');
 $site_filters     = get_field('filter_links') ?: [];
 $site_crumbs      = get_field('show_breadcrumb') ? site_page_header_breadcrumb($site_post_id) : [];
+$site_height      = (string) get_field('height');
+$site_height      = in_array($site_height, ['medium', 'large'], true) ? $site_height : 'compact';
+$site_text_align  = get_field('text_align') === 'center' ? 'center' : 'left';
+$site_valign      = (string) get_field('vertical_align');
+$site_valign      = in_array($site_valign, ['center', 'top'], true) ? $site_valign : 'bottom';
+$site_overlay     = (string) get_field('overlay');
+$site_overlay     = in_array($site_overlay, ['light', 'medium', 'strong'], true) ? $site_overlay : '';
+$site_bg_fit      = get_field('bg_fit') === 'right' ? 'right' : 'cover';
+$site_source      = (string) get_field('title_source');
+$site_lead_html   = '';
+$site_bg_opts     = $site_block_opts['opts'] ?? [];
+$site_has_bg_img  = ($site_bg_opts['background'] ?? '') === 'image' && !empty($site_bg_opts['background_image']);
+
+if ($site_source === 'page') {
+    if ($site_post_id && !(is_archive() || is_search() || is_home())) {
+        $site_heading = esc_html(get_the_title($site_post_id));
+    } elseif (is_archive()) {
+        $site_heading = esc_html(wp_strip_all_tags(get_the_archive_title()));
+    } elseif (is_home()) {
+        $site_heading = esc_html(single_post_title('', false));
+    } else {
+        $site_heading = '';
+    }
+} elseif ($site_source === 'term' && $site_heading === '' && $site_lead === '') {
+    // Same fallback as the old Category banner: only when no custom text is entered.
+    [$site_term_name, $site_term_desc] = site_page_header_term_text();
+    if ($site_term_name !== '') {
+        $site_heading   = esc_html($site_term_name);
+        $site_lead_html = $site_term_desc;
+    } elseif (!empty($is_preview)) {
+        $site_heading = esc_html__('Archive term name', 'block-startup-theme');
+        $site_lead    = __('The term description is shown here on category, tag and taxonomy archives.', 'block-startup-theme');
+    }
+}
 
 if ($site_heading === '') {
     if (is_search()) {
@@ -93,9 +151,29 @@ $site_filters = array_filter($site_filters, function ($row) {
     return site_has_link($row['link'] ?? null);
 });
 $site_current_url = untrailingslashit(home_url((string) ($GLOBALS['wp']->request ?? '')));
+
+$site_classes = [
+    'custom-block',
+    'block-page-header',
+    'page-header--' . $site_layout,
+    'page-header--h-' . $site_height,
+    'page-header--align-' . $site_text_align,
+    'page-header--v-' . $site_valign,
+    'page-header--fit-' . $site_bg_fit,
+    $site_scheme,
+];
+if ($site_has_bg_img) {
+    $site_classes[] = 'page-header--has-image';
+}
+if ($site_overlay !== '') {
+    $site_classes[] = 'page-header--overlay page-header--overlay-' . $site_overlay;
+}
 ?>
 
-<section id="<?php echo esc_attr($site_block_opts['id']); ?>" class="custom-block block-page-header page-header--<?php echo esc_attr($site_layout); ?> <?php echo esc_attr($site_scheme); ?>">
+<section id="<?php echo esc_attr($site_block_opts['id']); ?>" class="<?php echo esc_attr(implode(' ', array_filter($site_classes))); ?>">
+    <?php if ($site_overlay !== '') : ?>
+        <span class="page-header__overlay" aria-hidden="true"></span>
+    <?php endif; ?>
     <div class="wrap <?php echo esc_attr($site_block_opts['class']); ?>">
         <div class="page-header__inner<?php echo $site_filters ? ' page-header__inner--aside' : ''; ?>">
             <?php if ($site_crumbs) : ?>
@@ -139,7 +217,9 @@ $site_current_url = untrailingslashit(home_url((string) ($GLOBALS['wp']->request
                     <h1 class="page-header__title section-heading"><?php echo site_heading_html($site_heading); ?></h1>
                 <?php endif; ?>
 
-                <?php if ($site_lead !== '') : ?>
+                <?php if ($site_lead_html !== '') : ?>
+                    <div class="page-header__lead section-lead"><?php echo wp_kses_post(false !== strpos($site_lead_html, '<p') ? $site_lead_html : wpautop($site_lead_html)); ?></div>
+                <?php elseif ($site_lead !== '') : ?>
                     <p class="page-header__lead section-lead"><?php echo esc_html($site_lead); ?></p>
                 <?php endif; ?>
 
